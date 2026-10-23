@@ -1,0 +1,33 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+.astro/
+out/
+
+# Vercel
+.vercel
+
+# Logs and caches
+*.log
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Raw asset working files (keep exports, not source dumps)
+/assets-raw/
+
+# Editor and OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp

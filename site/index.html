@@ -1048,7 +1048,7 @@ gsap.timeline({ scrollTrigger: { trigger: '#home', start: 'top top', end: 'botto
   .to('#heroFig', { scale: 1.12, yPercent: 6, ease: 'none' }, 0);
 
 /* ---------- ABOUT: reel style expanding card ---------- */
-RB.expandCard(document.getElementById('about'), { mark: true, figSrc: 'fig-profile.png', palette: c => c.lum > .55 ? '#ffffff' : c.lum > .26 ? '#f2f2f0' : '#7d8590', text: SOURCE });
+RB.expandCard(document.getElementById('about'), { mark: true, lenis, figSrc: 'fig-profile.png', palette: c => c.lum > .55 ? '#ffffff' : c.lum > .26 ? '#f2f2f0' : '#7d8590', text: SOURCE });
 
 /* ---------- EXPERIENCE (build A) ---------- */
 RB.kineticRail(document.getElementById('experience'));

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Once the About card fills the screen, the logo reveal plays on its own instead of following the scroll, and scrolling pauses the first time until it finishes. The About section is a shorter scroll as a result
+
 ### Removed
 
 - The bottom status bar (branch, technique, cursor position, sample copy note) and the loop counter in the top bar

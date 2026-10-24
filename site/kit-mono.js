@@ -197,8 +197,8 @@
   }
 
   /* ---------- expanding card ---------- */
-  function expandCard(section, { figSrc, palette, text, mark }) {
-    if (mark) return expandMark(section);
+  function expandCard(section, { figSrc, palette, text, mark, lenis }) {
+    if (mark) return expandMark(section, lenis);
     const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), figCv = card.querySelector('canvas.fig');
     paintNight(section.querySelector('canvas.night'));
     const fig = new CodeFigure(figCv, { cols: 84, text, palette }); fig.p = 1;
@@ -215,27 +215,41 @@
     return fig;
   }
 
-  function expandMark(section) {
+  function expandMark(section, lenis) {
     const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek');
     paintNight(section.querySelector('canvas.night'));
     if (peek) peekTerminal(peek.querySelector('.term'));
-    const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+    // the dash starts just past the path's start, so the round caps don't show as dots before the stroke draws
+    const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
+    const blk = wrap.querySelector('.blk');
     gsap.set(beam, { opacity: 0 });
-    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=280%', scrub: 1, pin: true } })
+    // once the card fills the screen the reveal plays on its own clock, so it is seen whole instead of scrubbed and left half drawn.
+    // The first time it plays, scrolling pauses until it finishes
+    let locked = false;
+    const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
+    const reveal = gsap.timeline({ paused: true, onComplete: unlock })
+      .to(beam, { opacity: 1, duration: .9, ease: 'power2.out' })
+      .to(wrap, { opacity: 1, duration: .2 }, .35)
+      .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35)
+      .to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, .9)
+      .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, 1.5)
+      .to(legend, { opacity: 1, duration: .5 }, 1.9)
+      .from(legend.children, { y: 16, stagger: .15, duration: .55 }, 1.9)
+      .to(meta, { opacity: 1, duration: .7 }, 2.6);
+    let full = false, seen = false;
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=180%', scrub: 1, pin: true }, onUpdate() {
+        const now = this.time() >= 1.1; if (now === full) return; full = now;
+        if (full) {
+          if (!seen && lenis) { seen = locked = true; lenis.stop(); document.documentElement.style.overflow = 'hidden'; }
+          reveal.timeScale(1).play();
+        } else reveal.timeScale(2.5).reverse();
+      } })
       .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
       .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
       .to(peek, { opacity: 0, y: -20, duration: .25 }, .35)
-      .to(beam, { opacity: 1, duration: .4 }, .7)
-      .to(wrap, { opacity: 1, duration: .1 }, .8)
-      .fromTo(wrap.querySelector('.blk'), { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .45, ease: 'expo.out' }, .8)
-      .to(paths, { strokeDashoffset: 0, duration: .45, ease: 'power2.inOut' }, 1.05)
-      .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .35, ease: 'power3.out' }, 1.2)
-      .to(legend, { opacity: 1, duration: .25 }, 1.4)
-      .from(legend.children, { y: 16, stagger: .08, duration: .25 }, 1.4)
-      .to(meta, { opacity: 1, duration: .3 }, 1.6)
-      .to({}, { duration: .4 });
-    const blk = wrap.querySelector('.blk'); gsap.to(blk, { opacity: .15, duration: .01, repeat: -1, yoyo: true, repeatDelay: .55, ease: 'none' });
+      .to({}, { duration: .9 }, 1.15);
+    gsap.to(blk, { opacity: .15, duration: .01, repeat: -1, yoyo: true, repeatDelay: .55, ease: 'none' });
   }
 
   /* ---------- between ABOUT and ME: a mini board where a knight tours, and a terminal whose last command reports it live ---------- */

@@ -44,7 +44,7 @@
   body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 96px 96px; opacity: .35; mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); }
-  .grain { position: fixed; inset: -50%; pointer-events: none; z-index: 95; opacity: .05;
+  .grain { position: fixed; inset: -10%; pointer-events: none; z-index: 95; opacity: .05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: grain 1s steps(4) infinite; }
   @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} }
@@ -412,7 +412,7 @@
   #cibfix h2 { font-size: clamp(56px, 6.2vw, 104px); margin: 14px 0 20px; }
   .ch2-r.single { grid-template-rows: 1fr; height: 62vh; }
   .ch2-cap { margin-top: 18px; font-size: 12px; color: var(--dim); }
-  @media (max-width: 900px) { #inv, #invwall, #invfix, #cibfix { grid-template-columns: 1fr; } #inv .left { position: static; } .g-log { display: none; } }
+  @media (max-width: 900px) { #inv, #invwall, #invfix, #cibfix { grid-template-columns: minmax(0, 1fr); } #inv .left { position: static; } .g-log { display: none; } .ledger { overflow-x: auto; } }
   @media (max-width: 900px) {
     .gutter, .tabs .tab:not(.on) { display: none; } main { padding-left: 0; }
     #hero, #ch1, #gym, #ch2, #chess, #books { grid-template-columns: 1fr; }
@@ -472,6 +472,9 @@
   .h-left .round { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; margin-top: 14px; color: var(--text); text-decoration: none; transition: transform .4s cubic-bezier(.3,1.6,.5,1), background .3s; }
   .h-left .round:hover { transform: rotate(-45deg) scale(1.08); background: var(--amp); color: var(--bg); border-color: var(--amp); }
   @media (max-width: 1100px) { .rb-nav.in-bar { display: none; } }
+  /* no gutter below 900px, so the full-bleed sections stop reaching under it (they caused sideways scroll on phones) */
+  @media (max-width: 900px) { #home, .rb-about, .rb-curve, .rb-talk, .rb-rail, .rb-works, #services { margin-left: 0; width: 100%; } }
+  @media (max-width: 600px) { .topbar .socials { display: none; } }
 </style>
 </head>
 <body>
@@ -509,6 +512,7 @@
     <div class="rbwrap"><svg class="cmark big" viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg></div>
     <div class="legend"><div><b>▮</b><span>the cursor, still writing</span></div><div><b>r</b><span>rabbi, my name</span></div><div><b>_</b><span>the line, one byte at a time</span></div></div>
     <div class="title"><span class="glitch" data-text="ABOUT">ABOUT</span><br><span class="glitch" data-text="ME">ME</span></div>
+    <div class="peek" aria-hidden="true"></div>
     <div class="meta">
       <div class="top"><span>Turning stuck into shipped</span><span>Based in Manila · PH</span></div>
       
@@ -975,6 +979,7 @@ class CodeFigure {
     canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); this.mouse = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio }; });
     canvas.addEventListener('pointerleave', () => this.mouse = { x: -9999, y: -9999 });
     addEventListener('resize', () => this.layout());
+    document.fonts.ready.then(() => this.idle = false); // one more frame once JetBrains Mono replaces the fallback face
   }
   load(src) {
     // crop to the visible subject, then sample one pixel per character cell
@@ -996,10 +1001,14 @@ class CodeFigure {
   layout() {
     const r = this.cv.getBoundingClientRect(); this.cv.width = r.width * devicePixelRatio; this.cv.height = r.height * devicePixelRatio;
     const W = this.cv.width, H = this.cv.height; this.ch = Math.min(H / this.rows, (W / this.cols) / this.aspect); this.cw = this.ch * this.aspect;
-    this.offX = (W - this.cw * this.cols) / 2; this.offY = (H - this.ch * this.rows) / 2;
+    this.offX = (W - this.cw * this.cols) / 2; this.offY = (H - this.ch * this.rows) / 2; this.idle = false;
   }
   color(c) { return this.palette(c); }
   draw() {
+    // fully compiled and no cursor nearby: the last frame is still correct, skip the redraw
+    const still = this.p >= 1 && this.mouse.x < -999; if (still && this.idle) return; this.idle = still;
+    // scroll paused mid-compile: only the scramble flicker moves, which reads the same at 20fps
+    if (!still && this.p === this.lastP && this.mouse.x < -999 && ++this.skip % 3) return; this.lastP = this.p; this.skip = 0;
     const { ctx, cw, ch } = this, W = this.cv.width, H = this.cv.height, p = this.p; this.frame++;
     ctx.clearRect(0, 0, W, H); ctx.font = `${ch * .92}px "JetBrains Mono", monospace`; ctx.textBaseline = 'top';
     const mx = this.mouse.x, my = this.mouse.y, rad = 90 * devicePixelRatio;
@@ -1019,7 +1028,7 @@ class CodeFigure {
 }
 const SOURCE = 'while(stuck){rest();retry();}const rabbyte=rabbi+byte;if(!learning)return;func Can(actor,rec,act)bool{return audit()};for(rep=1;rep<=8;rep++)lift();';
 const personPalette = c => c.lum > .55 ? '#f2f2f0' : c.lum > .26 ? '#f2f2f0' : '#6a6a6a';
-function runWhenVisible(el, fn) { let on = false; new IntersectionObserver(es => on = es[0].isIntersecting).observe(el); (function loop() { if (on) fn(); requestAnimationFrame(loop); })(); }
+const runWhenVisible = RB.runWhenVisible;
 
 /* ---------- HERO (build A): code portrait in front of the name ---------- */
 const heroFig = new CodeFigure(document.getElementById('heroFig'), { cols: 96, text: SOURCE, palette: personPalette });
@@ -1084,9 +1093,10 @@ function sizeChalk() { chalkCv.width = chalkCv.offsetWidth * devicePixelRatio; c
 sizeChalk(); addEventListener('resize', sizeChalk);
 function puff() { const w = chalkCv.width, h = chalkCv.height; for (let i = 0; i < 70; i++) parts.push({ x: w * .74 + (Math.random() - .5) * w * .3, y: h * .3, vx: (Math.random() - .5) * 3, vy: (Math.random() - .3) * 2.4, a: .7, g: '.:·*'[Math.random() * 4 | 0] }); }
 runWhenVisible(document.getElementById('gym'), () => {
+  if (!parts.length) return;
   cx.clearRect(0, 0, chalkCv.width, chalkCv.height); cx.font = `${12 * devicePixelRatio}px JetBrains Mono`;
   parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= .98; p.a *= .975; cx.fillStyle = `rgba(232,228,219,${p.a})`; cx.fillText(p.g, p.x, p.y); });
-  parts = parts.filter(p => p.a > .03);
+  parts = parts.filter(p => p.a > .03); if (!parts.length) cx.clearRect(0, 0, chalkCv.width, chalkCv.height);
 });
 (function buildHR() { let d = 'M0 40'; for (let rep = 0; rep < 8; rep++) { const s = rep * 125; d += ` L${s + 40} 40 L${s + 52} 33 L${s + 60} 44 L${s + 70} 6 L${s + 80} 60 L${s + 90} 40 L${s + 125} 40`; }
   const p = document.getElementById('hrPath'); p.setAttribute('d', d); const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); })();
@@ -1125,12 +1135,11 @@ const sopGrid = document.getElementById('sopGrid');
 sopGrid.innerHTML = SOPS.map((s, i) => `<div data-hover="SOP ${i + 1} ticks off when it is covered"><i>✓</i>${String(i + 1).padStart(2, '0')} ${s}</div>`).join('');
 const ledgerRows = gsap.utils.toArray('#ledgerRows .lg-row'), flap = document.getElementById('flap'), sopCells = [...sopGrid.children], sopCount = document.getElementById('sopCount');
 gsap.set(ledgerRows, { opacity: 0, x: -14 });
+let ledgerN = -1, sopK = -1;
 ScrollTrigger.create({ trigger: '.ledger', start: 'top 80%', end: () => '+=' + innerHeight * .9, scrub: true, onUpdate: s => {
-  const n = Math.round(s.progress * ledgerRows.length);
-  ledgerRows.forEach((r, i) => gsap.to(r, { opacity: i < n ? 1 : 0, x: i < n ? 0 : -14, duration: .3, overwrite: true }));
-  setFlap(flap, n ? +ledgerRows[n - 1].dataset.bal : 0);
-  const k = Math.round(clamp(0, 1, s.progress * 1.1) * SOPS.length);
-  sopCells.forEach((c, i) => c.classList.toggle('on', i < k)); sopCount.textContent = k + ' / 15';
+  const n = Math.round(s.progress * ledgerRows.length), k = Math.round(clamp(0, 1, s.progress * 1.1) * SOPS.length);
+  if (n !== ledgerN) { ledgerN = n; ledgerRows.forEach((r, i) => gsap.to(r, { opacity: i < n ? 1 : 0, x: i < n ? 0 : -14, duration: .3, overwrite: true })); setFlap(flap, n ? +ledgerRows[n - 1].dataset.bal : 0); }
+  if (k !== sopK) { sopK = k; sopCells.forEach((c, i) => c.classList.toggle('on', i < k)); sopCount.textContent = k + ' / 15'; }
 } });
 
 const raceBal = document.getElementById('raceBal');
@@ -1343,7 +1352,12 @@ document.querySelectorAll('section[data-tech]').forEach(sec => {
 gsap.to('#progFill', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 const gutter = document.getElementById('gutter'), lnCol = document.getElementById('lnCol'), GL = 24;
 const gl = Array.from({ length: 60 }, () => { const d = document.createElement('div'); gutter.appendChild(d); return d; });
-function updGutter() { const y = scrollY, first = Math.floor(y / GL), mid = first + Math.floor(innerHeight / GL / 2); gutter.style.paddingTop = 0; gl.forEach((d, i) => { d.textContent = first + i + 1; d.classList.toggle('cur', first + i === mid); }); gutter.scrollTop = 0; gutter.firstChild.style.marginTop = -(y % GL) + 'px'; lnCol.textContent = `Ln ${mid + 1}, Col ${(Math.abs(velocity()) * 3 | 0) % 80 + 1}`; }
+// line numbers only change when the scroll crosses a line; between crossings just the offset moves
+let gFirst = -1, lnText = '';
+function updGutter() { const y = scrollY, first = Math.floor(y / GL), mid = first + Math.floor(innerHeight / GL / 2);
+  if (first !== gFirst) { gFirst = first; gutter.scrollTop = 0; gl.forEach((d, i) => { d.textContent = first + i + 1; d.classList.toggle('cur', first + i === mid); }); }
+  gutter.firstChild.style.marginTop = -(y % GL) + 'px';
+  const t = `Ln ${mid + 1}, Col ${(Math.abs(velocity()) * 3 | 0) % 80 + 1}`; if (t !== lnText) lnCol.textContent = lnText = t; }
 updGutter(); (lenis ? lenis.on('scroll', updGutter) : addEventListener('scroll', updGutter));
 
 /* ---------- micro interactions ---------- */

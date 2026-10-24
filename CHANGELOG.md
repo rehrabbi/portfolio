@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Loading screen draws a knight's tour across a faint chessboard behind the name, with the moves printed live in the boot terminal
+- About card runs a looping terminal between ABOUT and ME (`whoami`, `ls ~/loops`, a scholar's mate line)
+- The painted night sky behind the About card now moves: streaks follow the swirls, star halos turn and the cores glow; it stays static with reduced motion on
+
+### Fixed
+
+- Landing on the page no longer keeps the CPU busy: the code portrait stops redrawing once it has compiled, and canvas loops stop when their section is off screen
+- Scroll speed effect and line gutter no longer trigger a full page style recalculation every frame
+- The finale sparrow redraws at 20fps while the scroll is paused mid-compile
+- Phones no longer scroll sideways: full bleed sections stop reaching under the hidden gutter and the inventory ledger scrolls inside its window
+- About card is readable on phones
+
 ## [0.1.1] - 2026-10-24
 
 ### Changed

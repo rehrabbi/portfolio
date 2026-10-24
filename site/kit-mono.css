@@ -10,7 +10,12 @@
 .rb-pre .word span { opacity: 0; text-shadow: 0 0 18px rgba(255,255,255,.75), 0 0 48px rgba(255,255,255,.35); }
 .rb-pre .word span.dot { color: var(--rb-amp); text-shadow: 0 0 18px var(--rb-amp); }
 .rb-pre svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; overflow: visible; pointer-events: none; }
-.rb-pre svg path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.4; }
+.rb-pre svg path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.4; stroke-linejoin: round; }
+.rb-pre .board rect { fill: transparent; stroke: rgba(255,255,255,.07); stroke-width: 1; transition: fill .35s; }
+.rb-pre .board rect.dk { fill: rgba(255,255,255,.035); }
+.rb-pre .board rect.hit { fill: rgba(255,255,255,.18); }
+.rb-pre .board text { font: 10px "JetBrains Mono", monospace; fill: #4b525c; text-anchor: middle; }
+.rb-pre .term .pgn { color: var(--rb-ink); min-height: 1.8em; }
 .rb-pre svg circle { fill: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--rb-amp)); }
 .rb-pre .pct { position: absolute; right: 28px; bottom: 24px; font: 12px "JetBrains Mono", monospace; color: #4b525c; }
 
@@ -40,7 +45,7 @@
 
 /* ---------- expanding card over a painting ---------- */
 .rb-about { height: 100vh; overflow: hidden; position: relative; display: grid; place-items: center; background: #0b0b0b; }
-.rb-about canvas.night { position: absolute; inset: 0; width: 100%; height: 100%; filter: contrast(1.05); }
+.rb-about canvas.night { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rb-about .card { position: relative; z-index: 2; width: 30vw; height: 52vh; border-radius: 18px; overflow: hidden; background: #060708; box-shadow: 0 40px 120px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.08); }
 .rb-about .card .title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 800 clamp(56px, 7vw, 120px)/.86 "Inter", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em; color: #fff; z-index: 4; }
 .rb-about .card .beam { position: absolute; left: 50%; top: -10%; width: 64%; height: 110%; translate: -50% 0; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.1) 75%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(22px); opacity: .9; }
@@ -52,6 +57,14 @@
 .rb-about .meta .bio b { display: block; color: var(--rb-amp); font-weight: 400; letter-spacing: .14em; font-size: 11px; margin-bottom: 8px; }
 .rb-about .meta .verse { position: absolute; left: 50%; top: 18%; translate: -50% 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(22px, 2vw, 32px); color: #fff; text-align: center; width: 80%; text-shadow: 0 0 20px rgba(0,0,0,.8); }
 .rb-about .btns { display: flex; gap: 10px; }
+.rb-about .card .peek { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; width: 84%; font: clamp(9px, .82vw, 12px)/1.65 "JetBrains Mono", monospace; color: #8a8f97; white-space: nowrap; overflow: hidden; min-height: 9.9em; }
+.rb-about .card .peek i { font-style: normal; color: #4b525c; }
+.rb-about .card .peek span { color: #f2f2f0; }
+.rb-about .card .peek .out { padding-left: 2ch; }
+.rb-about .card .peek .out:last-of-type { color: #f2f2f0; }
+.rb-about .card .peek .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; margin-left: 2px; background: #f2f2f0; animation: rb-cur 1s steps(1) infinite; }
+@keyframes rb-cur { 50% { opacity: 0; } }
+@media (max-width: 760px) { .rb-about .card { width: 86vw; } .rb-about .card .title { font-size: 15vw; } .rb-about .card .peek { font-size: 2.4vw; } }
 
 /* ---------- kinetic rail ---------- */
 .rb-rail { height: 100vh; overflow: hidden; position: relative; background: #08090b; }

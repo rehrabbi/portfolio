@@ -22,6 +22,7 @@ feature/*      ●─●    ●─●                        preview per pull re
 |---|---|---|
 | `feature/` | New sections, components, animations | `feature/hero-parallax` |
 | `fix/` | Something that behaves incorrectly | `fix/mobile-nav-overlap` |
+| `design/` | Prototypes, mockups and design notes | `design/prototypes` |
 | `docs/` | Documentation only | `docs/case-study-sentinelops` |
 | `chore/` | Tooling, dependencies, configuration | `chore/setup-lint` |
 | `assets/` | Generated or edited artwork and media | `assets/hero-sequence-v2` |
@@ -38,7 +39,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 <optional body explaining why the change was made>
 ```
 
-Types in use are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, and `assets`.
+Types in use are `feat`, `fix`, `design`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, and `assets`.
 
 Examples
 

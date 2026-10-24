@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-10-24
+
 ### Added
 
 - Repository foundation with README, contribution workflow, changelog, issue and pull request templates
@@ -19,3 +21,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Build C combining A and B, with the sparrow quote kept to the finale only
 - Pure black and white build C with the {rb} logo, block cursor favicon and an About card built around the mark
 - Logo and colour explorations in docs/design/logo
+- Static site in `site/` built from the pure black and white build C, with page metadata and a noindex tag while copy is sample text
+- Vercel configuration with security headers and asset caching

@@ -1,9 +1,9 @@
 # rabbyte · Portfolio
 
-![Status](https://img.shields.io/badge/status-in%20design-ff5a1f)
+![Status](https://img.shields.io/badge/status-preview-f2f2f0?labelColor=0a0a0a)
 ![Visibility](https://img.shields.io/badge/visibility-private-0a0b0d)
 ![Hosting](https://img.shields.io/badge/hosting-Vercel-000000?logo=vercel&logoColor=white)
-![Motion](https://img.shields.io/badge/motion-GSAP%20%2B%20Lenis-88ce02)
+![Motion](https://img.shields.io/badge/motion-GSAP%20%2B%20Lenis-0a0a0a)
 ![Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
 ![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
@@ -11,7 +11,7 @@ Personal portfolio website of Jireh Rabbi R. Bernardo (rabbyte), Computer Scienc
 
 The site is a scroll told story. Each project is a loop of a real problem, the wall that stopped progress, the moment of stepping away, and the breakthrough. The look borrows from a code editor, and the owner's portrait is drawn from code characters that compile into place as you scroll.
 
-> **Status** In design. Story, look and motion are being prototyped and reviewed before production code is written. See [docs/design](docs/design) for the current direction and [CHANGELOG.md](CHANGELOG.md) for progress.
+> **Status** Preview. The chosen design, pure black and white with the `{rb}` logo, is live on Vercel as a static site while real copy and screenshots replace the sample content. It is hidden from search engines until launch. See [docs/design](docs/design) for the direction and [CHANGELOG.md](CHANGELOG.md) for progress.
 
 **Contents** [Goals](#goals) · [Story](#story) · [Design](#design) · [Technology](#technology) · [Repository layout](#repository-layout) · [Branches and deployment](#branches-and-deployment) · [Running locally](#running-locally) · [License](#license)
 
@@ -40,12 +40,13 @@ Full breakdown in [docs/design/README.md](docs/design/README.md).
 |---|---|
 | Direction | Dark editor, recorded in [ADR 0002](docs/decisions/0002-dark-editor-direction.md) |
 | Type | Instrument Serif and JetBrains Mono |
-| Accent | `#ff5a1f` on `#0a0b0d` |
-| Prototypes | [design/prototypes](design/prototypes), four iterations from first sketch to current |
+| Colour | Pure black and white, `#0a0a0a` and `#f2f2f0` |
+| Logo | `{rb}` with a block cursor icon |
+| Prototypes | [design/prototypes](design/prototypes), every iteration from first sketch to the chosen build |
 
 ## Technology
 
-Hosting is fixed on Vercel. The production framework is still to be chosen and will be recorded as an architecture decision. The prototypes use plain HTML and CSS with GSAP, ScrollTrigger and Lenis.
+The live site is a static page in [`site/`](site), plain HTML and CSS with GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 loaded from public CDNs. Vercel serves it with no build step, configured in [`vercel.json`](vercel.json). A framework may replace it later and would be recorded as an architecture decision.
 
 ## Repository layout
 
@@ -53,10 +54,12 @@ Hosting is fixed on Vercel. The production framework is still to be chosen and w
 .
 ├── .github/              Issue and pull request templates
 ├── design/
-│   └── prototypes/       Throwaway scroll prototypes, v1 to v4
+│   └── prototypes/       Throwaway scroll prototypes, v1 to v5
 ├── docs/
 │   ├── decisions/        Architecture decision records
 │   └── design/           Story, look, motion and art direction notes
+├── site/                 The live static site served by Vercel
+├── vercel.json           Vercel output folder and headers
 ├── CHANGELOG.md          Notable changes per release
 ├── CONTRIBUTING.md       Branching, commit and review workflow
 └── README.md
@@ -74,13 +77,11 @@ Full workflow in [CONTRIBUTING.md](CONTRIBUTING.md). The reasoning is in [ADR 00
 
 ## Running locally
 
-The production site does not exist yet. To view the prototypes, serve the folder and open the latest version.
-
 ```bash
-python3 -m http.server 8080 --directory design/prototypes
+python3 -m http.server 8080 --directory site
 ```
 
-Then visit `http://localhost:8080/v4-code/`.
+Then visit `http://localhost:8080`. The prototypes are served the same way from `design/prototypes`.
 
 ## License
 

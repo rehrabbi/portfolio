@@ -57,14 +57,20 @@
 .rb-about .meta .bio b { display: block; color: var(--rb-amp); font-weight: 400; letter-spacing: .14em; font-size: 11px; margin-bottom: 8px; }
 .rb-about .meta .verse { position: absolute; left: 50%; top: 18%; translate: -50% 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(22px, 2vw, 32px); color: #fff; text-align: center; width: 80%; text-shadow: 0 0 20px rgba(0,0,0,.8); }
 .rb-about .btns { display: flex; gap: 10px; }
-.rb-about .card .peek { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; width: 84%; font: clamp(9px, .82vw, 12px)/1.65 "JetBrains Mono", monospace; color: #8a8f97; white-space: nowrap; overflow: hidden; min-height: 9.9em; }
-.rb-about .card .peek i { font-style: normal; color: #4b525c; }
+.rb-about .card .peek { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; width: 88%; display: flex; align-items: center; gap: 1.4vw; font: clamp(9px, .82vw, 12px)/1.65 "JetBrains Mono", monospace; color: #8a8f97; }
+.rb-about .card .peek .term { flex: 1; min-width: 0; min-height: 9.9em; white-space: nowrap; overflow: hidden; }
+.rb-about .card .peek .term i { font-style: normal; color: #4b525c; }
+.rb-about .card .mini { position: relative; flex: none; width: clamp(78px, 7.6vw, 118px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 0 30px rgba(255,255,255,.06); font-size: clamp(9px, .9vw, 14px); }
+.rb-about .card .mini i { transition: background .9s; }
+.rb-about .card .mini i.dk { background: rgba(255,255,255,.07); }
+.rb-about .card .mini i.hit { background: rgba(255,255,255,.34); transition: background .12s; }
+.rb-about .card .mini .kn { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; display: grid; place-items: center; font: 1.45em/1 "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px rgba(255,255,255,.6); }
 .rb-about .card .peek span { color: #f2f2f0; }
 .rb-about .card .peek .out { padding-left: 2ch; }
 .rb-about .card .peek .out:last-of-type { color: #f2f2f0; }
 .rb-about .card .peek .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; margin-left: 2px; background: #f2f2f0; animation: rb-cur 1s steps(1) infinite; }
 @keyframes rb-cur { 50% { opacity: 0; } }
-@media (max-width: 760px) { .rb-about .card { width: 86vw; } .rb-about .card .title { font-size: 15vw; } .rb-about .card .peek { font-size: 2.4vw; } }
+@media (max-width: 760px) { .rb-about .card { width: 86vw; } .rb-about .card .title { font-size: 15vw; } .rb-about .card .peek { font-size: 2.4vw; gap: 3vw; } }
 
 /* ---------- kinetic rail ---------- */
 .rb-rail { height: 100vh; overflow: hidden; position: relative; background: #08090b; }

@@ -64,6 +64,14 @@
     new IntersectionObserver(es => { if (es[0].isIntersecting) raf = raf || requestAnimationFrame(loop); else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '-4px 0px' }).observe(el);
   }
 
+  // knight's tour from b1 by Warnsdorff's rule: always jump to the square with the fewest onward jumps. Squares are [file, rank], 0-based
+  function knightTour(len = 64) {
+    const J = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], seen = new Set([8]), tour = [[1, 0]];
+    const next = (f, k) => J.map(([a, b]) => [f + a, k + b]).filter(([a, b]) => a >= 0 && a < 8 && b >= 0 && b < 8 && !seen.has(a * 8 + b));
+    while (tour.length < len) { const opts = next(...tour.at(-1)).sort((p, q) => next(...p).length - next(...q).length); if (!opts.length) break; tour.push(opts[0]); seen.add(opts[0][0] * 8 + opts[0][1]); }
+    return tour;
+  }
+
   /* ---------- preloader: name glows in while a knight tours the board behind it ---------- */
   function preloader({ word = 'rabbyte', lenis, onDone }) {
     const el = document.createElement('div'); el.className = 'rb-pre';
@@ -76,10 +84,7 @@
     for (let k = 0; k < 8; k++) for (let f = 0; f < 8; f++) cells += `<rect class="${(f + k) % 2 ? 'lt' : 'dk'}" x="${X(f) - c / 2}" y="${Y(k) - c / 2}" width="${c}" height="${c}"/>`;
     for (let i = 0; i < 8; i++) cells += `<text x="${X(i)}" y="${S / 2 + 16}">${files[i]}</text><text x="${-S / 2 - 14}" y="${Y(i) + 4}">${i + 1}</text>`;
     board.innerHTML = cells; const rects = board.querySelectorAll('rect');
-    // knight's tour from b1 by Warnsdorff's rule: always jump to the square with the fewest onward jumps
-    const J = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], seen = new Set([8]), tour = [[1, 0]];
-    const next = (f, k) => J.map(([a, b]) => [f + a, k + b]).filter(([a, b]) => a >= 0 && a < 8 && b >= 0 && b < 8 && !seen.has(a * 8 + b));
-    while (tour.length < 22) { const opts = next(...tour.at(-1)).sort((p, q) => next(...p).length - next(...q).length); if (!opts.length) break; tour.push(opts[0]); seen.add(opts[0][0] * 8 + opts[0][1]); }
+    const tour = knightTour(22);
     // each jump is drawn as an L, long leg first, so every move is exactly 3 squares of path
     let d = `M${X(1)} ${Y(0)}`;
     for (let i = 1; i < tour.length; i++) { const [f0, k0] = tour[i - 1], [f1, k1] = tour[i]; d += Math.abs(f1 - f0) === 2 ? `L${X(f1)} ${Y(k0)}L${X(f1)} ${Y(k1)}` : `L${X(f0)} ${Y(k1)}L${X(f1)} ${Y(k1)}`; }
@@ -139,9 +144,12 @@
     g.fillStyle = '#070708'; g.beginPath(); g.moveTo(0, H);
     for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .8 + Math.sin(x / 210) * 34 + Math.sin(x / 77) * 10);
     g.lineTo(W, H); g.fill();
-    g.strokeStyle = '#070708'; g.lineWidth = 16; g.beginPath(); g.moveTo(W, H * .62); g.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); g.stroke();
-    g.lineWidth = 7; g.beginPath(); g.moveTo(W * .78, H * .615); g.lineTo(W * .74, H * .56); g.stroke();
-    sparrowShape(g, W * .7, H * .52, .62, '#070708');
+    // rim light: the branch and sparrow are drawn as one silhouette, then stamped with a white glow so only the outer edge lights up
+    const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const s2 = sil.getContext('2d');
+    s2.strokeStyle = '#070708'; s2.lineCap = 'round'; s2.lineWidth = 18; s2.beginPath(); s2.moveTo(W + 20, H * .62); s2.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); s2.stroke();
+    s2.lineWidth = 8; s2.beginPath(); s2.moveTo(W * .86, H * .623); s2.lineTo(W * .835, H * .555); s2.stroke();
+    sparrowShape(s2, W * .69, H * .5, .8, '#070708');
+    g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 24; g.drawImage(sil, 0, 0); g.drawImage(sil, 0, 0); g.shadowBlur = 0;
     // living sky: short streaks ride the same flow field, star halos turn and the cores breathe
     const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .7 + Math.random() * 1.5, lum: 190 + Math.random() * 65 | 0 });
     const flow = Array.from({ length: 340 }, () => spawn()), halos = stars.map(() => [0, 1, 2].map(k => ({ ring: .29 + k * .22, a: Math.random() * 6.3, v: (.008 + Math.random() * .012) * (k % 2 ? -1 : 1) })));
@@ -210,7 +218,7 @@
   function expandMark(section) {
     const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek');
     paintNight(section.querySelector('canvas.night'));
-    if (peek) peekTerminal(peek);
+    if (peek) peekTerminal(peek.querySelector('.term'));
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
     gsap.set(beam, { opacity: 0 });
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=280%', scrub: 1, pin: true } })
@@ -230,21 +238,38 @@
     const blk = wrap.querySelector('.blk'); gsap.to(blk, { opacity: .15, duration: .01, repeat: -1, yoyo: true, repeatDelay: .55, ease: 'none' });
   }
 
-  /* ---------- a terminal between ABOUT and ME: commands type out, output lands at once, then it loops ---------- */
-  const PEEK = [['whoami', 'jireh rabbi · cs @ pup manila'], ['ls ~/loops', 'gym/  guitar/  chess/  books/'], ['stockfish --line', '1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#']];
+  /* ---------- between ABOUT and ME: a mini board where a knight tours, and a terminal whose last command reports it live ---------- */
+  const PEEK = [['whoami', 'jireh rabbi · cs @ pup manila'], ['ls ~/loops', 'gym/  guitar/  chess/  books/'], ['./knight --tour', null]];
+  function peekBoard(el, onMove) {
+    const tour = knightTour(64), files = 'abcdefgh', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cells = ''; for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) cells += `<i class="${(f + r) % 2 ? 'dk' : ''}"></i>`;
+    el.innerHTML = cells + '<b class="kn">♞</b>';
+    const sq = el.querySelectorAll('i'), kn = el.querySelector('.kn'), at = ([f, k]) => ({ xPercent: f * 100, yPercent: (7 - k) * 100 }), cell = ([f, k]) => sq[(7 - k) * 8 + f];
+    const land = i => { cell(tour[i]).classList.add('hit'); if (i >= 5) cell(tour[i - 5]).classList.remove('hit'); onMove(`♞ ${files[tour[i][0]]}${tour[i][1] + 1}  ·  ${String(i + 1).padStart(2, '0')}/${tour.length}`); };
+    gsap.set(kn, at(tour[0])); land(0);
+    if (reduce) return;
+    // each jump is an L: the two-square leg, then the one-square leg, then a beat on the new square
+    const tl = gsap.timeline({ repeat: -1, paused: true, onRepeat: () => { sq.forEach(s => s.classList.remove('hit')); gsap.set(kn, at(tour[0])); land(0); } });
+    for (let i = 1; i < tour.length; i++) {
+      const [f0, k0] = tour[i - 1], [f1, k1] = tour[i], corner = Math.abs(f1 - f0) === 2 ? [f1, k0] : [f0, k1];
+      tl.to(kn, { ...at(corner), duration: .2, ease: 'power2.in' }).to(kn, { ...at(tour[i]), duration: .14, ease: 'power2.out' }).call(land, [i]).to({}, { duration: .5 });
+    }
+    new IntersectionObserver(es => es[0].isIntersecting ? tl.play() : tl.pause()).observe(el);
+  }
   function peekTerminal(el) {
-    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const wait = ms => new Promise(r => setTimeout(r, ms)); let live = null, last = '';
+    peekBoard(el.parentElement.querySelector('.mini'), text => { last = text; if (live) live.textContent = text; });
     (async function run() {
-      el.innerHTML = '';
+      el.innerHTML = ''; live = null;
       for (const [cmd, out] of PEEK) {
         const ln = document.createElement('div'); ln.innerHTML = '<i>~/rabbyte $</i> <span></span><b class="cur"></b>'; el.appendChild(ln);
         const typed = ln.querySelector('span'); await wait(420);
         for (const ch of cmd) { typed.textContent += ch; await wait(55 + Math.random() * 50); }
         await wait(260); ln.querySelector('.cur').remove();
-        const res = document.createElement('div'); res.className = 'out'; res.textContent = out; el.appendChild(res);
+        const res = document.createElement('div'); res.className = 'out'; res.textContent = out || last; el.appendChild(res); if (!out) live = res;
       }
       const end = document.createElement('div'); end.innerHTML = '<i>~/rabbyte $</i> <b class="cur"></b>'; el.appendChild(end);
-      await wait(3200); run();
+      await wait(9000); run();
     })();
   }
 

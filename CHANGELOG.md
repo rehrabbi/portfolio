@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-10-24
+
+### Changed
+
+- About card pairs a mini chessboard, where a knight tours square by square, with the terminal; `./knight --tour` reports the knight's square live
+- The sparrow and branch in the night painting are rim lit and the sparrow sits on the branch, so both read against the moving streaks
+
+### Fixed
+
+- Scripts and styles are revalidated on every visit instead of cached for a day, so a release reaches returning visitors straight away
+
 ## [0.2.0] - 2026-10-24
 
 ### Added

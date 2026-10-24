@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- The block cursor replaces `{rb}` as the logo in the top bar and the About card
+
+### Fixed
+
+- Automatic branch deletion turned off after it removed `develop` on the first release
+
 ## [0.1.0] - 2026-10-24
 
 ### Added

@@ -170,12 +170,14 @@
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
       .to(beam, { opacity: 1, duration: .4 }, .7)
       .to(wrap, { opacity: 1, duration: .1 }, .8)
-      .fromTo(wrap.querySelectorAll('.bl, .br'), { x: (i) => i ? -60 : 60 }, { x: 0, duration: .5, ease: 'expo.out' }, .8)
-      .to(paths, { strokeDashoffset: 0, duration: .6, stagger: .12, ease: 'power2.inOut' }, .8)
+      .fromTo(wrap.querySelector('.blk'), { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .45, ease: 'expo.out' }, .8)
+      .to(paths, { strokeDashoffset: 0, duration: .45, ease: 'power2.inOut' }, 1.05)
+      .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .35, ease: 'power3.out' }, 1.2)
       .to(legend, { opacity: 1, duration: .25 }, 1.4)
       .from(legend.children, { y: 16, stagger: .08, duration: .25 }, 1.4)
       .to(meta, { opacity: 1, duration: .3 }, 1.6)
       .to({}, { duration: .4 });
+    const blk = wrap.querySelector('.blk'); gsap.to(blk, { opacity: .15, duration: .01, repeat: -1, yoyo: true, repeatDelay: .55, ease: 'none' });
   }
 
   /* ---------- kinetic horizontal rail ---------- */

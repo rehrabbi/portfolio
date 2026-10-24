@@ -52,10 +52,9 @@
   /* ---------- editor chrome ---------- */
   .topbar { position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 80; display: flex; align-items: stretch; background: rgba(10,11,13,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font-size: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 18px 0 16px; border-right: 1px solid var(--line); cursor: pointer; font-weight: 600; letter-spacing: .02em; }
-  .brand svg { width: 34px; height: 22px; overflow: visible; }
-  .brand svg .bl, .brand svg .br { transition: transform .5s cubic-bezier(.7,0,.2,1); }
-  .brand:hover svg .bl { transform: translateX(-4px); }
-  .brand:hover svg .br { transform: translateX(4px); }
+  .brand svg { width: 15px; height: 20px; overflow: visible; }
+  .brand:hover svg .blk { animation: cblink .9s steps(1) 2; }
+  @keyframes cblink { 50% { opacity: 0; } }
   .brand .word { display: inline-flex; overflow: hidden; height: 1.25em; line-height: 1.25; }
   .brand .word span { display: block; transition: transform .5s cubic-bezier(.7,0,.2,1); }
   .brand:hover .word span { transform: translateY(-50%); }
@@ -479,7 +478,7 @@
 <div class="grain"></div>
 
 <header class="topbar">
-  <div class="brand" data-hover="braces open, name rolls to your real name"><svg class="rbmark " viewBox="0 6 92 52" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="bl" d="M18 10 C10 10 11 18 11 24 C11 29 9 32 4 32 C9 32 11 35 11 40 C11 46 10 54 18 54" stroke="currentColor" stroke-width="4.5"/><path class="br" d="M74 10 C82 10 81 18 81 24 C81 29 83 32 88 32 C83 32 81 35 81 40 C81 46 82 54 74 54" stroke="currentColor" stroke-width="4.5"/><path class="lr" d="M28 50 V30 M28 37 C28 32 32 30 38 30" stroke="currentColor" stroke-width="4.5"/><path class="lb" d="M48 14 V50 M48 40 A10 10 0 1 1 58 50 L48 50" stroke="currentColor" stroke-width="4.5"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
+  <div class="brand" data-hover="cursor blinks, name rolls to your real name"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
   <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#ch1">Loops</a><a href="#projects">Projects</a><a href="#works">Works</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="socials"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="Instagram">IG</a></div>
@@ -507,14 +506,14 @@
   <canvas class="night"></canvas>
   <div class="card">
     <div class="beam"></div>
-    <div class="rbwrap"><svg class="rbmark big" viewBox="0 6 92 52" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="bl" d="M18 10 C10 10 11 18 11 24 C11 29 9 32 4 32 C9 32 11 35 11 40 C11 46 10 54 18 54" stroke="currentColor" stroke-width="4.5"/><path class="br" d="M74 10 C82 10 81 18 81 24 C81 29 83 32 88 32 C83 32 81 35 81 40 C81 46 82 54 74 54" stroke="currentColor" stroke-width="4.5"/><path class="lr" d="M28 50 V30 M28 37 C28 32 32 30 38 30" stroke="currentColor" stroke-width="4.5"/><path class="lb" d="M48 14 V50 M48 40 A10 10 0 1 1 58 50 L48 50" stroke="currentColor" stroke-width="4.5"/></svg></div>
-    <div class="legend"><div><b>{ }</b><span>code, what I build</span></div><div><b>r</b><span>rabbi, my name</span></div><div><b>b</b><span>byte, one piece at a time</span></div></div>
+    <div class="rbwrap"><svg class="cmark big" viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg></div>
+    <div class="legend"><div><b>▮</b><span>the cursor, still writing</span></div><div><b>r</b><span>rabbi, my name</span></div><div><b>_</b><span>the line, one byte at a time</span></div></div>
     <div class="title"><span class="glitch" data-text="ABOUT">ABOUT</span><br><span class="glitch" data-text="ME">ME</span></div>
     <div class="meta">
       <div class="top"><span>Turning stuck into shipped</span><span>Based in Manila · PH</span></div>
       
       <div class="bot">
-        <div class="bio"><b>{rb} · how I work, in loops</b>Every project here follows the same shape. A real problem, a wall I hit, a moment away from the screen, and the idea that finally worked. Scroll through three of them.</div>
+        <div class="bio"><b>rabbyte · how I work, in loops</b>Every project here follows the same shape. A real problem, a wall I hit, a moment away from the screen, and the idea that finally worked. Scroll through three of them.</div>
         <div class="btns"><a class="pill solid" href="#ch1">Start loop 01 ↓</a><a class="pill" href="#contact">Get in touch</a></div>
       </div>
     </div>

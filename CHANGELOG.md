@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Removed
+
+- The bottom status bar (branch, technique, cursor position, sample copy note) and the loop counter in the top bar
+
 ### Fixed
 
 - The hero no longer shows before the loading screen: the page stays covered in the loading screen's colour from first paint until the loading screen takes over, and the cover lifts after 8s if the scripts never arrive

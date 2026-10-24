@@ -72,17 +72,10 @@
   .tab.on::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--amp); }
   .tab .ext { width: 8px; height: 8px; border-radius: 2px; background: var(--amp); }
   .tab .name { display: inline-block; }
-  .loopctr { display: flex; align-items: center; padding: 0 18px; border-left: 1px solid var(--line); color: var(--dim); }
-  .loopctr b { color: var(--text); font-weight: 600; display: inline-block; margin: 0 4px; }
-  .status { position: fixed; bottom: 0; left: 0; right: 0; height: 26px; z-index: 80; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 11px; color: var(--dim); background: rgba(10,11,13,.9); border-top: 1px solid var(--line); }
-  .status .l, .status .r { display: flex; gap: 18px; align-items: center; }
-  .status .branch { color: var(--text); display: flex; gap: 6px; align-items: center; }
-  .status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amp); box-shadow: 0 0 10px var(--amp); }
-  .status #techVal { color: var(--text); }
-  .gutter { position: fixed; top: 44px; bottom: 26px; left: 0; width: 46px; z-index: 70; overflow: hidden; border-right: 1px solid var(--line); background: rgba(10,11,13,.6); font-size: 11px; color: var(--mute); text-align: right; padding-right: 10px; }
+  .gutter { position: fixed; top: 44px; bottom: 0; left: 0; width: 46px; z-index: 70; overflow: hidden; border-right: 1px solid var(--line); background: rgba(10,11,13,.6); font-size: 11px; color: var(--mute); text-align: right; padding-right: 10px; }
   .gutter div { height: 24px; line-height: 24px; }
   .gutter div.cur { color: var(--amp); }
-  .progress { position: fixed; right: 0; top: 44px; bottom: 26px; width: 3px; z-index: 70; background: var(--line); }
+  .progress { position: fixed; right: 0; top: 44px; bottom: 0; width: 3px; z-index: 70; background: var(--line); }
   .progress i { position: absolute; inset: 0; background: var(--amp); transform-origin: top; transform: scaleY(0); }
   main { padding-left: 46px; position: relative; z-index: 1; }
 
@@ -486,31 +479,26 @@
 <div class="grain"></div>
 
 <header class="topbar">
-  <div class="brand" data-hover="cursor blinks, name rolls to your real name"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
+  <div class="brand"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
   <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#ch1">Loops</a><a href="#projects">Projects</a><a href="#works">Works</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="socials"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="Instagram">IG</a></div>
-  <div class="loopctr">loop<b id="loopNum">00</b>/ 03</div>
 </header>
 <div class="gutter" id="gutter"></div>
 <div class="progress"><i id="progFill"></i></div>
-<footer class="status">
-  <div class="l"><span class="branch"><i class="dot"></i>main</span><span>technique · <span id="techVal">code figure compiles on scroll</span></span></div>
-  <div class="r"><span id="lnCol">Ln 1, Col 1</span><span>UTF-8</span><span>preview · sample copy</span></div>
-</footer>
 <svg class="pick" id="pick" viewBox="0 0 28 32"><path d="M14 31C6 24 1 15 1 8 1 3 7 1 14 1s13 2 13 7c0 7-5 16-13 23Z" fill="#f2f2f0"/><path d="M9 9h10" stroke="#0a0b0d" stroke-width="1.5" stroke-linecap="round"/></svg>
 
 <main>
 <!-- ================= HERO (build A) ================= -->
-<section id="home" data-loop="00" data-file="hero.tsx" data-tech="code portrait in front of the name">
+<section id="home" data-file="hero.tsx">
   <div class="h-type"><span class="l1 rgb-v"><span>Jireh Rabbi</span></span><span class="l2"><span>Bernardo</span></span></div>
-  <canvas id="heroFig" data-hover="code figure scatters away from your cursor"></canvas>
+  <canvas id="heroFig"></canvas>
   <div class="h-left"><div class="boot" id="boot"></div><div class="alias"><span class="p">$</span><span class="typed" id="aliasTyped"></span><span class="caret"></span></div><div class="est">CS · PUP Manila · est. 2023</div><a class="round" href="#about" aria-label="Scroll to about">↘</a></div>
   <div class="h-right"><p>I build secure systems, data tools and the web, and I don't stop at the first wall.</p><ul><li>Security</li><li>Full stack</li><li>Data systems</li><li>Machine learning</li></ul></div>
 </section>
 
 <!-- ================= ABOUT (reel style) ================= -->
-<section id="about" class="rb-about" data-loop="00" data-file="about.md" data-tech="card expands out of a generative painting">
+<section id="about" class="rb-about" data-file="about.md">
   <canvas class="night"></canvas>
   <div class="card">
     <div class="beam"></div>
@@ -530,7 +518,7 @@
 </section>
 
 <!-- ================= EXPERIENCE (build A) ================= -->
-<section id="experience" class="rb-rail" data-loop="00" data-file="experience.log" data-tech="kinetic rail, ghost type, velocity skew">
+<section id="experience" class="rb-rail" data-file="experience.log">
   <div class="ghost" style="top:6vh;left:4vw" data-speed=".35">SECURE · CREATIVE · CURIOUS</div>
   <div class="ghost fill" style="bottom:4vh;left:20vw" data-speed=".7">2023 — 2026 — ∞</div>
   <div class="bar"><i></i></div>
@@ -547,13 +535,13 @@
 </section>
 
 <!-- ================= LOOP 01 ================= -->
-<section id="ch1" data-loop="01" data-file="authz/policy.go" data-tech="code types in line by line, minimap tracks scroll">
+<section id="ch1" data-file="authz/policy.go">
   <div class="left">
     <span class="mono-s kicker">Loop 01 · the problem</span>
     <p class="statement">
       <span class="line"><span>A security app where</span></span>
       <span class="line"><span>every record has to know</span></span>
-      <span class="line"><span><em class="a redact" data-hover="redaction bar sweeps the phrase">who is allowed</em> to see it.</span></span>
+      <span class="line"><span><em class="a redact">who is allowed</em> to see it.</span></span>
     </p>
     <div class="facts"><div><b>3</b>roles</div><div><b>1</b>policy layer</div><div><b>100</b>% of decisions audited</div></div>
     <div class="tags" style="margin-top:26px"><span class="tag">Go</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">RBAC</span></div>
@@ -590,7 +578,7 @@
 </section>
 
 <!-- ================= WALL ================= -->
-<section id="wall" data-loop="01" data-file="attempts.diff" data-tech="pinned horizontal scroll through pull requests">
+<section id="wall" data-file="attempts.diff">
   <div class="wall-track">
     <div class="wall-head"><span class="mono-s kicker">Loop 01 · the wall</span><h2 class="h-serif" style="margin-top:14px">The <i>wall.</i></h2><p>Three pull requests. Two got reverted. Scroll sideways through them.</p></div>
 
@@ -664,7 +652,7 @@
 </section>
 
 <!-- ================= GYM ================= -->
-<section id="gym" data-loop="01" data-file="rest.js" data-tech="terminal streams in step with scroll, reps scrub the bar">
+<section id="gym" data-file="rest.js">
   <canvas id="chalk"></canvas>
   <div class="win term">
     <div class="win-h"><span><b>zsh</b> · rest.js</span><span>pid 4021</span></div>
@@ -693,7 +681,7 @@
 </section>
 
 <!-- ================= BREAKTHROUGH ================= -->
-<section id="click" data-loop="01" data-file="build.log" data-tech="build log runs, spark opens into the result">
+<section id="click" data-file="build.log">
   <div class="win buildlog">
     <div class="win-h"><span><b>zsh</b> · make build</span><span>sentinelops</span></div>
     <div class="body" id="buildLog">
@@ -726,7 +714,7 @@
 </section>
 
 <!-- ================= LOOP 02 · APC INVENTORY ================= -->
-<section id="inv" data-loop="02" data-file="inventory/stock_card.sql" data-tech="stock card fills row by row, split-flap counter, SOP checklist ticks">
+<section id="inv" data-file="inventory/stock_card.sql">
   <div class="left">
     <span class="mono-s kicker">Loop 02 · the problem</span>
     <p class="statement">
@@ -740,7 +728,7 @@
   </div>
   <div>
     <div class="win ledger">
-      <div class="win-h"><span><b>stock card</b> · LOT A2611 · exp 2027-03-15</span><span class="flap" id="flap" data-hover="split-flap counter flips like an airport board"><span>0</span><span>0</span><span>0</span></span></div>
+      <div class="win-h"><span><b>stock card</b> · LOT A2611 · exp 2027-03-15</span><span class="flap" id="flap"><span>0</span><span>0</span><span>0</span></span></div>
       <div class="lg-head"><span>date</span><span>document</span><span>in</span><span>out</span><span>balance</span></div>
       <div class="lg-body" id="ledgerRows">
         <div class="lg-row" data-bal="120"><span>Aug 21</span><span>RR-0412 receiving</span><span class="in">+120</span><span></span><span>120</span></div>
@@ -761,7 +749,7 @@
   </div>
 </section>
 
-<section id="invwall" data-loop="02" data-file="race.log" data-tech="race condition replayed step by step as you scroll">
+<section id="invwall" data-file="race.log">
   <div class="iw-l">
     <span class="mono-s kicker">Loop 02 · the wall</span>
     <h2 class="h-serif" style="margin-top:14px">The screens <i>looked fine.</i></h2>
@@ -787,7 +775,7 @@
   </div>
 </section>
 
-<section id="guitar" data-loop="02" data-file="riff.tab" data-tech="strings are the timeline, notes are transactions, pluck them">
+<section id="guitar" data-file="riff.tab">
   <div class="g-head">
     <span class="mono-s kicker">Loop 02 · stepping away</span>
     <h2 class="h-serif">Two notes at once is a <i>chord.</i><br>Two writes at once is a <i>bug.</i></h2>
@@ -807,7 +795,7 @@
   <span class="mono-s g-hint">move across the strings</span>
 </section>
 
-<section id="invfix" data-loop="02" data-file="migrations/0007_integrity.sql" data-tech="lock, FEFO pick and integrity tests play in sequence">
+<section id="invfix" data-file="migrations/0007_integrity.sql">
   <div class="if-l">
     <span class="mono-s kicker">Loop 02 · the breakthrough</span>
     <h2 class="h-serif" style="margin-top:14px">The database <i>keeps the books.</i></h2>
@@ -843,7 +831,7 @@
 </section>
 
 <!-- ================= LOOP 03 · CIB ================= -->
-<section id="ch2" data-loop="03" data-file="cib/model.py" data-tech="a wall of videos where every account looks normal">
+<section id="ch2" data-file="cib/model.py">
   <div class="ch2-copy">
     <span class="mono-s kicker">Loop 03 · the problem</span>
     <h2 class="h-serif">Fake crowds, <i>real views.</i></h2>
@@ -855,7 +843,7 @@
 </section>
 
 <!-- ================= CHESS ================= -->
-<section id="chess" data-loop="03" data-file="game.pgn" data-tech="one move per scroll notch, engine eval follows">
+<section id="chess" data-file="game.pgn">
   <div class="chess-copy">
     <span class="mono-s kicker">Loop 03 · stepping away</span>
     <h2 class="h-serif">See the board, <i>not the square.</i></h2>
@@ -876,7 +864,7 @@
 </section>
 
 <!-- ================= LOOP 03 · CIB BREAKTHROUGH ================= -->
-<section id="cibfix" data-loop="03" data-file="cluster_07.json" data-tech="the wall regroups into a network, SHAP says why">
+<section id="cibfix" data-file="cluster_07.json">
   <div class="ch2-copy">
     <span class="mono-s kicker">Loop 03 · the breakthrough</span>
     <h2 class="h-serif">Look at <i>the crowd.</i></h2>
@@ -896,7 +884,7 @@
 </section>
 
 <!-- ================= SHIPPED (reel style curved carousel) ================= -->
-<section id="projects" class="rb-curve light" data-loop="→" data-file="shipped/" data-tech="curved carousel of real screenshots">
+<section id="projects" class="rb-curve light" data-file="shipped/">
   <div class="sec-head"><span class="mono-s">Shipped work</span><h2>Built for<br>Amazing Pharma</h2></div>
   <div class="stage"><div class="ring"></div></div>
   <div class="cap"></div>
@@ -904,7 +892,7 @@
 </section>
 
 <!-- ================= WORKS INDEX (build A) ================= -->
-<section id="works" class="rb-works light" data-loop="→" data-file="works/index" data-tech="hexagon ring folds into a drum, scroll or drag">
+<section id="works" class="rb-works light" data-file="works/index">
   <div class="sec-head"><span class="mono-s">Every project</span><h2>Works '26</h2></div>
   <div class="stage"></div>
   <div class="center">WORKS '26</div>
@@ -914,7 +902,7 @@
 </section>
 
 <!-- ================= SERVICES (build A) ================= -->
-<section id="services" class="light" data-loop="→" data-file="services.md" data-tech="accordion with eased height">
+<section id="services" class="light" data-file="services.md">
   <div class="intro"><h2>What I build</h2><p>Systems that stay honest under pressure, interfaces that feel considered, and research that explains itself.</p></div>
   <div class="rb-acc" id="acc">
     <div class="item"><div class="head"><span>01</span><b>Secure web systems</b><i>+</i></div><div class="body"><div><p>Authentication, role based access and per-object authorization designed in from the start, with audit trails that answer who did what.</p><div class="del"><span>Deliverables · threat model, RBAC, audit log, hardened API</span><a href="#contact">Inquire ↗</a></div></div></div></div>
@@ -925,7 +913,7 @@
 </section>
 
 <!-- ================= BOOKS ================= -->
-<section id="books" data-loop="∞" data-file="books.md" data-tech="pages flip with scroll, reading list in a terminal">
+<section id="books" data-file="books.md">
   <div class="books-l">
     <span class="mono-s kicker">Epilogue · always learning</span>
     <h2 class="h-serif">Every page is <i>another loop.</i></h2>
@@ -939,7 +927,7 @@
 </section>
 
 <!-- ================= FINALE ================= -->
-<section id="finale" data-loop="→" data-file="COMMIT_EDITMSG" data-tech="every character regroups into one shape">
+<section id="finale" data-file="COMMIT_EDITMSG">
   <canvas id="figBird"></canvas>
   <div class="fin-top"><span id="ft1">Every line from every loop.</span><span id="ft2" style="color:var(--amp);font-style:italic">It was one picture all along.</span></div>
   <div class="win commit"><div class="win-h"><span><b>zsh</b> · git commit</span><span>main</span></div>
@@ -948,7 +936,7 @@
 </section>
 
 <!-- ================= LET'S TALK (reel style) ================= -->
-<section id="contact" class="rb-talk" data-loop="→" data-file="contact.sh" data-tech="glitch type and pill buttons">
+<section id="contact" class="rb-talk" data-file="contact.sh">
   <span class="mono-s kicker">Next loop</span>
   <h2 class="glitch" data-text="Let's talk">Let's talk</h2>
   <div class="row"><a class="pill" href="#">GitHub</a><a class="pill" href="#">LinkedIn</a><a class="pill" href="#">Instagram</a><a class="pill" href="#">Résumé</a><a class="pill solid" href="#">Contact me</a></div>
@@ -1085,7 +1073,6 @@ document.querySelectorAll('.pr').forEach(card => {
   card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
     card.style.setProperty('--gx', px * 100 + '%'); card.style.setProperty('--gy', py * 100 + '%'); gsap.to(card, { rotateY: (px - .5) * 10, rotateX: (.5 - py) * 8, duration: .5, ease: 'power3.out' }); });
   card.addEventListener('pointerleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .9, ease: 'elastic.out(1, .4)' }));
-  card.dataset.hover = 'pull request tilts toward cursor';
 });
 document.querySelectorAll('#gitgraph .gl').forEach(p => { const l = p.getTotalLength(); p.dataset.dash = p.getAttribute('stroke-dasharray') || ''; gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
 gsap.timeline({ scrollTrigger: { trigger: '.graph', containerAnimation: hTween, start: 'left 85%', end: 'right 60%', scrub: true } })
@@ -1137,7 +1124,7 @@ gsap.to('#inv .statement .line > span', { y: 0, duration: 1.1, ease: 'expo.out',
 gsap.from('.inv-facts b', { textContent: 0, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 }, stagger: .15, scrollTrigger: { trigger: '.inv-facts', start: 'top 85%' } });
 const SOPS = ['Receiving', 'QA inspection', 'Storage', 'Temperature', 'Stock card', 'FEFO / FIFO', 'Counting', 'Near-expiry', 'Dispatch', 'Returns', 'Non-conformance', 'Housekeeping', 'Traceability', 'Records', 'Review'];
 const sopGrid = document.getElementById('sopGrid');
-sopGrid.innerHTML = SOPS.map((s, i) => `<div data-hover="SOP ${i + 1} ticks off when it is covered"><i>✓</i>${String(i + 1).padStart(2, '0')} ${s}</div>`).join('');
+sopGrid.innerHTML = SOPS.map((s, i) => `<div><i>✓</i>${String(i + 1).padStart(2, '0')} ${s}</div>`).join('');
 const ledgerRows = gsap.utils.toArray('#ledgerRows .lg-row'), flap = document.getElementById('flap'), sopCells = [...sopGrid.children], sopCount = document.getElementById('sopCount');
 gsap.set(ledgerRows, { opacity: 0, x: -14 });
 let ledgerN = -1, sopK = -1;
@@ -1202,8 +1189,8 @@ gsap.timeline({ scrollTrigger: { trigger: '#guitar', start: 'top top', end: '+=2
   .to('#gLog div', { opacity: 1, stagger: .045, duration: .03 }, .62)
   .to('#gcap3', { opacity: 1, duration: .05 }, .74).to({}, { duration: .1 }, .92);
 const pick = document.getElementById('pick'); const pX = gsap.quickTo(pick, 'x', { duration: .25, ease: 'power3.out' }), pY = gsap.quickTo(pick, 'y', { duration: .25, ease: 'power3.out' }); let lastPX = 0;
-guitarEl.addEventListener('pointerenter', () => { gsap.to(pick, { opacity: 1, scale: 1, duration: .3 }); showTech('hover · cursor becomes a guitar pick'); });
-guitarEl.addEventListener('pointerleave', () => { gsap.to(pick, { opacity: 0, scale: .4, duration: .3 }); showTech(sectionTech); });
+guitarEl.addEventListener('pointerenter', () => gsap.to(pick, { opacity: 1, scale: 1, duration: .3 }));
+guitarEl.addEventListener('pointerleave', () => gsap.to(pick, { opacity: 0, scale: .4, duration: .3 }));
 guitarEl.addEventListener('pointermove', e => { pX(e.clientX); pY(e.clientY); gsap.to(pick, { rotation: clamp(-35, 35, (e.clientX - lastPX) * 2), duration: .3 }); lastPX = e.clientX; });
 
 /* ---------- LOOP 02 breakthrough ---------- */
@@ -1313,7 +1300,7 @@ const bookEl = document.getElementById('book');
 const faceHTML = ([chp, h, hl, m], back) => `<span class="chp">${chp}</span>${h ? `<h3>${h}</h3>` : '<div style="height:20px"></div>'}<div class="lnb"></div><div class="lnb"></div><div class="lnb s"></div><span class="hl">${hl}</span><div class="lnb"></div><div class="lnb"></div><div class="lnb s"></div>${back ? `<span class="pg">${m}</span>` : `<span class="mg">${m}</span>`}`;
 const pageEls = PAGES.map((pg, i) => { const el = document.createElement('div'); el.className = 'page'; el.style.zIndex = PAGES.length - i; el.innerHTML = `<div class="face front">${faceHTML(pg.f)}</div><div class="face back">${faceHTML(pg.b, true)}</div>`; bookEl.appendChild(el); return el; });
 const LS = [['-rw-r--r--', 'your_favorite.epub', 'reading'], ['-rw-r--r--', 'book_title_02.pdf', 'done'], ['-rw-r--r--', 'book_title_03.epub', 'done'], ['-rw-r--r--', 'pillow_thoughts.txt', 'notes'], ['-rw-r--r--', 'book_title_05.epub', 'queued']];
-document.getElementById('lsBody').innerHTML = LS.map(([perm, n, s]) => `<div class="row" data-hover="row highlights like a terminal selection"><span>${perm}</span><b>${n}</b><span>${s}</span></div>`).join('') + '<div style="margin-top:6px"><span class="ph">placeholder · your real reading list</span></div>';
+document.getElementById('lsBody').innerHTML = LS.map(([perm, n, s]) => `<div class="row"><span>${perm}</span><b>${n}</b><span>${s}</span></div>`).join('') + '<div style="margin-top:6px"><span class="ph">placeholder · your real reading list</span></div>';
 const bookTl = gsap.timeline({ scrollTrigger: { trigger: '#books', start: 'top top', end: '+=280%', scrub: 1, pin: true } });
 bookTl.from('#book', { rotateX: 26, y: 70, opacity: 0, duration: .6 }).from('#lsBody .row', { x: -16, opacity: 0, stagger: .08, duration: .2 }, 0);
 pageEls.forEach((el, i) => bookTl.to(el, { rotateY: -180, duration: 1, ease: 'power2.inOut' }, .8 + i).set(el, { zIndex: PAGES.length + i + 1 }, .8 + i + .5));
@@ -1343,40 +1330,33 @@ gsap.timeline({ scrollTrigger: { trigger: '#finale', start: 'top top', end: '+=3
   .fromTo('.commit', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 1.4)
   .to('#commitOut', { opacity: 1, duration: .1 }, 2.5).to({}, { duration: .4 }, 2.6);
 
-/* ---------- chrome: tabs, loop counter, gutter, status ---------- */
-const loopNum = document.getElementById('loopNum'), techVal = document.getElementById('techVal'), tabName = document.getElementById('tabName');
-let sectionTech = techVal.textContent;
-function showTech(text) { techVal.textContent = text; gsap.fromTo(techVal, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .3, overwrite: true }); }
-document.querySelectorAll('section[data-tech]').forEach(sec => {
+/* ---------- chrome: tab name, gutter ---------- */
+const tabName = document.getElementById('tabName');
+document.querySelectorAll('section[data-file]').forEach(sec => {
   const host = sec.parentElement.classList.contains('pin-spacer') ? sec.parentElement : sec;
   ScrollTrigger.create({ trigger: host, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (!s.isActive) return;
-    if (loopNum.textContent !== sec.dataset.loop) { loopNum.textContent = sec.dataset.loop; gsap.fromTo(loopNum, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, ease: 'expo.out' }); }
-    if (tabName.textContent !== sec.dataset.file) { gsap.fromTo(tabName, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: .35 }); tabName.textContent = sec.dataset.file; }
-    sectionTech = sec.dataset.tech; showTech(sectionTech); } });
+    if (tabName.textContent !== sec.dataset.file) { gsap.fromTo(tabName, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: .35 }); tabName.textContent = sec.dataset.file; } } });
 });
 gsap.to('#progFill', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
-const gutter = document.getElementById('gutter'), lnCol = document.getElementById('lnCol'), GL = 24;
+const gutter = document.getElementById('gutter'), GL = 24;
 const gl = Array.from({ length: 60 }, () => { const d = document.createElement('div'); gutter.appendChild(d); return d; });
 // line numbers only change when the scroll crosses a line; between crossings just the offset moves
-let gFirst = -1, lnText = '';
+let gFirst = -1;
 function updGutter() { const y = scrollY, first = Math.floor(y / GL), mid = first + Math.floor(innerHeight / GL / 2);
   if (first !== gFirst) { gFirst = first; gutter.scrollTop = 0; gl.forEach((d, i) => { d.textContent = first + i + 1; d.classList.toggle('cur', first + i === mid); }); }
-  gutter.firstChild.style.marginTop = -(y % GL) + 'px';
-  const t = `Ln ${mid + 1}, Col ${(Math.abs(velocity()) * 3 | 0) % 80 + 1}`; if (t !== lnText) lnCol.textContent = lnText = t; }
+  gutter.firstChild.style.marginTop = -(y % GL) + 'px'; }
 updGutter(); (lenis ? lenis.on('scroll', updGutter) : addEventListener('scroll', updGutter));
 
 /* ---------- micro interactions ---------- */
-document.querySelectorAll('[data-hover]').forEach(el => { el.addEventListener('mouseenter', () => showTech('hover · ' + el.dataset.hover)); el.addEventListener('mouseleave', () => showTech(sectionTech)); });
-document.querySelectorAll('#policy .ln').forEach(l => { l.addEventListener('mouseenter', () => l.dataset.blame && showTech('hover · git blame on line ' + l.dataset.n)); l.addEventListener('mouseleave', () => showTech(sectionTech)); });
 document.querySelectorAll('[data-roll]').forEach(el => { const text = el.textContent; el.setAttribute('aria-label', text); el.innerHTML = [...text].map((c, i) => `<span class="c" aria-hidden="true" style="--i:${i}">${c}</span>`).join(''); });
 const cta = document.querySelector('.cta') || document.createElement('a');
 const setOrigin = e => { const r = cta.getBoundingClientRect(); cta.style.setProperty('--x', (e.clientX - r.left) + 'px'); cta.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
 cta.addEventListener('pointerenter', setOrigin);
 cta.addEventListener('pointermove', e => { const r = cta.getBoundingClientRect(); gsap.to(cta, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .5, duration: .4, ease: 'power3.out' }); });
 cta.addEventListener('pointerleave', e => { setOrigin(e); gsap.to(cta, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, .35)' }); });
-document.querySelectorAll('.tag').forEach(tag => { const final = tag.textContent; let raf; tag.addEventListener('mouseenter', () => { showTech('hover · text decodes like a terminal'); let frame = 0; cancelAnimationFrame(raf);
+document.querySelectorAll('.tag').forEach(tag => { const final = tag.textContent; let raf; tag.addEventListener('mouseenter', () => { let frame = 0; cancelAnimationFrame(raf);
   (function tick() { tag.textContent = [...final].map((c, i) => i < frame / 2 || c === ' ' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join(''); if (frame++ < final.length * 2) raf = requestAnimationFrame(tick); else tag.textContent = final; })(); });
-  tag.addEventListener('mouseleave', () => showTech(sectionTech)); });
+});
 
 ScrollTrigger.addEventListener('refresh', () => lenis && lenis.resize());
 document.querySelectorAll('h2.h-serif').forEach(h => h.classList.add('rgb-v'));

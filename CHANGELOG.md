@@ -15,3 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Dark editor visual direction recorded in ADR 0002
 - README badges, story and design overview
 - `design/` branch prefix in the contribution guide
+- Two v5 prototypes for review, build A on the reference reel's structure and build B on the v4 loop story, sharing one component kit and real project screenshots
+- Build C combining A and B, with the sparrow quote kept to the finale only
+- Pure black and white build C with the {rb} logo, block cursor favicon and an About card built around the mark
+- Logo and colour explorations in docs/design/logo

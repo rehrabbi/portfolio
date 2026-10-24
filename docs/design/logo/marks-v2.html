@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rabbyte · logo concepts v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0a0b0d; --ink: #e8e4db; --dim: #7c8490; --line: #1e2228; --amp: #ff5a1f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "JetBrains Mono", monospace; padding: 48px 4vw 80px; }
+  header { max-width: 1200px; margin: 0 auto 36px; }
+  header h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 54px; line-height: 1; }
+  header h1 i { color: var(--amp); }
+  header p { margin-top: 12px; color: var(--dim); font-size: 13px; line-height: 1.7; max-width: 70ch; }
+  .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .c { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .c:hover { border-color: #3a3f48; transform: translateY(-4px); }
+  .c.sel { border-color: var(--amp); box-shadow: 0 0 0 1px var(--amp); }
+  .stage { height: 300px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, #15171b, var(--bg) 70%); position: relative; }
+  .stage svg { width: 200px; height: 200px; overflow: visible; }
+  .stage .replay { position: absolute; right: 12px; top: 12px; font-size: 10px; color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
+  .info { padding: 20px 22px 22px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .info h3 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--amp); }
+  .info h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 30px; line-height: 1.05; }
+  .info p { font-size: 12px; line-height: 1.75; color: #b6b2aa; }
+  .lock { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 24px; letter-spacing: .01em; padding-top: 4px; }
+  .lock svg { width: 38px; height: 38px; overflow: visible; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  .chip { width: 52px; height: 52px; border-radius: 12px; background: #15171b; display: grid; place-items: center; border: 1px solid var(--line); }
+  .chip svg { width: 32px; height: 32px; }
+  .chip.s svg { width: 16px; height: 16px; }
+  .chip.light { background: #eeebe5; }
+  .lightlock { display: flex; align-items: center; gap: 10px; background: #eeebe5; color: #141414; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 18px; }
+  .lightlock svg { width: 28px; height: 28px; }
+  .tag { font-size: 10px; color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
+  footer { max-width: 1200px; margin: 36px auto 0; border: 1px solid var(--line); border-radius: 14px; padding: 22px; font-size: 12px; line-height: 1.8; color: #b6b2aa; }
+  footer b { color: var(--amp); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 6px; }
+</style></head><body>
+<header>
+  <h1>Three marks for <i>rabbyte</i>, no birds</h1>
+  <p>Each one is built by hand from simple geometry, says something only true about you, and still works at 16 pixels. Click a card to replay its animation. Orange stays the single accent in all three.</p>
+</header>
+<div class="grid">
+  <div class="c" data-k="loop"><div class="stage"><svg viewBox="16 12 58 36" data-mark="loop" data-anim></svg><span class="replay">click to replay</span></div>
+    <div class="info"><h3>01 · Loop</h3><h2>Around, around, then forward.</h2>
+      <p>A squared spiral, the way a problem keeps you going around the same walls, then one line breaks out and runs forward to a cursor. Your whole loop, from stuck to shipped, in one stroke.</p>
+      <div class="lock"><svg viewBox="16 12 58 36" data-mark="loop"></svg>rabbyte</div>
+      <div class="row"><div class="chip"><svg viewBox="16 12 58 36" data-mark="loop"></svg></div><div class="chip s"><svg viewBox="16 12 58 36" data-mark="loop"></svg></div><div class="lightlock"><svg viewBox="16 12 58 36" data-mark="loop" data-light></svg>rabbyte</div></div>
+      <span class="tag">story · motion · abstract</span></div></div>
+
+  <div class="c" data-k="rb"><div class="stage"><svg viewBox="2 2 64 60" data-mark="rb" data-anim></svg><span class="replay">click to replay</span></div>
+    <div class="info"><h3>02 · rb_</h3><h2>Your initials as one line.</h2>
+      <p>The arm of the r runs straight into the bowl of the b, so your initials are drawn without lifting the pen. A cursor waits after them, because you are still writing.</p>
+      <div class="lock"><svg viewBox="2 2 64 60" data-mark="rb"></svg>rabbyte</div>
+      <div class="row"><div class="chip"><svg viewBox="2 2 64 60" data-mark="rb"></svg></div><div class="chip s"><svg viewBox="2 2 64 60" data-mark="rb"></svg></div><div class="lightlock"><svg viewBox="2 2 64 60" data-mark="rb" data-light></svg>rabbyte</div></div>
+      <span class="tag">monogram · formal · code</span></div></div>
+
+  <div class="c" data-k="brace"><div class="stage"><svg viewBox="0 6 92 52" data-mark="brace" data-anim></svg><span class="replay">click to replay</span></div>
+    <div class="info"><h3>03 · {rb}</h3><h2>Rabbi, wrapped in code.</h2>
+      <p>Your initials inside a pair of braces, the way a value sits inside a block of code. The braces are drawn custom, slightly heavier than the letters, and they open like doors in the animation.</p>
+      <div class="lock"><svg viewBox="0 6 92 52" data-mark="brace"></svg>rabbyte</div>
+      <div class="row"><div class="chip"><svg viewBox="0 6 92 52" data-mark="brace"></svg></div><div class="chip s"><svg viewBox="0 6 92 52" data-mark="brace"></svg></div><div class="lightlock"><svg viewBox="0 6 92 52" data-mark="brace" data-light></svg>rabbyte</div></div>
+      <span class="tag">wordmark · developer · bold</span></div></div>
+</div>
+<footer><b>Where it goes</b>The chosen mark replaces the spiral in the top bar and the loading screen, becomes the favicon, and takes over the About card. Instead of a second portrait, the card opens onto the mark building itself, large, while short lines explain what it stands for.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const AMP = '#ff5a1f';
+const MARKS = {
+  loop(ink) {
+    return `<path class="s" d="M34 30 V24 H28 V36 H40 V18 H22 V42 H58" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="cur" x="61" y="39.6" width="9" height="4.8" rx="1.5" fill="${AMP}"/>`;
+  },
+  rb(ink) {
+    return `<path class="s" d="M10 54 V28 M10 36 C10 30 15 27 22 27 H38 A13.5 13.5 0 0 1 38 54 H31 V8" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="cur" x="55" y="50" width="10" height="4.5" rx="1.5" fill="${AMP}"/>`;
+  },
+  brace(ink) {
+    return `<path class="bl" d="M18 10 C10 10 11 18 11 24 C11 29 9 32 4 32 C9 32 11 35 11 40 C11 46 10 54 18 54" fill="none" stroke="${AMP}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="br" d="M74 10 C82 10 81 18 81 24 C81 29 83 32 88 32 C83 32 81 35 81 40 C81 46 82 54 74 54" fill="none" stroke="${AMP}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="s" d="M28 50 V30 M28 37 C28 32 32 30 38 30" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>
+      <path class="s" d="M48 14 V50 M48 40 A10 10 0 1 1 58 50 L48 50" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  },
+};
+document.querySelectorAll('svg[data-mark]').forEach(svg => {
+  const light = svg.hasAttribute('data-light');
+  svg.innerHTML = MARKS[svg.dataset.mark](light ? '#141414' : '#e8e4db');
+});
+const draw = els => els.forEach(x => { const l = x.getTotalLength(); gsap.set(x, { strokeDasharray: l, strokeDashoffset: l }); });
+const ANIM = {
+  loop(svg) {
+    draw(svg.querySelectorAll('.s'));
+    return gsap.timeline()
+      .to(svg.querySelector('.s'), { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' })
+      .from(svg.querySelector('.cur'), { scaleX: 0, transformOrigin: 'left center', duration: .25, ease: 'back.out(3)' })
+      .to(svg.querySelector('.cur'), { opacity: 0, duration: .01, repeat: 7, yoyo: true, repeatDelay: .4 });
+  },
+  rb(svg) {
+    draw(svg.querySelectorAll('.s'));
+    return gsap.timeline()
+      .to(svg.querySelector('.s'), { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' })
+      .from(svg.querySelector('.cur'), { scaleX: 0, transformOrigin: 'left center', duration: .25 })
+      .to(svg.querySelector('.cur'), { opacity: 0, duration: .01, repeat: 7, yoyo: true, repeatDelay: .4 });
+  },
+  brace(svg) {
+    draw(svg.querySelectorAll('.s'));
+    return gsap.timeline()
+      .from(svg.querySelector('.bl'), { x: 30, duration: .7, ease: 'expo.out' })
+      .from(svg.querySelector('.br'), { x: -30, duration: .7, ease: 'expo.out' }, '<')
+      .to(svg.querySelectorAll('.s'), { strokeDashoffset: 0, duration: .7, stagger: .2, ease: 'power2.inOut' }, '-=.25')
+      .to(svg.querySelectorAll('.bl, .br'), { scaleY: 1.08, transformOrigin: 'center', duration: .14, yoyo: true, repeat: 1 });
+  },
+};
+document.querySelectorAll('.c').forEach(c => {
+  const svg = c.querySelector('svg[data-anim]'), k = svg.dataset.mark; let tl = ANIM[k](svg);
+  c.addEventListener('click', () => { document.querySelectorAll('.c').forEach(o => o.classList.remove('sel')); c.classList.add('sel'); tl.kill(); svg.innerHTML = MARKS[k]('#e8e4db'); tl = ANIM[k](svg); });
+});
+</script></body></html>

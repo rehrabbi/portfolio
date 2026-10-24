@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-10-24
+
 ### Changed
 
 - Once the About card fills the screen, the logo reveal plays on its own instead of following the scroll, and scrolling pauses the first time until it finishes. The About section is a shorter scroll as a result

@@ -11,6 +11,7 @@
       canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); this.mouse = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio }; });
       canvas.addEventListener('pointerleave', () => this.mouse = { x: -9999, y: -9999 });
       addEventListener('resize', () => this.layout());
+      document.fonts.ready.then(() => this.idle = false); // one more frame once JetBrains Mono replaces the fallback face
     }
     load(src) {
       const probe = document.createElement('canvas'), pw = 240, ph = Math.round(240 * src.height / src.width);
@@ -32,10 +33,12 @@
       const r = this.cv.getBoundingClientRect(); if (!r.width) return;
       this.cv.width = r.width * devicePixelRatio; this.cv.height = r.height * devicePixelRatio;
       const W = this.cv.width, H = this.cv.height; this.ch = Math.min(H / this.rows, (W / this.cols) / this.aspect) * this.fit; this.cw = this.ch * this.aspect;
-      this.offX = (W - this.cw * this.cols) / 2; this.offY = (H - this.ch * this.rows) / 2 + (this.offYShift || 0) * H;
+      this.offX = (W - this.cw * this.cols) / 2; this.offY = (H - this.ch * this.rows) / 2 + (this.offYShift || 0) * H; this.idle = false;
     }
     draw() {
       if (!this.ch) this.layout();
+      // fully compiled and no cursor nearby: the last frame is still correct, skip the redraw
+      const still = this.p >= 1 && this.mouse.x < -999; if (still && this.idle) return; this.idle = still;
       const { ctx, cw, ch } = this, W = this.cv.width, H = this.cv.height, p = this.p; this.frame++;
       ctx.clearRect(0, 0, W, H); ctx.font = `${ch * .92}px "JetBrains Mono", monospace`; ctx.textBaseline = 'top';
       const mx = this.mouse.x, my = this.mouse.y, rad = 90 * devicePixelRatio;
@@ -55,26 +58,47 @@
   }
   window.CodeFigure = window.CodeFigure || CodeFigure;
 
-  function runWhenVisible(el, fn) { let on = false; new IntersectionObserver(es => on = es[0].isIntersecting).observe(el); (function loop() { if (on) fn(); requestAnimationFrame(loop); })(); }
+  // the frame loop only exists while el is on screen; the negative margin keeps a section that merely touches the viewport edge from counting
+  function runWhenVisible(el, fn) {
+    let raf = 0; const loop = () => { fn(); raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { if (es[0].isIntersecting) raf = raf || requestAnimationFrame(loop); else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '-4px 0px' }).observe(el);
+  }
 
-  /* ---------- preloader: name glows in while a light trail draws a ring ---------- */
+  /* ---------- preloader: name glows in while a knight tours the board behind it ---------- */
   function preloader({ word = 'rabbyte', lenis, onDone }) {
     const el = document.createElement('div'); el.className = 'rb-pre';
-    el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · gym · guitar · chess · books</div></div>
-      <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><path/><circle r="4"/></svg></div><div class="pct">000</div>`;
+    el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · gym · guitar · chess · books</div><div class="pgn"></div></div>
+      <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`;
     document.body.appendChild(el); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
-    const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct');
-    const r = wordEl.getBoundingClientRect(), R = Math.max(r.width, r.height) * .62, n = 220; let d = '';
-    for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2, rr = R * (1 + .07 * Math.sin(a * 5) + .04 * Math.sin(a * 9 + 1)); d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr * .72).toFixed(1); }
+    const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), board = svg.querySelector('.board'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct'), pgn = el.querySelector('.pgn');
+    const r = wordEl.getBoundingClientRect(), S = Math.min(innerHeight * .86, innerWidth * .94, Math.max(r.width, r.height) * 1.05), c = S / 8, files = 'abcdefgh';
+    const X = f => (f - 3.5) * c, Y = k => (3.5 - k) * c; let cells = '';
+    for (let k = 0; k < 8; k++) for (let f = 0; f < 8; f++) cells += `<rect class="${(f + k) % 2 ? 'lt' : 'dk'}" x="${X(f) - c / 2}" y="${Y(k) - c / 2}" width="${c}" height="${c}"/>`;
+    for (let i = 0; i < 8; i++) cells += `<text x="${X(i)}" y="${S / 2 + 16}">${files[i]}</text><text x="${-S / 2 - 14}" y="${Y(i) + 4}">${i + 1}</text>`;
+    board.innerHTML = cells; const rects = board.querySelectorAll('rect');
+    // knight's tour from b1 by Warnsdorff's rule: always jump to the square with the fewest onward jumps
+    const J = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], seen = new Set([8]), tour = [[1, 0]];
+    const next = (f, k) => J.map(([a, b]) => [f + a, k + b]).filter(([a, b]) => a >= 0 && a < 8 && b >= 0 && b < 8 && !seen.has(a * 8 + b));
+    while (tour.length < 22) { const opts = next(...tour.at(-1)).sort((p, q) => next(...p).length - next(...q).length); if (!opts.length) break; tour.push(opts[0]); seen.add(opts[0][0] * 8 + opts[0][1]); }
+    // each jump is drawn as an L, long leg first, so every move is exactly 3 squares of path
+    let d = `M${X(1)} ${Y(0)}`;
+    for (let i = 1; i < tour.length; i++) { const [f0, k0] = tour[i - 1], [f1, k1] = tour[i]; d += Math.abs(f1 - f0) === 2 ? `L${X(f1)} ${Y(k0)}L${X(f1)} ${Y(k1)}` : `L${X(f0)} ${Y(k1)}L${X(f1)} ${Y(k1)}`; }
     path.setAttribute('d', d); const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+    rects[1].classList.add('hit'); let lit = 0;
     const st = { p: 0 };
     const tl = gsap.timeline({ onComplete: () => { el.remove(); document.documentElement.style.overflow = ''; lenis && lenis.start(); onDone && onDone(); } });
-    tl.to(el.querySelectorAll('.word span'), { opacity: 1, duration: .5, stagger: .07, ease: 'power2.out' }, .2)
+    tl.from(rects, { opacity: 0, duration: .5, stagger: { grid: [8, 8], from: 'center', amount: .45 } }, 0)
+      .from(board.querySelectorAll('text'), { opacity: 0, duration: .4 }, .4)
+      .to(el.querySelectorAll('.word span'), { opacity: 1, duration: .5, stagger: .07, ease: 'power2.out' }, .2)
       .to('#rbTerm2', { opacity: 1, duration: .2 }, .5)
-      .to(st, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => { path.style.strokeDashoffset = len * (1 - st.p); const pt = path.getPointAtLength(len * st.p); head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y); pct.textContent = String(Math.round(st.p * 100)).padStart(3, '0'); } }, .3)
+      .to(st, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => {
+        path.style.strokeDashoffset = len * (1 - st.p); const pt = path.getPointAtLength(len * st.p); head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y); pct.textContent = String(Math.round(st.p * 100)).padStart(3, '0');
+        const m = Math.min(tour.length - 1, Math.floor(st.p * len / (3 * c) + 1e-3));
+        if (m !== lit) { for (let i = lit + 1; i <= m; i++) rects[tour[i][1] * 8 + tour[i][0]].classList.add('hit'); lit = m; pgn.textContent = tour.slice(1, m + 1).map(([f, k], i) => `${i + 1}.N${files[f]}${k + 1}`).slice(-6).join(' '); }
+      } }, .3)
       .to(head, { attr: { r: 0 }, duration: .3 }, '>-0.1')
       .to(wordEl, { letterSpacing: '.6em', opacity: 0, filter: 'blur(8px)', duration: .55, ease: 'power2.in' }, '>')
-      .to(path, { opacity: 0, duration: .3 }, '<')
+      .to([path, board], { opacity: 0, duration: .3 }, '<')
       .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut' }, '>-0.1');
     return tl;
   }
@@ -91,7 +115,10 @@
   }
   function paintNight(canvas, { seed = 3 } = {}) {
     let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const W = canvas.width = 1800, H = canvas.height = 1000, g = canvas.getContext('2d');
+    // three stacked canvases: the painted sky (static), the moving streaks (redrawn each frame), the hills and sparrow (static)
+    const W = 1800, H = 1000, layer = c => { c.width = W; c.height = H; return c.getContext('2d'); };
+    const fxCv = document.createElement('canvas'), fgCv = document.createElement('canvas'); fxCv.className = fgCv.className = 'night'; canvas.after(fxCv, fgCv);
+    let g = layer(canvas); const fx = layer(fxCv);
     g.fillStyle = '#0d0d0e'; g.fillRect(0, 0, W, H);
     const stars = [{ x: 260, y: 170, r: 90 }, { x: 760, y: 120, r: 70 }, { x: 1180, y: 250, r: 120 }, { x: 1560, y: 140, r: 95 }, { x: 520, y: 360, r: 60 }, { x: 1400, y: 430, r: 55 }];
     const field = (x, y) => {
@@ -107,24 +134,45 @@
       for (let k = 0; k < L; k++) { const [vx, vy] = field(x, y); x += vx * 3; y += vy * 3; g.lineTo(x, y); }
       g.stroke();
     }
-    for (const st of stars) {
-      for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(240,240,240,${.55 - k * .07})`; g.lineWidth = 2.2 - k * .2; g.beginPath(); g.arc(st.x, st.y, st.r * (.18 + k * .11), 0, Math.PI * 2); g.stroke(); }
-      const gr = g.createRadialGradient(st.x, st.y, 0, st.x, st.y, st.r * .3); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(st.x, st.y, st.r * .3, 0, Math.PI * 2); g.fill();
-    }
+    for (const st of stars) for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(240,240,240,${.55 - k * .07})`; g.lineWidth = 2.2 - k * .2; g.beginPath(); g.arc(st.x, st.y, st.r * (.18 + k * .11), 0, Math.PI * 2); g.stroke(); }
+    g = layer(fgCv);
     g.fillStyle = '#070708'; g.beginPath(); g.moveTo(0, H);
     for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .8 + Math.sin(x / 210) * 34 + Math.sin(x / 77) * 10);
     g.lineTo(W, H); g.fill();
     g.strokeStyle = '#070708'; g.lineWidth = 16; g.beginPath(); g.moveTo(W, H * .62); g.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); g.stroke();
     g.lineWidth = 7; g.beginPath(); g.moveTo(W * .78, H * .615); g.lineTo(W * .74, H * .56); g.stroke();
     sparrowShape(g, W * .7, H * .52, .62, '#070708');
+    // living sky: short streaks ride the same flow field, star halos turn and the cores breathe
+    const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .7 + Math.random() * 1.5, lum: 190 + Math.random() * 65 | 0 });
+    const flow = Array.from({ length: 340 }, () => spawn()), halos = stars.map(() => [0, 1, 2].map(k => ({ ring: .29 + k * .22, a: Math.random() * 6.3, v: (.008 + Math.random() * .012) * (k % 2 ? -1 : 1) })));
+    fx.lineCap = 'round'; let lastT = 0;
+    function frame() {
+      // slow drift reads the same at ~30fps, so every other display frame is skipped
+      const t = performance.now(); if (t - lastT < 30) return; lastT = t; fx.clearRect(0, 0, W, H * .86);
+      for (const p of flow) {
+        const [vx, vy] = field(p.x, p.y); p.x += vx * 4.4; p.y += vy * 4.4; p.pts.push(p.x, p.y); if (p.pts.length > 28) p.pts.splice(0, 2);
+        if (++p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H * .84) { spawn(p); continue; }
+        fx.strokeStyle = `rgba(${p.lum},${p.lum},${p.lum},${(Math.sin(Math.PI * p.age / p.life) * .6).toFixed(2)})`; fx.lineWidth = p.w;
+        fx.beginPath(); fx.moveTo(p.pts[0], p.pts[1]); for (let i = 2; i < p.pts.length; i += 2) fx.lineTo(p.pts[i], p.pts[i + 1]); fx.stroke();
+      }
+      stars.forEach((st, i) => {
+        fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.lineWidth = 2;
+        for (const h of halos[i]) { h.a += h.v; fx.beginPath(); fx.arc(st.x, st.y, st.r * h.ring, h.a, h.a + 1.1); fx.stroke(); }
+        const glow = .8 + .2 * Math.sin(t / 700 + i * 1.7), gr = fx.createRadialGradient(st.x, st.y, 0, st.x, st.y, st.r * .34 * glow);
+        gr.addColorStop(0, `rgba(255,255,255,${(.95 * glow).toFixed(2)})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); fx.fillStyle = gr; fx.beginPath(); fx.arc(st.x, st.y, st.r * .34 * glow, 0, Math.PI * 2); fx.fill();
+      });
+    }
+    frame();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) runWhenVisible(canvas.parentElement, frame);
     return canvas;
   }
 
   /* ---------- scroll velocity drives RGB split on .rgb-v elements ---------- */
   function velocitySplit(lenis) {
-    if (!lenis) return; const root = document.documentElement; let v = 0;
+    if (!lenis) return; let v = 0, shown = '0', els;
     lenis.on('scroll', e => { v = clamp(-10, 10, e.velocity * .35); });
-    gsap.ticker.add(() => { v *= .9; root.style.setProperty('--v', v.toFixed(2)); });
+    // write --v only on the split elements and only when it changes, so idle frames and the rest of the page skip style recalc
+    gsap.ticker.add(() => { v *= .9; const s = Math.abs(v) < .05 ? '0' : v.toFixed(1); if (s === shown) return; shown = s; (els = els || document.querySelectorAll('.rgb-v')).forEach(el => el.style.setProperty('--v', s)); });
   }
   function glitchify(sel) { document.querySelectorAll(sel).forEach(el => el.dataset.text = el.textContent); }
 
@@ -149,7 +197,7 @@
     const img = new Image(); img.src = figSrc; img.onload = () => { fig.load(img); runWhenVisible(section, () => fig.draw()); };
     gsap.set([beam, figCv], { opacity: 0 });
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=260%', scrub: 1, pin: true, onUpdate: s => fig.layout() } })
-      .fromTo(section.querySelector('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
+      .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
       .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
       .to([beam, figCv], { opacity: 1, duration: .4 }, .7)
@@ -160,14 +208,16 @@
   }
 
   function expandMark(section) {
-    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend');
+    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek');
     paintNight(section.querySelector('canvas.night'));
+    if (peek) peekTerminal(peek);
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
     gsap.set(beam, { opacity: 0 });
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=280%', scrub: 1, pin: true } })
-      .fromTo(section.querySelector('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
+      .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
       .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
+      .to(peek, { opacity: 0, y: -20, duration: .25 }, .35)
       .to(beam, { opacity: 1, duration: .4 }, .7)
       .to(wrap, { opacity: 1, duration: .1 }, .8)
       .fromTo(wrap.querySelector('.blk'), { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .45, ease: 'expo.out' }, .8)
@@ -178,6 +228,24 @@
       .to(meta, { opacity: 1, duration: .3 }, 1.6)
       .to({}, { duration: .4 });
     const blk = wrap.querySelector('.blk'); gsap.to(blk, { opacity: .15, duration: .01, repeat: -1, yoyo: true, repeatDelay: .55, ease: 'none' });
+  }
+
+  /* ---------- a terminal between ABOUT and ME: commands type out, output lands at once, then it loops ---------- */
+  const PEEK = [['whoami', 'jireh rabbi · cs @ pup manila'], ['ls ~/loops', 'gym/  guitar/  chess/  books/'], ['stockfish --line', '1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#']];
+  function peekTerminal(el) {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    (async function run() {
+      el.innerHTML = '';
+      for (const [cmd, out] of PEEK) {
+        const ln = document.createElement('div'); ln.innerHTML = '<i>~/rabbyte $</i> <span></span><b class="cur"></b>'; el.appendChild(ln);
+        const typed = ln.querySelector('span'); await wait(420);
+        for (const ch of cmd) { typed.textContent += ch; await wait(55 + Math.random() * 50); }
+        await wait(260); ln.querySelector('.cur').remove();
+        const res = document.createElement('div'); res.className = 'out'; res.textContent = out; el.appendChild(res);
+      }
+      const end = document.createElement('div'); end.innerHTML = '<i>~/rabbyte $</i> <b class="cur"></b>'; el.appendChild(end);
+      await wait(3200); run();
+    })();
   }
 
   /* ---------- kinetic horizontal rail ---------- */

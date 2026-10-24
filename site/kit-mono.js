@@ -77,7 +77,7 @@
     const el = document.createElement('div'); el.className = 'rb-pre';
     el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · gym · guitar · chess · books</div><div class="pgn"></div></div>
       <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`;
-    document.body.appendChild(el); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
+    document.body.appendChild(el); document.documentElement.classList.remove('is-loading'); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
     const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), board = svg.querySelector('.board'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct'), pgn = el.querySelector('.pgn');
     const r = wordEl.getBoundingClientRect(), S = Math.min(innerHeight * .86, innerWidth * .94, Math.max(r.width, r.height) * 1.05), c = S / 8, files = 'abcdefgh';
     const X = f => (f - 3.5) * c, Y = k => (3.5 - k) * c; let cells = '';

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- The hero no longer shows before the loading screen: the page stays covered in the loading screen's colour from first paint until the loading screen takes over, and the cover lifts after 8s if the scripts never arrive
+
 ## [0.2.1] - 2026-10-24
 
 ### Changed

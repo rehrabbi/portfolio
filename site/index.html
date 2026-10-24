@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
 <meta charset="utf-8">
+<!-- blank the page in the loading screen's colour until the script builds the loading screen, so the hero is never seen first.
+     If the scripts never arrive, lift the cover after 8s rather than leave a black page -->
+<style>html.is-loading::after { content: ""; position: fixed; inset: 0; z-index: 299; background: #050506; }</style>
+<noscript><style>html.is-loading::after { display: none; }</style></noscript>
+<script>setTimeout(() => document.documentElement.classList.remove('is-loading'), 8000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rabbyte · Jireh Rabbi Bernardo</title>
 <meta name="description" content="Portfolio of Jireh Rabbi R. Bernardo, Computer Science student and developer building secure systems, data tools and the web.">

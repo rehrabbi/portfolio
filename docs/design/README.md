@@ -1,0 +1,58 @@
+# Design
+
+Working notes for the portfolio's story, look and motion. This file records what has been decided so far and what is still open. It will become the full design specification once the open questions are settled.
+
+## The story
+
+The site is told as a series of loops. Each loop follows how the work actually happened.
+
+1. **The problem.** A real project and what it needed to solve.
+2. **The wall.** The real failed attempts, shown honestly.
+3. **Stepping away.** A short interlude from life outside the screen, which is where the answer usually arrives.
+4. **The breakthrough.** The idea that worked, opening into the finished result.
+
+Repetition is the point. Visitors watch the same person hit a wall, step back and rise again, so determination is shown rather than claimed.
+
+| Loop | Project | Wall | Stepping away | Breakthrough |
+|---|---|---|---|---|
+| 01 | SentinelOps | Two reverted approaches to access control | Gym | Access checked per record, denied by default |
+| 02 | APC Inventory | Race condition, merged lots, UTC dates | Guitar, two notes at once is a chord and two writes at once is a bug | The database keeps the books with locks, FEFO and integrity tests |
+| 03 | CIB detection | No labeled data, every account looks normal alone | Chess, see the board and not the square | Look at the crowd, network view with SHAP explanations |
+| Epilogue | Always learning | | Books | |
+
+The site ends on the owner's own line, "a sparrow rests because the sky has always been faithful", drawn as a sparrow made from the words themselves.
+
+## Look
+
+- **Theme** dark and formal, with the chrome of a code editor (file tabs per section, a line number gutter, a status bar).
+- **Type** Instrument Serif for headlines and statements, JetBrains Mono for interface and code.
+- **Colour** pure black and white (`#0a0a0a` and `#f2f2f0`) with greys, trialled in build C mono. Orange is retired. Accent candidates kept for comparison in [logo/colours.html](logo/colours.html).
+- **Logo** `{rb}`, lowercase initials inside custom braces, as the main mark. The terminal block cursor with an r cut out is the favicon and app icon. Bird marks were rejected. Explorations are in [logo/](logo).
+- **Portrait** the owner's photo, cut out locally and redrawn from code characters that compile into place as the visitor scrolls.
+
+## Motion principles
+
+- Every section uses a different technique, so nothing repeats. The technique in use is named in the status bar.
+- Scroll drives the story. Pinned scenes play in step with the scroll and reverse when scrolling back.
+- Small details move too. Buttons pull toward the cursor, links draw their underline, tags decode like a terminal, rows and pieces lift on hover.
+- Everything must still read with reduced motion turned on.
+
+## Art direction history
+
+Four styles were sampled on the same scene before the dark editor direction was chosen.
+
+| Cinematic | Collage | Surreal render | Duotone |
+|---|---|---|---|
+| ![Cinematic](art-direction/a-cinematic.jpg) | ![Collage](art-direction/b-collage.jpg) | ![Render](art-direction/c-render.jpg) | ![Duotone](art-direction/d-duotone.jpg) |
+
+Portrait treatments tested on the owner's profile photo.
+
+![Portrait treatments](art-direction/cutout-test.jpg)
+
+## Open questions
+
+- Which projects make the final cut, and in what order.
+- Real material for each wall (screenshots, error output, commit history) and company approval for APC Inventory.
+- More source photos so the code portrait can appear in the gym, guitar, chess and reading scenes.
+- Framework for the production build.
+- The ending's final form and the contact details to show.

@@ -1,0 +1,258 @@
+// Shared reel components. Requires gsap + ScrollTrigger. Exposes window.RB and window.CodeFigure.
+(function () {
+  const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
+  const GLYPHS = '{}[]()<>/\\;:=+-*#%&|!?01';
+
+  /* ---------- code figure: an image or mask redrawn as characters ---------- */
+  class CodeFigure {
+    constructor(canvas, { cols = 96, text, palette, aspect = .56, spread = 1, fit = 1 }) {
+      this.cv = canvas; this.ctx = canvas.getContext('2d'); this.cols = cols; this.text = text; this.palette = palette; this.aspect = aspect; this.spread = spread; this.fit = fit;
+      this.cells = []; this.p = 0; this.mouse = { x: -9999, y: -9999 }; this.frame = 0;
+      canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); this.mouse = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio }; });
+      canvas.addEventListener('pointerleave', () => this.mouse = { x: -9999, y: -9999 });
+      addEventListener('resize', () => this.layout());
+    }
+    load(src) {
+      const probe = document.createElement('canvas'), pw = 240, ph = Math.round(240 * src.height / src.width);
+      probe.width = pw; probe.height = ph; const pc = probe.getContext('2d'); pc.drawImage(src, 0, 0, pw, ph);
+      const pd = pc.getImageData(0, 0, pw, ph).data; let x0 = pw, y0 = ph, x1 = 0, y1 = 0;
+      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) if (pd[(y * pw + x) * 4 + 3] > 100) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      const sx = x0 / pw * src.width, sy = y0 / ph * src.height, sw = (x1 - x0 + 1) / pw * src.width, sh = (y1 - y0 + 1) / ph * src.height;
+      const cols = this.cols, rows = Math.round(cols * (sh / sw) * this.aspect);
+      const c = document.createElement('canvas'); c.width = cols; c.height = rows; const g = c.getContext('2d'); g.drawImage(src, sx, sy, sw, sh, 0, 0, cols, rows);
+      const d = g.getImageData(0, 0, cols, rows).data; this.rows = rows; this.cells = []; let k = 0;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = (y * cols + x) * 4; if (d[i + 3] < 110) continue;
+        const lum = (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255;
+        this.cells.push({ x, y, lum, ch: this.text[k++ % this.text.length], d: Math.random() * .55, ox: Math.random(), oy: Math.random(), jit: Math.random() });
+      }
+      this.layout(); return this;
+    }
+    layout() {
+      const r = this.cv.getBoundingClientRect(); if (!r.width) return;
+      this.cv.width = r.width * devicePixelRatio; this.cv.height = r.height * devicePixelRatio;
+      const W = this.cv.width, H = this.cv.height; this.ch = Math.min(H / this.rows, (W / this.cols) / this.aspect) * this.fit; this.cw = this.ch * this.aspect;
+      this.offX = (W - this.cw * this.cols) / 2; this.offY = (H - this.ch * this.rows) / 2 + (this.offYShift || 0) * H;
+    }
+    draw() {
+      if (!this.ch) this.layout();
+      const { ctx, cw, ch } = this, W = this.cv.width, H = this.cv.height, p = this.p; this.frame++;
+      ctx.clearRect(0, 0, W, H); ctx.font = `${ch * .92}px "JetBrains Mono", monospace`; ctx.textBaseline = 'top';
+      const mx = this.mouse.x, my = this.mouse.y, rad = 90 * devicePixelRatio;
+      for (const c of this.cells) {
+        const t = clamp(0, 1, (p - c.d) / .45), e = 1 - Math.pow(1 - t, 3);
+        const tx = this.offX + c.x * cw, ty = this.offY + c.y * ch;
+        const sx = (c.ox - .5) * W * 1.4 * this.spread + W / 2, sy = (c.oy - .5) * H * 1.4 * this.spread + H / 2;
+        let x = sx + (tx - sx) * e, y = sy + (ty - sy) * e, glyph = c.ch;
+        if (t < 1 && (this.frame + c.jit * 10 | 0) % 4 === 0) c.tmp = GLYPHS[Math.random() * GLYPHS.length | 0];
+        if (t < 1) glyph = c.tmp || glyph;
+        const dx = x - mx, dy = y - my, dist = Math.hypot(dx, dy);
+        if (dist < rad) { const f = (1 - dist / rad); x += dx / (dist || 1) * f * 26 * devicePixelRatio; y += dy / (dist || 1) * f * 26 * devicePixelRatio; if (Math.random() < .3) glyph = GLYPHS[Math.random() * GLYPHS.length | 0]; }
+        ctx.globalAlpha = .18 + .82 * e; ctx.fillStyle = c.col || (c.col = this.palette(c)); ctx.fillText(glyph, x, y);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  window.CodeFigure = window.CodeFigure || CodeFigure;
+
+  function runWhenVisible(el, fn) { let on = false; new IntersectionObserver(es => on = es[0].isIntersecting).observe(el); (function loop() { if (on) fn(); requestAnimationFrame(loop); })(); }
+
+  /* ---------- preloader: name glows in while a light trail draws a ring ---------- */
+  function preloader({ word = 'rabbyte', lenis, onDone }) {
+    const el = document.createElement('div'); el.className = 'rb-pre';
+    el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · gym · guitar · chess · books</div></div>
+      <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><path/><circle r="4"/></svg></div><div class="pct">000</div>`;
+    document.body.appendChild(el); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
+    const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct');
+    const r = wordEl.getBoundingClientRect(), R = Math.max(r.width, r.height) * .62, n = 220; let d = '';
+    for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2, rr = R * (1 + .07 * Math.sin(a * 5) + .04 * Math.sin(a * 9 + 1)); d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr * .72).toFixed(1); }
+    path.setAttribute('d', d); const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+    const st = { p: 0 };
+    const tl = gsap.timeline({ onComplete: () => { el.remove(); document.documentElement.style.overflow = ''; lenis && lenis.start(); onDone && onDone(); } });
+    tl.to(el.querySelectorAll('.word span'), { opacity: 1, duration: .5, stagger: .07, ease: 'power2.out' }, .2)
+      .to('#rbTerm2', { opacity: 1, duration: .2 }, .5)
+      .to(st, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => { path.style.strokeDashoffset = len * (1 - st.p); const pt = path.getPointAtLength(len * st.p); head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y); pct.textContent = String(Math.round(st.p * 100)).padStart(3, '0'); } }, .3)
+      .to(head, { attr: { r: 0 }, duration: .3 }, '>-0.1')
+      .to(wordEl, { letterSpacing: '.6em', opacity: 0, filter: 'blur(8px)', duration: .55, ease: 'power2.in' }, '>')
+      .to(path, { opacity: 0, duration: .3 }, '<')
+      .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut' }, '>-0.1');
+    return tl;
+  }
+
+  /* ---------- generative night painting: swirling sky, stars, hills, a sparrow on a branch ---------- */
+  function sparrowShape(g, x, y, s, fill) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = fill;
+    g.beginPath(); g.ellipse(100, 92, 58, 34, -.32, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(150, 58, 25, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(170, 50); g.lineTo(194, 60); g.lineTo(170, 66); g.fill();
+    g.beginPath(); g.moveTo(56, 100); g.lineTo(6, 128); g.lineTo(18, 140); g.lineTo(66, 114); g.fill();
+    g.fillRect(96, 120, 4, 26); g.fillRect(114, 118, 4, 28);
+    g.restore();
+  }
+  function paintNight(canvas, { seed = 3 } = {}) {
+    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const W = canvas.width = 1800, H = canvas.height = 1000, g = canvas.getContext('2d');
+    g.fillStyle = '#0d0d0e'; g.fillRect(0, 0, W, H);
+    const stars = [{ x: 260, y: 170, r: 90 }, { x: 760, y: 120, r: 70 }, { x: 1180, y: 250, r: 120 }, { x: 1560, y: 140, r: 95 }, { x: 520, y: 360, r: 60 }, { x: 1400, y: 430, r: 55 }];
+    const field = (x, y) => {
+      let a = Math.sin(y / 120 + x / 400) * .6 + Math.cos(x / 260) * .3;
+      let vx = Math.cos(a), vy = Math.sin(a) * .35;
+      for (const st of stars) { const dx = x - st.x, dy = y - st.y, d = Math.hypot(dx, dy) + 1, w = Math.exp(-d / (st.r * 1.6)) * 2.2; vx += (-dy / d) * w; vy += (dx / d) * w; }
+      const m = Math.hypot(vx, vy) || 1; return [vx / m, vy / m];
+    };
+    g.lineCap = 'round';
+    for (let i = 0; i < 7000; i++) {
+      let x = rnd() * W, y = rnd() * H * .82; const L = 18 + rnd() * 30, lum = 120 + rnd() * 120;
+      g.strokeStyle = `rgba(${lum},${lum},${lum},${.25 + rnd() * .5})`; g.lineWidth = .6 + rnd() * 1.6; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < L; k++) { const [vx, vy] = field(x, y); x += vx * 3; y += vy * 3; g.lineTo(x, y); }
+      g.stroke();
+    }
+    for (const st of stars) {
+      for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(240,240,240,${.55 - k * .07})`; g.lineWidth = 2.2 - k * .2; g.beginPath(); g.arc(st.x, st.y, st.r * (.18 + k * .11), 0, Math.PI * 2); g.stroke(); }
+      const gr = g.createRadialGradient(st.x, st.y, 0, st.x, st.y, st.r * .3); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(st.x, st.y, st.r * .3, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = '#070708'; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .8 + Math.sin(x / 210) * 34 + Math.sin(x / 77) * 10);
+    g.lineTo(W, H); g.fill();
+    g.strokeStyle = '#070708'; g.lineWidth = 16; g.beginPath(); g.moveTo(W, H * .62); g.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); g.stroke();
+    g.lineWidth = 7; g.beginPath(); g.moveTo(W * .78, H * .615); g.lineTo(W * .74, H * .56); g.stroke();
+    sparrowShape(g, W * .7, H * .52, .62, '#070708');
+    return canvas;
+  }
+
+  /* ---------- scroll velocity drives RGB split on .rgb-v elements ---------- */
+  function velocitySplit(lenis) {
+    if (!lenis) return; const root = document.documentElement; let v = 0;
+    lenis.on('scroll', e => { v = clamp(-10, 10, e.velocity * .35); });
+    gsap.ticker.add(() => { v *= .9; root.style.setProperty('--v', v.toFixed(2)); });
+  }
+  function glitchify(sel) { document.querySelectorAll(sel).forEach(el => el.dataset.text = el.textContent); }
+
+  /* ---------- pill nav with a sliding highlight ---------- */
+  function pillNav(nav, lenis) {
+    const blob = document.createElement('i'); blob.className = 'blob'; nav.prepend(blob);
+    const links = [...nav.querySelectorAll('a')];
+    const move = a => { blob.style.left = a.offsetLeft + 'px'; blob.style.width = a.offsetWidth + 'px'; };
+    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: 0 }) : t.scrollIntoView(); } }); });
+    nav.addEventListener('mouseleave', () => { const on = nav.querySelector('a.on') || links[0]; move(on); });
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; const host = t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
+      ScrollTrigger.create({ trigger: host, start: 'top 50%', end: 'bottom 50%', onToggle: s => { if (s.isActive) { links.forEach(l => l.classList.remove('on')); a.classList.add('on'); move(a); } } }); });
+    requestAnimationFrame(() => move(links[0]));
+  }
+
+  /* ---------- expanding card ---------- */
+  function expandCard(section, { figSrc, palette, text, mark }) {
+    if (mark) return expandMark(section);
+    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), figCv = card.querySelector('canvas.fig');
+    paintNight(section.querySelector('canvas.night'));
+    const fig = new CodeFigure(figCv, { cols: 84, text, palette }); fig.p = 1;
+    const img = new Image(); img.src = figSrc; img.onload = () => { fig.load(img); runWhenVisible(section, () => fig.draw()); };
+    gsap.set([beam, figCv], { opacity: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=260%', scrub: 1, pin: true, onUpdate: s => fig.layout() } })
+      .fromTo(section.querySelector('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
+      .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
+      .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
+      .to([beam, figCv], { opacity: 1, duration: .4 }, .7)
+      .fromTo(figCv, { y: 40 }, { y: 0, duration: .6 }, .7)
+      .to(meta, { opacity: 1, duration: .3 }, 1)
+      .to({}, { duration: .4 });
+    return fig;
+  }
+
+  function expandMark(section) {
+    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend');
+    paintNight(section.querySelector('canvas.night'));
+    const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+    gsap.set(beam, { opacity: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=280%', scrub: 1, pin: true } })
+      .fromTo(section.querySelector('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
+      .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
+      .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
+      .to(beam, { opacity: 1, duration: .4 }, .7)
+      .to(wrap, { opacity: 1, duration: .1 }, .8)
+      .fromTo(wrap.querySelectorAll('.bl, .br'), { x: (i) => i ? -60 : 60 }, { x: 0, duration: .5, ease: 'expo.out' }, .8)
+      .to(paths, { strokeDashoffset: 0, duration: .6, stagger: .12, ease: 'power2.inOut' }, .8)
+      .to(legend, { opacity: 1, duration: .25 }, 1.4)
+      .from(legend.children, { y: 16, stagger: .08, duration: .25 }, 1.4)
+      .to(meta, { opacity: 1, duration: .3 }, 1.6)
+      .to({}, { duration: .4 });
+  }
+
+  /* ---------- kinetic horizontal rail ---------- */
+  function kineticRail(section) {
+    const track = section.querySelector('.track'), panels = [...track.children], tabs = [...section.querySelectorAll('.tabs span')], bar = section.querySelector('.bar i');
+    const dist = () => track.scrollWidth - innerWidth;
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
+      onUpdate: s => { const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
+    section.querySelectorAll('.ghost').forEach(g => { const sp = parseFloat(g.dataset.speed || .4); gsap.to(g, { x: () => -dist() * sp, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true } }); });
+    const heads = section.querySelectorAll('h2'); const skew = gsap.quickTo(heads, 'skewX', { duration: .4, ease: 'power3.out' });
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, onUpdate: s => skew(clamp(-14, 14, s.getVelocity() / -260)) });
+    return tw;
+  }
+
+  /* ---------- curved carousel (camera inside a cylinder) ---------- */
+  function curvedCarousel(section, items, { R = 1000, step = 34 } = {}) {
+    const ring = section.querySelector('.ring'), cap = section.querySelector('.cap');
+    const panels = items.map(it => { const p = document.createElement('div'); p.className = 'panel'; p.innerHTML = `<img src="${it.img}" alt="${it.name}" loading="lazy">`; ring.appendChild(p); return p; });
+    let rot = 0, current = -1;
+    function render() {
+      const push = R * .84;
+      panels.forEach((p, i) => {
+        const a = i * step - rot, rad = a * Math.PI / 180;
+        const vis = Math.abs(a) < 78;
+        p.style.opacity = vis ? 1 : 0;
+        p.style.transform = `translateZ(${push}px) rotateY(${a}deg) translateZ(${-R}px)`;
+      });
+      const idx = clamp(0, items.length - 1, Math.round(rot / step));
+      if (idx !== current) { current = idx; const it = items[idx]; cap.innerHTML = `<b>${it.name}</b><span>${it.cat}</span><i>${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</i>`; gsap.fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35 }); }
+    }
+    render();
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + innerHeight * (items.length * .45), scrub: 1, pin: true,
+      onUpdate: s => { rot = s.progress * (items.length - 1) * step - step * .0; render(); } });
+    return { render };
+  }
+
+  /* ---------- works: hexagon ring that folds into a drum ---------- */
+  function worksRing(section, items, { onActive } = {}) {
+    const stage = section.querySelector('.stage'), list = section.querySelector('.list'), label = section.querySelector('.label');
+    const cards = items.map(it => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<img src="${it.img}" alt="${it.name}"><span>${it.name}</span>`; stage.appendChild(c); return c; });
+    list.innerHTML = items.map((it, i) => `<div data-i="${i}">${it.name}</div>`).join('');
+    const st = { ring: 0, fold: 0, drum: 0 }; let active = -1; const N = items.length;
+    function render() {
+      const W = innerWidth, H = innerHeight, rx = Math.min(W, H) * .34, ry = rx * .82;
+      cards.forEach((c, i) => {
+        const a = (i / N) * Math.PI * 2 - Math.PI / 2 + st.ring;
+        const hx = Math.cos(a) * rx, hy = Math.sin(a) * ry, hrot = a * 180 / Math.PI + 90;
+        let d = ((i - st.drum) % N + N) % N; if (d > N / 2) d -= N;
+        const da = d * 34, dz = Math.cos(da * Math.PI / 180) * 260 - 260, dy = Math.sin(da * Math.PI / 180) * H * .3;
+        const f = st.fold;
+        const x = hx * (1 - f), y = hy * (1 - f) + dy * f, z = dz * f, rotZ = hrot * (1 - f) * .25, rotX = -da * f;
+        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) scale(${1 + f * .35})`;
+        c.style.zIndex = Math.round(100 - Math.abs(d) * 10);
+        c.style.opacity = f > .5 ? clamp(0, 1, 1.2 - Math.abs(d) * .45) : 1;
+      });
+      const idx = ((Math.round(st.drum) % N) + N) % N;
+      if (idx !== active && st.fold > .6) { active = idx; [...list.children].forEach((d, k) => d.classList.toggle('on', k === idx)); onActive && onActive(idx); }
+    }
+    render(); addEventListener('resize', render);
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + innerHeight * 4, scrub: 1, pin: true } })
+      .to(st, { ring: Math.PI * .5, duration: 1, ease: 'none', onUpdate: render })
+      .to(st, { fold: 1, duration: .6, ease: 'power2.inOut', onUpdate: render })
+      .to(section.querySelector('.center'), { opacity: .0, duration: .3 }, '<')
+      .to(label, { opacity: 1, duration: .2 }, '<.3')
+      .to(st, { drum: N - 1, duration: 2.4, ease: 'none', onUpdate: render });
+    let drag = null;
+    stage.addEventListener('pointerdown', e => drag = { y: e.clientY });
+    addEventListener('pointerup', () => drag = null);
+    addEventListener('pointermove', e => { if (!drag || st.fold < .9) return; st.drum += (drag.y - e.clientY) / 160; drag.y = e.clientY; render(); });
+  }
+
+  /* ---------- accordion ---------- */
+  function accordion(root) {
+    root.querySelectorAll('.item').forEach(it => it.querySelector('.head').addEventListener('click', () => {
+      const open = it.classList.contains('open'); root.querySelectorAll('.item').forEach(o => o.classList.remove('open')); if (!open) it.classList.add('open');
+    }));
+  }
+
+  window.RB = { CodeFigure, runWhenVisible, preloader, paintNight, velocitySplit, glitchify, pillNav, expandCard, kineticRail, curvedCarousel, worksRing, accordion, clamp };
+})();

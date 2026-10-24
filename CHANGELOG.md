@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-10-24
+
 ### Changed
 
 - About card pairs a mini chessboard, where a knight tours square by square, with the terminal; `./knight --tour` reports the knight's square live

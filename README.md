@@ -11,7 +11,7 @@ Personal portfolio website of Jireh Rabbi R. Bernardo (rabbyte), Computer Scienc
 
 The site is a scroll told story. Each project is a loop of a real problem, the wall that stopped progress, the moment of stepping away, and the breakthrough. The look borrows from a code editor, and the owner's portrait is drawn from code characters that compile into place as you scroll.
 
-> **Status** Preview. The chosen design, pure black and white with the `{rb}` logo, is live on Vercel as a static site while real copy and screenshots replace the sample content. It is hidden from search engines until launch. See [docs/design](docs/design) for the direction and [CHANGELOG.md](CHANGELOG.md) for progress.
+> **Status** Preview. The chosen design, pure black and white with the block cursor logo, is live on Vercel as a static site while real copy and screenshots replace the sample content. It is hidden from search engines until launch. See [docs/design](docs/design) for the direction and [CHANGELOG.md](CHANGELOG.md) for progress.
 
 **Contents** [Goals](#goals) · [Story](#story) · [Design](#design) · [Technology](#technology) · [Repository layout](#repository-layout) · [Branches and deployment](#branches-and-deployment) · [Running locally](#running-locally) · [License](#license)
 
@@ -41,7 +41,7 @@ Full breakdown in [docs/design/README.md](docs/design/README.md).
 | Direction | Dark editor, recorded in [ADR 0002](docs/decisions/0002-dark-editor-direction.md) |
 | Type | Instrument Serif and JetBrains Mono |
 | Colour | Pure black and white, `#0a0a0a` and `#f2f2f0` |
-| Logo | `{rb}` with a block cursor icon |
+| Logo | A terminal block cursor with a lowercase r cut out of it |
 | Prototypes | [design/prototypes](design/prototypes), every iteration from first sketch to the chosen build |
 
 ## Technology

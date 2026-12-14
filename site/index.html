@@ -9,7 +9,7 @@
 <script>setTimeout(() => document.documentElement.classList.remove('is-loading'), 8000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rabbyte · Jireh Rabbi Bernardo</title>
-<meta name="description" content="Portfolio of Jireh Rabbi R. Bernardo, Computer Science student and developer building secure systems, data tools and the web.">
+<meta name="description" content="Portfolio of Jireh Rabbi R. Bernardo, Computer Science student and developer building business systems, automations and the web.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
@@ -447,6 +447,12 @@
   .h-right ul { list-style: none; margin-top: 22px; font: 11px/2.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: right; }
   .h-right li { transition: color .3s, letter-spacing .4s; cursor: default; }
   .h-right li:hover { color: var(--amp); letter-spacing: .26em; }
+  @media (max-width: 640px) {
+    .h-right { right: auto; left: 6vw; bottom: auto; top: max(44vh, 330px); max-width: 88vw; }
+    .h-right ul { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; text-align: left; }
+    .h-left { left: 6vw; }
+    .h-left .boot { display: none; }
+  }
   .rb-rail, .rb-works, #services { margin-left: -46px; width: calc(100% + 46px); }
   .light { background: #eeebe5; color: #141414; --amp: #0a0a0a; }
   .light .sec-head { position: absolute; left: calc(46px + 5vw); top: 12vh; z-index: 3; }
@@ -495,7 +501,7 @@
   <div class="h-type"><span class="l1 rgb-v"><span>Jireh Rabbi</span></span><span class="l2"><span>Bernardo</span></span></div>
   <canvas id="heroFig"></canvas>
   <div class="h-left"><div class="boot" id="boot"></div><div class="alias"><span class="p">$</span><span class="typed" id="aliasTyped"></span><span class="caret"></span></div><div class="est">CS · PUP Manila · est. 2023</div><a class="round" href="#about" aria-label="Scroll to about">↘</a></div>
-  <div class="h-right"><p>I build secure systems, data tools and the web, and I don't stop at the first wall.</p><ul><li>Security</li><li>Full stack</li><li>Data systems</li><li>Machine learning</li></ul></div>
+  <div class="h-right"><p>I build business systems, automations and the web, and I don't stop at the first wall.</p><ul><li>Automation</li><li>Business systems</li><li>Full stack</li><li>Security</li><li>Machine learning</li></ul></div>
 </section>
 
 <!-- ================= ABOUT (reel style) ================= -->
@@ -595,10 +601,9 @@
         <div class="hh">@@ handlers/comment.go @@</div>
         <div class="add">if u.Role != "admin" { return 403 }</div>
         <div class="hh">@@ handlers/report.go @@</div>
-        <div class="add">// todo: same check here</div>
+        <div class="add">// forgot the check here</div>
       </div>
       <div class="review"><span class="av">rv</span><p>Same rule copied <b>14 times</b>. One miss and a record leaks.</p></div>
-      <div class="phwrap"><span class="ph">placeholder · real PR diff</span></div>
       <div class="stampx rev">reverted</div>
     </article>
 
@@ -614,7 +619,6 @@
         <div class="add">// FAIL analyst can read INC-190</div>
       </div>
       <div class="review"><span class="av">rv</span><p>It knows the <b>route</b>, not the <b>record</b>. An analyst saw admin data.</p></div>
-      <div class="phwrap"><span class="ph">placeholder · your real error output</span></div>
       <div class="stampx rev">reverted</div>
     </article>
 
@@ -647,7 +651,6 @@
         <g class="gn"><circle cx="475" cy="30" r="6" fill="#0a0b0d" stroke="#f2f2f0" stroke-width="2"/><circle cx="540" cy="200" r="8" fill="#f2f2f0"/><text x="440" y="16">attempt-03</text><text x="500" y="226">merged ✓</text></g>
         <text x="10" y="226">main</text>
       </svg>
-      <span class="ph" style="margin-top:14px">placeholder · real commit history</span>
     </div>
 
     <div class="wall-end">Two reverts in a row.<br>So I closed the laptop<br>and went to <em class="a">the gym.</em></div>
@@ -745,10 +748,9 @@
       <div class="lg-foot"><span class="c">-- balance is calculated from the log, never typed in</span></div>
     </div>
     <div class="win sops">
-      <div class="win-h"><span><b>SOP coverage</b> · paper → software</span><span id="sopCount">0 / 15</span></div>
+      <div class="win-h"><span><b>SOP coverage</b> · paper → software</span><span id="sopCount">15 / 15</span></div>
       <div class="sop-grid" id="sopGrid"></div>
     </div>
-    <span class="ph" style="margin-top:14px">placeholder · real app screenshots, with company approval</span>
   </div>
 </section>
 
@@ -1137,10 +1139,12 @@ const ledgerRows = gsap.utils.toArray('#ledgerRows .lg-row'), flap = document.ge
 gsap.set(ledgerRows, { opacity: 0, x: -14 });
 let ledgerN = -1, sopK = -1;
 ScrollTrigger.create({ trigger: '.ledger', start: 'top 80%', end: () => '+=' + innerHeight * .9, scrub: true, onUpdate: s => {
-  const n = Math.round(s.progress * ledgerRows.length), k = Math.round(clamp(0, 1, s.progress * 1.1) * SOPS.length);
+  const n = Math.round(s.progress * ledgerRows.length);
   if (n !== ledgerN) { ledgerN = n; ledgerRows.forEach((r, i) => gsap.to(r, { opacity: i < n ? 1 : 0, x: i < n ? 0 : -14, duration: .3, overwrite: true })); setFlap(flap, n ? +ledgerRows[n - 1].dataset.bal : 0); }
-  if (k !== sopK) { sopK = k; sopCells.forEach((c, i) => c.classList.toggle('on', i < k)); sopCount.textContent = k + ' / 15'; }
 } });
+const setSop = k => { if (k === sopK) return; sopK = k; sopCells.forEach((c, i) => c.classList.toggle('on', i < k)); sopCount.textContent = k + ' / 15'; };
+if (reduce) setSop(SOPS.length);
+else { setSop(0); ScrollTrigger.create({ trigger: '.sops', start: 'top 95%', end: 'center 60%', scrub: true, onUpdate: s => setSop(Math.round(s.progress * SOPS.length)), onLeave: () => setSop(SOPS.length) }); }
 
 const raceBal = document.getElementById('raceBal');
 gsap.timeline({ scrollTrigger: { trigger: '#invwall', start: 'top top', end: '+=220%', scrub: 1, pin: true,
@@ -1326,8 +1330,8 @@ const PAGES = [
 const bookEl = document.getElementById('book');
 const faceHTML = ([chp, h, hl, m], back) => `<span class="chp">${chp}</span>${h ? `<h3>${h}</h3>` : '<div style="height:20px"></div>'}<div class="lnb"></div><div class="lnb"></div><div class="lnb s"></div><span class="hl">${hl}</span><div class="lnb"></div><div class="lnb"></div><div class="lnb s"></div>${back ? `<span class="pg">${m}</span>` : `<span class="mg">${m}</span>`}`;
 const pageEls = PAGES.map((pg, i) => { const el = document.createElement('div'); el.className = 'page'; el.style.zIndex = PAGES.length - i; el.innerHTML = `<div class="face front">${faceHTML(pg.f)}</div><div class="face back">${faceHTML(pg.b, true)}</div>`; bookEl.appendChild(el); return el; });
-const LS = [['-rw-r--r--', 'your_favorite.epub', 'reading'], ['-rw-r--r--', 'book_title_02.pdf', 'done'], ['-rw-r--r--', 'book_title_03.epub', 'done'], ['-rw-r--r--', 'pillow_thoughts.txt', 'notes'], ['-rw-r--r--', 'book_title_05.epub', 'queued']];
-document.getElementById('lsBody').innerHTML = LS.map(([perm, n, s]) => `<div class="row"><span>${perm}</span><b>${n}</b><span>${s}</span></div>`).join('') + '<div style="margin-top:6px"><span class="ph">placeholder · your real reading list</span></div>';
+const LS = [['-rw-r--r--', 'on_starting.md', 'notes'], ['-rw-r--r--', 'on_rest.md', 'notes'], ['-rw-r--r--', 'on_patience.md', 'notes'], ['-rw-r--r--', 'on_learning.md', 'notes'], ['-rw-r--r--', 'pillow_thoughts.txt', 'notes']];
+document.getElementById('lsBody').innerHTML = LS.map(([perm, n, s]) => `<div class="row"><span>${perm}</span><b>${n}</b><span>${s}</span></div>`).join('');
 const bookTl = gsap.timeline({ scrollTrigger: { trigger: '#books', start: 'top top', end: '+=280%', scrub: 1, pin: true } });
 bookTl.from('#book', { rotateX: 26, y: 70, opacity: 0, duration: .6 }).from('#lsBody .row', { x: -16, opacity: 0, stagger: .08, duration: .2 }, 0);
 pageEls.forEach((el, i) => bookTl.to(el, { rotateY: -180, duration: 1, ease: 'power2.inOut' }, .8 + i).set(el, { zIndex: PAGES.length + i + 1 }, .8 + i + .5));

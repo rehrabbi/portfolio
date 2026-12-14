@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-14
+
+### Changed
+
+- The hero now reads "I build business systems, automations and the web", with Automation and Business systems tags, and the page description says the same
+- On phones the hero line and tags sit under the name instead of overlapping the boot text
+
+### Fixed
+
+- Removed the five placeholder labels from the story loops and the reading list
+- The reading list shows the notes that match the book pages instead of stand-in file names
+- The SOP coverage counter fills as its box scrolls into view, and shows 15 / 15 straight away with reduced motion
+- A "todo" comment in the story's example diff no longer reads as unfinished work
+
 ## [0.4.1] - 2026-12-14
 
 ### Fixed

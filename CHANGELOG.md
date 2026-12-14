@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-14
+
+### Added
+
+- Link-preview tags (Open Graph and Twitter) and a 1200 × 627 preview image of the hero, so LinkedIn, Messenger and email show a card with a title, description and picture
+- A canonical link to https://rabbyte-dev.vercel.app/
+
 ## [0.4.3] - 2026-12-14
 
 ### Fixed

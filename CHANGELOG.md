@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-14
+
+### Fixed
+
+- The contact buttons and the GH, IN and IG icons in the top bar now open GitHub, LinkedIn and Instagram in a new tab, and Contact me opens an email
+- The Résumé button opens an up-to-date one-page résumé (resume.pdf) with no phone number or address
+
+### Added
+
+- The email address written under the contact buttons
+
+### Changed
+
+- The SentinelOps and Labbook case files now match what each project's README says it does
+
 ## [0.4.0] - 2026-12-14
 
 ### Added

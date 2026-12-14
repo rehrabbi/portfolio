@@ -13,7 +13,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.3.0">
+<link rel="stylesheet" href="kit-mono.css?v=0.4.0">
+<link rel="stylesheet" href="cases.css?v=0.4.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -451,7 +452,7 @@
   .light .sec-head { position: absolute; left: calc(46px + 5vw); top: 12vh; z-index: 3; }
   .light .sec-head .mono-s { color: var(--amp); }
   .light .sec-head h2 { font: 800 clamp(44px, 5vw, 84px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 10px; }
-  .rb-works .label ol li .go { display: inline-block; margin-top: 10px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; text-decoration: none; }
+  .rb-works .label ol li .go { display: inline-block; margin: 10px 14px 0 0; background: none; border: 0; padding: 0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; text-decoration: none; }
   #services { padding: 18vh 6vw 20vh calc(46px + 6vw); }
   #services .intro { text-align: center; max-width: 760px; margin: 0 auto 6vh; }
   #services .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
@@ -523,15 +524,17 @@
   <div class="ghost fill" style="bottom:4vh;left:20vw" data-speed=".7">2023 — 2026 — ∞</div>
   <div class="bar"><i></i></div>
   <div class="track">
-    <div class="panel"><div class="when"><b>origin &amp; foundations</b></div><h2 class="rgb-v">Where<br>I've been</h2><p>Three places that shaped how I build, and the walls I hit in each.</p></div>
-    <div class="panel"><div class="when">2026 <i></i> <b>Amazing Pharma Corporation</b></div><h2 class="rgb-v">Tech<br>intern</h2><p>Built the systems a pharma warehouse runs on. Inventory with FEFO picking, order and invoice desks, a distributor page, and the AMAZTRA launch site.</p>
-      <div class="miles"><div><span>Hours</span>200 on site, more after</div><div><span>Process</span>15 SOPs turned into software</div><div><span>Shipped</span>6 live tools for the team</div></div></div>
+    <div class="panel"><div class="when"><b>origin &amp; foundations</b></div><h2 class="rgb-v">Where<br>I've been</h2><p>Four places that shaped how I build, and the walls I hit in each.</p></div>
+    <div class="panel"><div class="when">2026 <i></i> <b>Amazing Pharma Corporation</b></div><h2 class="rgb-v">Tech<br>intern</h2><p>Built the systems a pharma company runs on. Warehouse inventory with FEFO picking, APCIS for HR, order and invoice desks, partner sign-ups, and the AMAZTRA launch site.</p>
+      <div class="miles"><div><span>Hours</span>200 on site, more after</div><div><span>Process</span>15 SOPs turned into software</div><div><span>Shipped</span>8 systems and sites</div></div></div>
+    <div class="panel"><div class="when">2026 <i></i> <b>The Pivot Lab</b></div><h2 class="rgb-v">Partner,<br>builder</h2><p>A small studio that builds systems for businesses. I design and build the client work, from order trackers to Labbook, the portal where clients follow their project, raise tickets and pick up their logins.</p>
+      <div class="miles"><div><span>Labbook</span>Client portal, live</div><div><span>Stack</span>Next.js · Neon · Better Auth</div><div><span>Role</span>Design, build and hosting</div></div></div>
     <div class="panel"><div class="when">2023 — present <i></i> <b>Polytechnic University of the Philippines</b></div><h2 class="rgb-v">BS Computer<br>Science</h2><p>Coursework by day, research at night. Studying coordinated inauthentic behavior on YouTube with Isolation Forest and SHAP.</p>
       <div class="miles"><div><span>Research</span>2.2M comments analysed</div><div><span>Model</span>Isolation Forest + SHAP</div><div><span>Stack</span>FastAPI · Celery · React</div></div></div>
     <div class="panel"><div class="when">always <i></i> <b>Independent</b></div><h2 class="rgb-v">Security<br>builder</h2><p>Hands-on security work outside class. Access control from scratch, detection labs and phishing research.</p>
       <div class="miles"><div><span>SentinelOps</span>RBAC and per-object authorization</div><div><span>Splunk lab</span>SSH brute-force detections</div><div><span>HookD</span>Social engineering detection</div></div></div>
   </div>
-  <div class="tabs"><span data-i="0">Origin</span><span data-i="1">Internship</span><span data-i="2">University</span><span data-i="3">Building</span></div>
+  <div class="tabs"><span data-i="0">Origin</span><span data-i="1">Internship</span><span data-i="2">Pivot Lab</span><span data-i="3">University</span><span data-i="4">Building</span></div>
 </section>
 
 <!-- ================= LOOP 01 ================= -->
@@ -888,6 +891,7 @@
   <div class="sec-head"><span class="mono-s">Shipped work</span><h2>Built for<br>Amazing Pharma</h2></div>
   <div class="stage"><div class="ring"></div></div>
   <div class="cap"></div>
+  <div class="hint">click a screen to open its case file</div>
   <h2 class="sec glitch light" data-text="Shipped work">Shipped work</h2>
 </section>
 
@@ -898,7 +902,7 @@
   <div class="center">WORKS '26</div>
   <div class="list"></div>
   <div class="label" id="workLabel"><h3 id="wlName"></h3><ol id="wlLoop"></ol></div>
-  <div class="hint">↕ scroll or drag the drum to cycle</div>
+  <div class="hint">↕ scroll or drag the drum · click a card to open its case file</div>
 </section>
 
 <!-- ================= SERVICES (build A) ================= -->
@@ -948,7 +952,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.3.0"></script>
+<script src="kit-mono.js?v=0.4.0"></script>
+<script src="cases.js?v=0.4.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -960,6 +965,7 @@ if (!reduce && window.Lenis) {
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+window.lenis = lenis;
 const velocity = () => lenis ? lenis.velocity : 0;
 RB.preloader({ word: 'rabbyte', lenis, onDone: () => heroIntro() });
 RB.velocitySplit(lenis);
@@ -1260,43 +1266,51 @@ gsap.timeline({ scrollTrigger: { trigger: '#cibfix', start: 'top top', end: '+=2
   .to({}, { duration: .3 });
 
 /* ---------- SHIPPED: curved carousel ---------- */
-RB.curvedCarousel(document.getElementById('projects'), [
-  { img: 'shot-amaztra-hero.jpg', name: 'AMAZTRA', cat: 'Cinematic product site' },
-  { img: 'shot-amaztra-story.jpg', name: 'AMAZTRA · story', cat: 'Scroll told brand film' },
-  { img: 'shot-rsvp.jpg', name: 'Amazing Rowena @50', cat: 'Event RSVP with admin dashboard' },
-  { img: 'shot-orderdesk.jpg', name: 'APC Order Desk', cat: 'Package pricing and order builder' },
-  { img: 'shot-apclinks.jpg', name: 'APC Links', cat: 'Brand link hub' },
-  { img: 'shot-distributor.jpg', name: 'Distributor Desk', cat: 'Partner applications' },
-  { img: 'shot-amaztra-peel.jpg', name: 'AMAZTRA · label', cat: 'Peel the label back' },
-  { img: 'shot-apcis-attendance.jpg', name: 'APCIS', cat: 'HR system: team attendance' },
-  { img: 'shot-apcis-performance.jpg', name: 'APCIS · performance', cat: 'Targets and daily entries per team' },
-  { img: 'shot-inventory-today.jpg', name: 'APC Inventory · today', cat: 'What the warehouse does first' },
-  { img: 'shot-partner-dashboard.jpg', name: 'Partner dashboard', cat: 'Applications with owners and notes' },
-  { img: 'shot-salesinvoice.jpg', name: 'APC Sales Invoice', cat: 'Invoices with lot and expiry per line' },
-], { R: 760, step: 32 });
+const SHIPPED = [
+  { img: 'shot-amaztra-hero.jpg', case: 'amaztra', name: 'AMAZTRA', cat: 'Cinematic product site' },
+  { img: 'shot-amaztra-story.jpg', case: 'amaztra', name: 'AMAZTRA · story', cat: 'Scroll told brand film' },
+  { img: 'shot-rsvp.jpg', case: 'rsvp', name: 'Amazing Rowena @50', cat: 'Event RSVP with admin dashboard' },
+  { img: 'shot-orderdesk.jpg', case: 'orderdesk', name: 'APC Order Desk', cat: 'Package pricing and order builder' },
+  { img: 'shot-apclinks.jpg', case: 'apclinks', name: 'APC Links', cat: 'Brand link hub' },
+  { img: 'shot-distributor.jpg', case: 'partners', name: 'Distributor Desk', cat: 'Partner applications' },
+  { img: 'shot-amaztra-peel.jpg', case: 'amaztra', name: 'AMAZTRA · label', cat: 'Peel the label back' },
+  { img: 'shot-apcis-attendance.jpg', case: 'apcis', name: 'APCIS', cat: 'HR system: team attendance' },
+  { img: 'shot-apcis-performance.jpg', case: 'apcis', name: 'APCIS · performance', cat: 'Targets and daily entries per team' },
+  { img: 'shot-inventory-today.jpg', case: 'inventory', name: 'APC Inventory · today', cat: 'What the warehouse does first' },
+  { img: 'shot-partner-dashboard.jpg', case: 'partners', name: 'Partner dashboard', cat: 'Applications with owners and notes' },
+  { img: 'shot-salesinvoice.jpg', case: 'salesinvoice', name: 'APC Sales Invoice', cat: 'Invoices with lot and expiry per line' },
+];
+RB.curvedCarousel(document.getElementById('projects'), SHIPPED, { R: 760, step: 32 });
+CASES.bind([...document.querySelectorAll('#projects .ring .panel')], i => SHIPPED[i].case, i => SHIPPED[i].name);
 
 /* ---------- WORKS INDEX + SERVICES (build A) ---------- */
 const WORKS = [
-  { img: 'shot-sentinel-roles.jpg', name: 'SentinelOps', go: '#ch1', loop: [['what', 'Secure incident and ticket management'], ['stack', 'Go · React · PostgreSQL'], ['loop', '01 · the gym']] },
-  { img: 'card-inventory-mono.jpg', name: 'APC Inventory', go: '#inv', loop: [['what', 'Transaction based pharma inventory'], ['stack', 'React 19 · Supabase · PostgreSQL'], ['loop', '02 · the guitar']] },
-  { img: 'card-cib-mono.jpg', name: 'CIB Detection', go: '#ch2', loop: [['what', 'Coordinated behaviour on YouTube'], ['stack', 'Isolation Forest · SHAP · FastAPI'], ['loop', '03 · the chessboard']] },
-  { img: 'shot-amaztra-peel.jpg', name: 'AMAZTRA', go: '#projects', loop: [['what', 'Cinematic product launch site'], ['stack', 'Vite · React 18 · custom CSS'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-rsvp-details.jpg', name: 'Rowena @50 RSVP', go: '#projects', loop: [['what', 'Event RSVP with admin dashboard'], ['stack', 'Vercel · Upstash Redis · Resend'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-orderdesk-2.jpg', name: 'APC Order Desk', go: '#projects', loop: [['what', 'Live tier pricing as orders are built'], ['stack', 'Vanilla JS · Vercel'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-apcis-attendance.jpg', name: 'APCIS', go: '#projects', loop: [['what', 'HR system: attendance, leave, performance, tickets'], ['stack', 'React · TypeScript · Vite'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-salesinvoice.jpg', name: 'APC Sales Invoice', go: '#projects', loop: [['what', 'Invoices and delivery receipts with lot and expiry'], ['stack', 'HTML · CSS · JS'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-labbook.jpg', name: 'Labbook', loop: [['what', 'Client portal: progress, tickets, a sealed vault'], ['stack', 'Next.js · Neon · Better Auth'], ['client', 'The Pivot Lab'], ['note', 'shown with made-up data']] },
-  { img: 'shot-business-systems.jpg', name: 'Business Systems', url: 'https://business-systems-portfolio.vercel.app', loop: [['what', 'Twelve business problems and the systems that fix them'], ['stack', 'React · TypeScript · Vite'], ['note', 'every record is made up']] },
-  { img: 'shot-umbrista.jpg', name: 'Umbrista', url: 'https://umbrista.vercel.app', loop: [['what', 'A night coffee bar site with reservations'], ['stack', 'React · GSAP · Lenis'], ['note', 'concept brand']] },
+  { img: 'shot-sentinel-roles.jpg', case: 'sentinelops', name: 'SentinelOps', go: '#ch1', loop: [['what', 'Secure incident and ticket management'], ['stack', 'Go · React · PostgreSQL'], ['loop', '01 · the gym']] },
+  { img: 'card-inventory-mono.jpg', case: 'inventory', name: 'APC Inventory', go: '#inv', loop: [['what', 'Transaction based pharma inventory'], ['stack', 'React 19 · Supabase · PostgreSQL'], ['loop', '02 · the guitar']] },
+  { img: 'card-cib-mono.jpg', case: 'cib', name: 'CIB Detection', go: '#ch2', loop: [['what', 'Coordinated behaviour on YouTube'], ['stack', 'Isolation Forest · SHAP · FastAPI'], ['loop', '03 · the chessboard']] },
+  { img: 'shot-amaztra-peel.jpg', case: 'amaztra', name: 'AMAZTRA', loop: [['what', 'Cinematic product launch site'], ['stack', 'Vite · React 18 · custom CSS'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-rsvp-details.jpg', case: 'rsvp', name: 'Rowena @50 RSVP', loop: [['what', 'Event RSVP with admin dashboard'], ['stack', 'Vercel · Upstash Redis · Resend'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-orderdesk-2.jpg', case: 'orderdesk', name: 'APC Order Desk', loop: [['what', 'Live tier pricing as orders are built'], ['stack', 'Vanilla JS · Vercel'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-apcis-attendance.jpg', case: 'apcis', name: 'APCIS', loop: [['what', 'HR system: attendance, leave, performance, tickets'], ['stack', 'React · TypeScript · Vite'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-salesinvoice.jpg', case: 'salesinvoice', name: 'APC Sales Invoice', loop: [['what', 'Invoices and delivery receipts with lot and expiry'], ['stack', 'HTML · CSS · JS'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-partner-dashboard.jpg', case: 'partners', name: 'Partner applications', loop: [['what', 'Partner sign-up pages and a sales dashboard'], ['stack', 'HTML · CSS · Supabase'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-apclinks.jpg', case: 'apclinks', name: 'APC Links', url: 'https://apclinks.vercel.app', loop: [['what', 'The QR link page on every pack'], ['stack', 'HTML · CSS'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-labbook.jpg', case: 'labbook', name: 'Labbook', loop: [['what', 'Client portal: progress, tickets, a sealed vault'], ['stack', 'Next.js · Neon · Better Auth'], ['client', 'The Pivot Lab'], ['note', 'shown with made-up data']] },
+  { img: 'shot-business-systems.jpg', case: 'bsp', name: 'Business Systems', url: 'https://business-systems-portfolio.vercel.app', loop: [['what', 'Twelve business problems and the systems that fix them'], ['stack', 'React · TypeScript · Vite'], ['note', 'every record is made up']] },
+  { img: 'shot-umbrista.jpg', case: 'umbrista', name: 'Umbrista', url: 'https://umbrista.vercel.app', loop: [['what', 'A night coffee bar site with reservations'], ['stack', 'React · GSAP · Lenis'], ['note', 'concept brand']] },
 ];
 const wlName = document.getElementById('wlName'), wlLoop = document.getElementById('wlLoop');
 RB.worksRing(document.getElementById('works'), WORKS, { onActive: i => {
   const w = WORKS[i]; wlName.textContent = w.name;
-  const more = w.url ? `<li><a class="go" href="${w.url}" target="_blank" rel="noopener">open it live ↗</a></li>` : w.go ? `<li><span class="go" data-go="${w.go}">${w.go === '#projects' ? 'see the screens ↑' : 'read the loop ↑'}</span></li>` : '';
+  const more = `<li><button type="button" class="go" data-case="${w.case}">open the case file →</button>`
+    + (w.url ? `<a class="go" href="${w.url}" target="_blank" rel="noopener">live ↗</a>` : '')
+    + (w.go ? `<button type="button" class="go" data-go="${w.go}">read the loop ↑</button>` : '') + '</li>';
   wlLoop.innerHTML = w.loop.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('') + more;
   gsap.fromTo('#wlLoop li', { opacity: 0, x: -10 }, { opacity: 1, x: 0, stagger: .06, duration: .3 });
 } });
-document.getElementById('wlLoop').addEventListener('click', e => { const g = e.target.closest('.go'); if (g && g.dataset.go) lenis.scrollTo(document.querySelector(g.dataset.go)); });
+document.getElementById('wlLoop').addEventListener('click', e => { const g = e.target.closest('.go'); if (!g) return; if (g.dataset.case) CASES.open(g.dataset.case); else if (g.dataset.go) lenis ? lenis.scrollTo(document.querySelector(g.dataset.go)) : document.querySelector(g.dataset.go).scrollIntoView(); });
+CASES.bind([...document.querySelectorAll('#works .stage .card')], i => WORKS[i].case, i => WORKS[i].name);
+CASES.bind([...document.querySelectorAll('#works .list div')], i => WORKS[i].case, i => WORKS[i].name);
 RB.accordion(document.getElementById('acc'));
 RB.pillNav(document.getElementById('nav'), lenis);
 gsap.from('#services .rb-acc .item', { y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: '#services .rb-acc', start: 'top 80%' } });

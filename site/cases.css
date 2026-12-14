@@ -1,0 +1,47 @@
+/* Case files: full-screen project "file" in the editor style */
+html.case-open { overflow: hidden; }
+.case { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 4vh 3vw; }
+.case[hidden] { display: none; }
+.case-bg { position: absolute; inset: 0; background: rgba(5, 5, 6, .86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.case-win { position: relative; width: min(1280px, 100%); max-height: 92vh; display: flex; flex-direction: column; color: var(--text); }
+.case-win .win-h { flex: none; }
+.case-x { background: none; border: 1px solid var(--line-2); color: var(--dim); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; cursor: pointer; }
+.case-x:hover { color: var(--text); border-color: var(--dim); }
+.case-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 34px; padding: 26px; overflow: auto; overscroll-behavior: contain; }
+.case-view { margin: 0; min-width: 0; }
+.case-frame { position: relative; aspect-ratio: 16 / 10; background: #050506; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.case-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.case-nav { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(10,10,10,.72); color: #fff; font: 20px/1 var(--mono); cursor: pointer; opacity: .75; transition: opacity .2s; }
+.case-nav:hover { opacity: 1; }
+.case-nav.prev { left: 12px; } .case-nav.next { right: 12px; }
+.case-view figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.case-view figcaption i { font-style: normal; color: var(--mute); }
+.case-thumbs { display: flex; gap: 8px; margin-top: 12px; }
+.case-thumbs button { flex: 1 1 0; max-width: 120px; aspect-ratio: 16 / 10; padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #050506; cursor: pointer; opacity: .45; transition: opacity .2s, border-color .2s; }
+.case-thumbs button[aria-current="true"], .case-thumbs button:hover { opacity: 1; border-color: var(--dim); }
+.case-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.case-text { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.case-text > .mono-s { color: var(--dim); }
+.case-text h2 { font: 800 clamp(34px, 3.6vw, 58px)/.92 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
+.case-text p { font-size: 13px; line-height: 1.75; color: #c9c9c9; }
+.case-text h3 { color: var(--dim); font-weight: 400; margin-top: 6px; }
+.case-text ul { list-style: none; display: grid; gap: 0; font-size: 12.5px; line-height: 1.6; }
+.case-text li { padding: 8px 0 8px 22px; border-top: 1px solid var(--line); position: relative; }
+.case-text li::before { content: "▸"; position: absolute; left: 2px; color: var(--dim); }
+.case-stack { display: flex; gap: 14px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); }
+.case-stack .mono-s { color: var(--dim); flex: none; }
+.case-stack b { font-weight: 400; font-size: 12px; }
+.case-note { font-size: 11px !important; color: var(--dim) !important; font-style: italic; }
+.case-note[hidden] { display: none; }
+.case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.case-links a, .case-links button { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #0a0a0a; background: var(--text); border: 1px solid var(--text); padding: 10px 14px; border-radius: 99px; text-decoration: none; cursor: pointer; }
+.case-links button { background: transparent; color: var(--text); }
+.case-links a:hover, .case-links button:hover { filter: brightness(.85); }
+.case :focus-visible, .has-case:focus-visible { outline: 2px solid #f2f2f0; outline-offset: 3px; }
+.has-case { cursor: pointer; }
+@media (max-width: 860px) {
+  .case { padding: 0; }
+  .case-win { max-height: 100vh; height: 100%; border-radius: 0; }
+  .case-body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; }
+  .case-thumbs button { max-width: none; }
+}

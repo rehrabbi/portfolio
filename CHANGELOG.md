@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- Case files: click any project in Works '26 or the Shipped carousel to open a full-screen file with two to four screenshots, what the project does, its stack and its links. Arrow keys flip the screenshots and Esc closes it
+- Thirteen case files: SentinelOps, APC Inventory, CIB Detection, AMAZTRA, Rowena @50 RSVP, APC Order Desk, APCIS, APC Sales Invoice, Partner applications, APC Links, Labbook, Business Systems and Umbrista
+- Thirteen new screenshots, all with made-up data: APCIS clock-in and tickets, inventory expiry and batch trace, the delivery receipt, reseller packages, order lines, two Business Systems demos, the Labbook ticket and vault, and the Umbrista menu and staff demo
+- Partner applications and APC Links in Works '26
+- The Pivot Lab in the Experience timeline
+
+### Changed
+
+- The Amazing Pharma entry in Experience now names APCIS and counts eight systems and sites
+- Works '26 cards say "open the case file" next to the live link and the loop link
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

@@ -309,7 +309,7 @@
       panels.forEach((p, i) => {
         const a = i * step - rot, rad = a * Math.PI / 180;
         const vis = Math.abs(a) < 78;
-        p.style.opacity = vis ? 1 : 0;
+        p.style.opacity = vis ? 1 : 0; p.style.pointerEvents = vis ? "" : "none";
         p.style.transform = `translateZ(${push}px) rotateY(${a}deg) translateZ(${-R}px)`;
       });
       const idx = clamp(0, items.length - 1, Math.round(rot / step));

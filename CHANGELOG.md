@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-14
+
+### Fixed
+
+- The LinkedIn link in the contact buttons and the IN icon had an extra digit and led to a missing page. It now opens the real profile
+- resume.pdf carries the corrected LinkedIn link
+
 ## [0.4.2] - 2026-12-14
 
 ### Changed

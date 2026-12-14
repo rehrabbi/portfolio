@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### Added
 
 - Five new shots in the Built for Amazing Pharma carousel: APCIS attendance and performance, the inventory Today screen, the partner applications dashboard and the Sales Invoice

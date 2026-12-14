@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.2.1">
+<link rel="stylesheet" href="kit-mono.css?v=0.3.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -451,7 +451,7 @@
   .light .sec-head { position: absolute; left: calc(46px + 5vw); top: 12vh; z-index: 3; }
   .light .sec-head .mono-s { color: var(--amp); }
   .light .sec-head h2 { font: 800 clamp(44px, 5vw, 84px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 10px; }
-  .rb-works .label ol li .go { display: inline-block; margin-top: 10px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; }
+  .rb-works .label ol li .go { display: inline-block; margin-top: 10px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; text-decoration: none; }
   #services { padding: 18vh 6vw 20vh calc(46px + 6vw); }
   #services .intro { text-align: center; max-width: 760px; margin: 0 auto 6vh; }
   #services .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
@@ -909,6 +909,7 @@
     <div class="item open"><div class="head"><span>02</span><b>Full stack products</b><i>+</i></div><div class="body"><div><p>From a paper process to a working tool. React front ends with motion that has a purpose, and back ends that keep the data right.</p><div class="del"><span>Deliverables · flows, UI system, API, deployment on Vercel</span><a href="#contact">Inquire ↗</a></div></div></div></div>
     <div class="item"><div class="head"><span>03</span><b>Data and inventory systems</b><i>+</i></div><div class="body"><div><p>Ledgers that are calculated, never overwritten. FEFO, batch trace, counts and integrity rules enforced in the database.</p><div class="del"><span>Deliverables · schema, migrations, integrity tests, reports</span><a href="#contact">Inquire ↗</a></div></div></div></div>
     <div class="item"><div class="head"><span>04</span><b>Machine learning research</b><i>+</i></div><div class="body"><div><p>Unsupervised detection with explanations people can read, built into tools that run end to end.</p><div class="del"><span>Deliverables · pipeline, model, SHAP explanations, demo app</span><a href="#contact">Inquire ↗</a></div></div></div></div>
+    <div class="item"><div class="head"><span>05</span><b>Business systems and client portals</b><i>+</i></div><div class="body"><div><p>The spreadsheet, group chat or notebook a small business runs on, turned into a tool the whole team can use: attendance, bookings, orders, invoices and a portal for clients.</p><div class="del"><span>Deliverables · working system, roles, hand-over notes</span><a href="https://business-systems-portfolio.vercel.app" target="_blank" rel="noopener">See twelve ↗</a></div></div></div></div>
   </div>
 </section>
 
@@ -947,7 +948,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.2.1"></script>
+<script src="kit-mono.js?v=0.3.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -1267,6 +1268,11 @@ RB.curvedCarousel(document.getElementById('projects'), [
   { img: 'shot-apclinks.jpg', name: 'APC Links', cat: 'Brand link hub' },
   { img: 'shot-distributor.jpg', name: 'Distributor Desk', cat: 'Partner applications' },
   { img: 'shot-amaztra-peel.jpg', name: 'AMAZTRA · label', cat: 'Peel the label back' },
+  { img: 'shot-apcis-attendance.jpg', name: 'APCIS', cat: 'HR system: team attendance' },
+  { img: 'shot-apcis-performance.jpg', name: 'APCIS · performance', cat: 'Targets and daily entries per team' },
+  { img: 'shot-inventory-today.jpg', name: 'APC Inventory · today', cat: 'What the warehouse does first' },
+  { img: 'shot-partner-dashboard.jpg', name: 'Partner dashboard', cat: 'Applications with owners and notes' },
+  { img: 'shot-salesinvoice.jpg', name: 'APC Sales Invoice', cat: 'Invoices with lot and expiry per line' },
 ], { R: 760, step: 32 });
 
 /* ---------- WORKS INDEX + SERVICES (build A) ---------- */
@@ -1277,14 +1283,20 @@ const WORKS = [
   { img: 'shot-amaztra-peel.jpg', name: 'AMAZTRA', go: '#projects', loop: [['what', 'Cinematic product launch site'], ['stack', 'Vite · React 18 · custom CSS'], ['client', 'Amazing Pharma Corporation']] },
   { img: 'shot-rsvp-details.jpg', name: 'Rowena @50 RSVP', go: '#projects', loop: [['what', 'Event RSVP with admin dashboard'], ['stack', 'Vercel · Upstash Redis · Resend'], ['client', 'Amazing Pharma Corporation']] },
   { img: 'shot-orderdesk-2.jpg', name: 'APC Order Desk', go: '#projects', loop: [['what', 'Live tier pricing as orders are built'], ['stack', 'Vanilla JS · Vercel'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-apcis-attendance.jpg', name: 'APCIS', go: '#projects', loop: [['what', 'HR system: attendance, leave, performance, tickets'], ['stack', 'React · TypeScript · Vite'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-salesinvoice.jpg', name: 'APC Sales Invoice', go: '#projects', loop: [['what', 'Invoices and delivery receipts with lot and expiry'], ['stack', 'HTML · CSS · JS'], ['client', 'Amazing Pharma Corporation']] },
+  { img: 'shot-labbook.jpg', name: 'Labbook', loop: [['what', 'Client portal: progress, tickets, a sealed vault'], ['stack', 'Next.js · Neon · Better Auth'], ['client', 'The Pivot Lab'], ['note', 'shown with made-up data']] },
+  { img: 'shot-business-systems.jpg', name: 'Business Systems', url: 'https://business-systems-portfolio.vercel.app', loop: [['what', 'Twelve business problems and the systems that fix them'], ['stack', 'React · TypeScript · Vite'], ['note', 'every record is made up']] },
+  { img: 'shot-umbrista.jpg', name: 'Umbrista', url: 'https://umbrista.vercel.app', loop: [['what', 'A night coffee bar site with reservations'], ['stack', 'React · GSAP · Lenis'], ['note', 'concept brand']] },
 ];
 const wlName = document.getElementById('wlName'), wlLoop = document.getElementById('wlLoop');
 RB.worksRing(document.getElementById('works'), WORKS, { onActive: i => {
   const w = WORKS[i]; wlName.textContent = w.name;
-  wlLoop.innerHTML = w.loop.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('') + `<li><span class="go" data-go="${w.go}">${w.go === '#projects' ? 'see the screens ↑' : 'read the loop ↑'}</span></li>`;
+  const more = w.url ? `<li><a class="go" href="${w.url}" target="_blank" rel="noopener">open it live ↗</a></li>` : w.go ? `<li><span class="go" data-go="${w.go}">${w.go === '#projects' ? 'see the screens ↑' : 'read the loop ↑'}</span></li>` : '';
+  wlLoop.innerHTML = w.loop.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('') + more;
   gsap.fromTo('#wlLoop li', { opacity: 0, x: -10 }, { opacity: 1, x: 0, stagger: .06, duration: .3 });
 } });
-document.getElementById('wlLoop').addEventListener('click', e => { const g = e.target.closest('.go'); if (g) lenis.scrollTo(document.querySelector(g.dataset.go)); });
+document.getElementById('wlLoop').addEventListener('click', e => { const g = e.target.closest('.go'); if (g && g.dataset.go) lenis.scrollTo(document.querySelector(g.dataset.go)); });
 RB.accordion(document.getElementById('acc'));
 RB.pillNav(document.getElementById('nav'), lenis);
 gsap.from('#services .rb-acc .item', { y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: '#services .rb-acc', start: 'top 80%' } });

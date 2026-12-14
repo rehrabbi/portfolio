@@ -151,6 +151,9 @@
   .rb-curve .panel { width: 70vw; }
   .rb-works .card { width: 40vw; }
   .rb-works .label { display: none; }
+  .rb-works .list { top: auto; bottom: 22vh; left: 0; right: 0; text-align: center; font-size: 12px; }
+  .rb-works .list div { display: none; }
+  .rb-works .list div.on { display: block; }
   .rb-rail .miles { grid-template-columns: 1fr; }
 }
 

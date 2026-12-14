@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Five new shots in the Built for Amazing Pharma carousel: APCIS attendance and performance, the inventory Today screen, the partner applications dashboard and the Sales Invoice
+- Five new entries in Works '26: APCIS, APC Sales Invoice, Labbook (shown with made-up data), Business Systems and Umbrista; the last two open their live sites
+- Services item 05, business systems and client portals, linking to the twelve systems demo
+
+### Changed
+
+- The works ring scales its cards to fit more projects, and the scroll through the drum grows with the list
+- On phones the works list shows only the active project, under the drum, instead of the full list over the cards
+- Scripts and styles load as version 0.3.0 so returning visitors get the new list
+
 ## [0.2.2] - 2026-10-24
 
 ### Changed

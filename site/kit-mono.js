@@ -326,7 +326,7 @@
     const stage = section.querySelector('.stage'), list = section.querySelector('.list'), label = section.querySelector('.label');
     const cards = items.map(it => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<img src="${it.img}" alt="${it.name}"><span>${it.name}</span>`; stage.appendChild(c); return c; });
     list.innerHTML = items.map((it, i) => `<div data-i="${i}">${it.name}</div>`).join('');
-    const st = { ring: 0, fold: 0, drum: 0 }; let active = -1; const N = items.length;
+    const st = { ring: 0, fold: 0, drum: 0 }; let active = -1; const N = items.length, s0 = Math.min(1, 7 / N);
     function render() {
       const W = innerWidth, H = innerHeight, rx = Math.min(W, H) * .34, ry = rx * .82;
       cards.forEach((c, i) => {
@@ -336,7 +336,7 @@
         const da = d * 34, dz = Math.cos(da * Math.PI / 180) * 260 - 260, dy = Math.sin(da * Math.PI / 180) * H * .3;
         const f = st.fold;
         const x = hx * (1 - f), y = hy * (1 - f) + dy * f, z = dz * f, rotZ = hrot * (1 - f) * .25, rotX = -da * f;
-        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) scale(${1 + f * .35})`;
+        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) scale(${s0 + (1.35 - s0) * f})`;
         c.style.zIndex = Math.round(100 - Math.abs(d) * 10);
         c.style.opacity = f > .5 ? clamp(0, 1, 1.2 - Math.abs(d) * .45) : 1;
       });
@@ -344,12 +344,12 @@
       if (idx !== active && st.fold > .6) { active = idx; [...list.children].forEach((d, k) => d.classList.toggle('on', k === idx)); onActive && onActive(idx); }
     }
     render(); addEventListener('resize', render);
-    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + innerHeight * 4, scrub: 1, pin: true } })
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + innerHeight * (2.5 + N * .25), scrub: 1, pin: true } })
       .to(st, { ring: Math.PI * .5, duration: 1, ease: 'none', onUpdate: render })
       .to(st, { fold: 1, duration: .6, ease: 'power2.inOut', onUpdate: render })
       .to(section.querySelector('.center'), { opacity: .0, duration: .3 }, '<')
       .to(label, { opacity: 1, duration: .2 }, '<.3')
-      .to(st, { drum: N - 1, duration: 2.4, ease: 'none', onUpdate: render });
+      .to(st, { drum: N - 1, duration: .48 * (N - 1), ease: 'none', onUpdate: render });
     let drag = null;
     stage.addEventListener('pointerdown', e => drag = { y: e.clientY });
     addEventListener('pointerup', () => drag = null);

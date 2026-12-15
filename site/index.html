@@ -33,8 +33,8 @@ scrollTo(0, 0);</script>
 <meta name="twitter:image" content="https://rabbyte-dev.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="The portfolio's hero: the name Jireh Rabbi Bernardo in large white letters over a portrait drawn in code, with the line I build business systems, automations and the web.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.8.0">
-<link rel="stylesheet" href="cases.css?v=0.8.0">
+<link rel="stylesheet" href="kit-mono.css?v=0.8.1">
+<link rel="stylesheet" href="cases.css?v=0.8.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -292,7 +292,7 @@ scrollTo(0, 0);</script>
   .wx-t:hover .x, .wx-t[aria-selected="true"] .x { opacity: .7; }
   .wx-t .x:hover { background: rgba(255,255,255,.1); opacity: 1; }
   .wx-tabs.one .x { display: none; }
-  .wx-browser { margin: 16px 18px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #050506; position: relative; }
+  .wx-browser { width: min(calc(100% - 36px), max(440px, calc((100vh - 330px) * 1.6))); margin: 16px auto 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #050506; position: relative; }
   .wx-bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--line); background: #111216; font: 11.5px var(--mono); }
   .wx-nav { color: var(--mute); letter-spacing: .3em; }
   .wx-url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 12px; border-radius: 99px; background: #08090b; border: 1px solid var(--line); color: var(--text); white-space: nowrap; overflow: hidden; }
@@ -302,9 +302,10 @@ scrollTo(0, 0);</script>
   .wx-live { flex: none; color: var(--dim); text-decoration: none; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
   .wx-live:hover { color: var(--text); } .wx-live[hidden] { display: none; }
   .wx-load { position: absolute; left: 0; right: 0; top: 38px; height: 2px; background: var(--text); transform-origin: 0 50%; transform: scaleX(0); z-index: 3; }
-  .wx-view { all: unset; display: block; position: relative; width: 100%; height: clamp(300px, 54vh, 640px); cursor: zoom-in; overflow: hidden; }
+  .wx-view { all: unset; display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; transition: height .5s cubic-bezier(.2,.8,.2,1); cursor: zoom-in; overflow: hidden; }
   .wx-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .wx-view img.top { z-index: 2; }
+  @media (prefers-reduced-motion: reduce) { .wx-view { transition: none; } }
   .wx-view:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
   .wx-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: end; padding: 18px 20px 22px; }
   .wx-info .no { grid-column: 1 / -1; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
@@ -323,8 +324,7 @@ scrollTo(0, 0);</script>
     .wx { width: auto; margin: 0 4vw; }
     .wx-body { grid-template-columns: 1fr; }
     .wx-side { order: 2; border-right: 0; border-top: 1px solid var(--line); }
-    .wx-browser { margin: 12px 12px 0; }
-    .wx-view { height: auto; aspect-ratio: 16 / 10; }
+    .wx-browser { width: auto; margin: 12px 12px 0; }
     .wx-info { grid-template-columns: 1fr; padding: 16px 14px 18px; }
     .wx-acts { justify-content: flex-start; }
     .wx-tree button { height: 36px; }
@@ -532,10 +532,10 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.8.0"></script>
-<script src="stories.js?v=0.8.0"></script>
-<script src="cases.js?v=0.8.0"></script>
-<script src="stack-icons.js?v=0.8.0"></script>
+<script src="kit-mono.js?v=0.8.1"></script>
+<script src="stories.js?v=0.8.1"></script>
+<script src="cases.js?v=0.8.1"></script>
+<script src="stack-icons.js?v=0.8.1"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -684,6 +684,8 @@ const WORK = [
     const on = tabsEl.querySelector('[aria-selected="true"]'); if (on) tabsEl.scrollLeft = Math.max(0, on.offsetLeft - 40);
   }
   let front = $('wxA'), back = $('wxB');
+  const fit = img => { const ar = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 1.6; view.dataset.ar = ar; view.style.height = view.clientWidth / ar + 'px'; };
+  addEventListener('resize', () => { view.style.height = view.clientWidth / (+view.dataset.ar || 1.6) + 'px'; });
   function open(id, animate = true) {
     if (id === cur) return; const w = byId[id], c = CASES.get(id); cur = id;
     if (!tabs.includes(id)) { tabs.push(id); if (tabs.length > 4) tabs.splice(tabs.findIndex(t => t !== id), 1); }
@@ -699,13 +701,13 @@ const WORK = [
       <div class="wx-acts">${w.story ? '<button type="button" class="solid" data-go="story">Read the story →</button>' : ''}<button type="button" class="${w.story ? '' : 'solid'}" data-go="case">Open the case file</button></div>`;
     const src = 'land-' + id + '.jpg';
     if (tl) tl.kill();
-    if (!animate || reduce) { front.src = src; $('wxUrl').textContent = w.url; return; }
+    if (!animate || reduce) { front.src = src; front.classList.add('top'); back.classList.remove('top'); $('wxUrl').textContent = w.url; (front.decode ? front.decode() : Promise.resolve()).then(() => fit(front), () => {}); return; }
     const url = $('wxUrl'), o = { n: 0 };
     tl = gsap.timeline();
     tl.to(o, { n: w.url.length, duration: Math.min(.9, w.url.length * .03), ease: 'none', onUpdate: () => url.textContent = w.url.slice(0, Math.round(o.n)) })
       .fromTo('#wxLoad', { scaleX: 0, opacity: 1 }, { scaleX: .7, duration: .5, ease: 'power2.out' }, 0);
     back.src = src;
-    const show = () => { if (cur !== id) return; back.classList.add('top'); front.classList.remove('top');
+    const show = () => { if (cur !== id) return; fit(back); back.classList.add('top'); front.classList.remove('top');
       gsap.fromTo(back, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .75, ease: 'power3.inOut', onComplete: () => { [front, back] = [back, front]; } });
       gsap.to('#wxLoad', { scaleX: 1, duration: .25, ease: 'power2.out', onComplete: () => gsap.to('#wxLoad', { opacity: 0, duration: .3 }) }); };
     (back.decode ? back.decode() : Promise.resolve()).then(() => setTimeout(show, 260), show);

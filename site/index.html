@@ -33,8 +33,8 @@ scrollTo(0, 0);</script>
 <meta name="twitter:image" content="https://rabbyte-dev.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="The portfolio's hero: the name Jireh Rabbi Bernardo in large white letters over a portrait drawn in code, with the line I build business systems, automations and the web.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.6.1">
-<link rel="stylesheet" href="cases.css?v=0.6.1">
+<link rel="stylesheet" href="kit-mono.css?v=0.7.0">
+<link rel="stylesheet" href="cases.css?v=0.7.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -137,140 +137,7 @@ scrollTo(0, 0);</script>
   .fig-label { position: absolute; right: 0; bottom: 8px; font-size: 11px; color: var(--mute); text-align: right; line-height: 1.7; }
   .hero-meta { position: absolute; left: 5vw; bottom: 46px; font-size: 11px; color: var(--mute); display: flex; gap: 22px; z-index: 3; }
 
-  /* ---------- LOOP 01 ---------- */
-  #ch1 { min-height: 150vh; padding: 22vh 5vw 14vh; display: grid; grid-template-columns: .95fr 1.3fr; gap: 5vw; align-items: start; }
-  #ch1 .left { position: sticky; top: 22vh; }
-  .statement { font-family: var(--serif); font-size: clamp(36px, 4.2vw, 68px); line-height: 1.04; margin-top: 18px; }
-  .statement .line { display: block; overflow: hidden; }
-  .statement .line > span { display: inline-block; transform: translateY(105%); }
-  .redact { position: relative; display: inline-block; cursor: help; }
-  .redact::after { content: ""; position: absolute; left: -4px; right: -4px; top: 14%; bottom: 8%; background: var(--text); transform: scaleX(0); transform-origin: left; }
-  .redact:hover::after { animation: sweep 1s cubic-bezier(.7,0,.2,1); }
-  @keyframes sweep { 0% { transform: scaleX(0); transform-origin: left; } 45% { transform: scaleX(1); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
-  .facts { margin-top: 34px; display: grid; grid-template-columns: repeat(3, auto); gap: 10px 26px; justify-content: start; }
-  .facts div { font-size: 11px; color: var(--dim); }
-  .facts b { display: block; font-family: var(--serif); font-weight: 400; font-size: 44px; color: var(--text); line-height: 1; margin-bottom: 4px; }
-  .ide { display: grid; grid-template-columns: 170px 1fr 54px; min-height: 470px; }
-  .tree { border-right: 1px solid var(--line); padding: 14px 0; font-size: 12px; color: var(--dim); }
-  .tree div { padding: 3px 14px; white-space: nowrap; transition: background .2s, color .2s; cursor: default; }
-  .tree div:hover { background: rgba(255,255,255,.04); color: var(--text); }
-  .tree .on { color: var(--text); background: var(--amp-soft); box-shadow: inset 2px 0 0 var(--amp); }
-  .tree .d { color: var(--text); }
-  .pane { padding: 16px 0; overflow: hidden; }
-  .pane .ln > span { opacity: 0; }
-  .minimap { border-left: 1px solid var(--line); padding: 16px 8px; position: relative; }
-  .minimap i { display: block; height: 3px; margin: 3px 0; background: var(--line-2); border-radius: 2px; }
-  .minimap i.o { background: rgba(255,255,255,.55); }
-  .minimap .view { position: absolute; left: 4px; right: 4px; top: 12px; height: 70px; border: 1px solid var(--line-2); background: rgba(255,255,255,.03); }
-  .shot-row { display: flex; gap: 14px; align-items: center; margin-top: 18px; }
-  .term-mini { margin-top: 18px; padding: 14px 16px; font-size: 12px; line-height: 1.8; color: var(--dim); }
-  .term-mini .okk { color: var(--ok); } .term-mini .bad { color: var(--bad); }
-
-  /* ---------- WALL ---------- */
-  #wall { height: 100vh; overflow: hidden; }
-  .wall-track { display: flex; gap: 4vw; height: 100%; align-items: center; padding: 30px 6vw 0; width: max-content; perspective: 1200px; }
-  .wall-head { width: 30vw; min-width: 300px; flex: none; }
-  .wall-head h2 { font-size: clamp(80px, 10vw, 170px); }
-  .wall-head p { margin-top: 18px; font-size: 13px; color: var(--dim); line-height: 1.7; max-width: 34ch; }
-  .pr { flex: none; width: min(520px, 82vw); transform-style: preserve-3d; will-change: transform; position: relative; }
-  .pr .win-h .state { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; border: 1px solid; }
-  .pr .state.rev { color: var(--bad); border-color: var(--bad); }
-  .pr .state.mrg { color: var(--ok); border-color: var(--ok); }
-  .pr h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; padding: 18px 18px 6px; }
-  .pr .meta { padding: 0 18px 14px; font-size: 11px; color: var(--mute); }
-  .diff { font-size: 12px; line-height: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .diff div { padding: 0 18px; white-space: pre; }
-  .diff .hh { color: var(--type); background: rgba(255,255,255,.04); }
-  .diff .add { background: rgba(255,255,255,.06); color: #e8e8e8; }
-  .diff .add::before { content: "+ "; color: var(--ok); }
-  .diff .del { background: rgba(255,255,255,.02); color: #8c8c8c; text-decoration: line-through; text-decoration-color: rgba(140,140,140,.8); }
-  .diff .del::before { content: "- "; color: var(--bad); }
-  .review { margin: 14px 18px 18px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 12px; line-height: 1.6; }
-  .review .av { width: 28px; height: 28px; border-radius: 50%; background: var(--line-2); display: grid; place-items: center; font-size: 10px; color: var(--text); }
-  .review p { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; color: var(--text); }
-  .review p b { color: var(--amp); font-weight: 400; }
-  .pr .stampx { position: absolute; right: 18px; bottom: 18px; font-weight: 800; font-size: 22px; letter-spacing: .12em; padding: 2px 10px; border: 2px solid currentColor; transform: rotate(-8deg); opacity: 0; text-transform: uppercase; }
-  .pr .stampx.rev { color: var(--bad); } .pr .stampx.mrg { color: var(--ok); }
-  .pr .phwrap { padding: 0 18px 16px; }
-  .pr::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.07), transparent 45%); }
-  .pr:hover::after { opacity: 1; }
-  .graph { flex: none; width: 560px; }
-  .graph svg { width: 100%; height: auto; overflow: visible; }
-  .graph text { font-family: var(--mono); font-size: 11px; fill: var(--dim); }
-  .wall-end { flex: none; width: 36vw; min-width: 320px; font-family: var(--serif); font-size: clamp(38px, 4.2vw, 66px); line-height: 1.05; }
-
-
-  /* ---------- BREAKTHROUGH ---------- */
-  #click { height: 100vh; overflow: hidden; display: grid; place-items: center; }
-  .buildlog { width: min(620px, 86vw); }
-  .buildlog .body { padding: 16px 18px; font-size: 13px; line-height: 1.85; color: var(--dim); min-height: 300px; }
-  .buildlog .body div { opacity: 0; }
-  .buildlog .okk { color: var(--ok); } .buildlog .big { color: var(--text); font-weight: 600; }
-  .spark { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--amp); box-shadow: 0 0 30px 8px var(--amp), 0 0 140px 50px rgba(255,255,255,.35); transform: scale(0); z-index: 4; }
-  .reveal { --r: 0%; position: absolute; inset: 0; z-index: 5; background: #0e1013; clip-path: circle(var(--r) at 50% 50%); display: grid; grid-template-columns: .9fr 1.3fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; border-top: 1px solid var(--line); }
-  .reveal::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(255,255,255,.08), transparent 60%); pointer-events: none; }
-  .reveal h2 { font-size: clamp(70px, 8.4vw, 140px); position: relative; }
-  .reveal p { margin-top: 18px; font-family: var(--serif); font-size: 24px; line-height: 1.3; color: var(--dim); max-width: 30ch; position: relative; }
-  .app { position: relative; }
-  .app .grid { display: grid; grid-template-columns: 120px minmax(0,1fr); min-height: 330px; font-size: 11.5px; }
-  .app aside { border-right: 1px solid var(--line); padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; color: var(--dim); }
-  .app aside b { color: var(--text); letter-spacing: .1em; font-size: 12px; margin-bottom: 6px; }
-  .app main { padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .row-i { display: grid; grid-template-columns: 58px minmax(0,1fr) auto 40px; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; align-items: center; white-space: nowrap; transition: translate .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background .35s; }
-  .row-i > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
-  .row-i:hover { translate: 6px 0; border-color: var(--line-2); background: rgba(255,255,255,.02); }
-  .chip { padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--dim); }
-  .chip.hot { border-color: var(--amp); color: var(--amp); }
-  .lock { color: var(--dim); display: inline-block; text-align: right; }
-  .row-i.denied:hover .lock { animation: shake .45s; color: var(--amp); }
-  .row-i.denied:hover .chip { border-color: var(--amp); color: var(--amp); }
-  @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
-  .anno { position: absolute; font-size: 12px; color: var(--mute); font-style: italic; white-space: nowrap; }
-  .anno::before { content: "// "; }
-
-  /* ---------- LOOP 02 ---------- */
-  #ch2 { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .9fr 1.3fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; }
-  .ch2-copy h2 { font-size: clamp(56px, 6.4vw, 108px); margin: 16px 0 20px; }
-  .ch2-copy p { font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--dim); }
-  .ch2-copy .note { margin-top: 24px; font-size: 12px; color: var(--dim); line-height: 1.7; border-left: 2px solid var(--amp); padding-left: 14px; }
-  .ch2-copy .note b { color: var(--text); font-weight: 400; }
-  .tags { margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .ch2-r { display: grid; grid-template-rows: 1fr auto; gap: 14px; height: 76vh; }
-  .thumbs { position: relative; }
-  .thumbs-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-  .thumb { aspect-ratio: 16 / 10; background: linear-gradient(140deg, #1c2026, #121418); border: 1px solid var(--line); border-radius: 3px; position: relative; will-change: transform; }
-  .thumb::before { content: ""; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); border-left: 9px solid rgba(232,228,219,.5); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-  .thumb i { position: absolute; left: 6px; right: 30%; bottom: 13px; height: 3px; background: rgba(232,228,219,.25); }
-  .thumb b { position: absolute; left: 6px; bottom: 3px; font-size: 7px; font-weight: 400; color: var(--mute); }
-  #links, #links2 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .flag-label { position: absolute; right: 0; bottom: 0; opacity: 0; font-size: 11px; color: var(--amp); border: 1px solid var(--amp); padding: 5px 10px; border-radius: 4px; background: var(--bg); }
-  .shap .body { padding: 12px 16px; font-size: 12px; line-height: 1.9; }
-  .shap .bar { display: grid; grid-template-columns: 160px 1fr 44px; gap: 12px; align-items: center; }
-  .shap .bar i { height: 6px; background: var(--amp); border-radius: 3px; transform-origin: left; transform: scaleX(0); }
-  .shap .bar .v { color: var(--dim); text-align: right; }
-
   .pick { position: fixed; left: 0; top: 0; width: 26px; height: 30px; pointer-events: none; z-index: 85; opacity: 0; transform: translate(-50%, -50%); }
-
-  /* ---------- CHESS ---------- */
-  #chess { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .9fr auto; align-items: center; gap: 5vw; padding: 44px 6vw 26px; }
-  .chess-copy h2 { font-size: clamp(56px, 6.6vw, 112px); margin: 16px 0 20px; }
-  .chess-copy p { font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--dim); max-width: 30ch; }
-  .pgn { margin-top: 24px; }
-  .pgn .body { padding: 12px 16px; font-size: 13px; line-height: 2; display: grid; grid-template-columns: 28px 76px 76px; }
-  .pgn span { padding: 0 6px; color: var(--dim); border-radius: 3px; transition: color .3s, background .3s; }
-  .pgn span.on { color: var(--bg); background: var(--amp); }
-  .board-wrap { display: flex; gap: 14px; align-items: stretch; }
-  .evalbar { width: 14px; background: #1a1d22; border: 1px solid var(--line-2); border-radius: 3px; position: relative; overflow: hidden; }
-  .evalbar i { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: var(--text); transition: height .5s cubic-bezier(.2,.8,.2,1); }
-  .evalbar b { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); font-size: 9px; font-weight: 600; color: var(--amp); writing-mode: vertical-rl; }
-  .board { --s: min(66vh, 40vw); width: var(--s); height: var(--s); position: relative; display: grid; grid-template-columns: repeat(8, 1fr); border: 1px solid var(--line-2); }
-  .board .sq { background: #23262c; } .board .sq.d { background: #16181c; }
-  .board .sq::after { content: attr(data-coord); position: absolute; font-size: 8px; color: var(--mute); margin: 3px; }
-  .piece { position: absolute; width: 12.5%; height: 12.5%; display: grid; place-items: center; font-size: calc(var(--s) / 8 * .74); line-height: 1; transition: scale .3s, filter .3s; user-select: none; cursor: grab; }
-  .piece.w { color: var(--text); text-shadow: 0 2px 0 #000; } .piece.b { color: #5d646f; text-shadow: 0 1px 0 #000; }
-  .piece:hover { scale: 1.12; filter: drop-shadow(0 8px 8px rgba(0,0,0,.7)); }
-  .board .hit { box-shadow: inset 0 0 0 3px var(--amp); }
-  .mate { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-weight: 800; font-size: clamp(22px, 2.6vw, 38px); letter-spacing: .14em; color: var(--amp); border: 2px solid var(--amp); padding: 6px 16px; background: rgba(10,11,13,.92); opacity: 0; white-space: nowrap; z-index: 5; }
 
   /* ---------- BOOKS ---------- */
   #books { height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; }
@@ -329,67 +196,6 @@ scrollTo(0, 0);</script>
   #contact footer .links { display: flex; gap: 22px; }
 
 
-  /* ---------- LOOP 02 · INVENTORY ---------- */
-  #inv { min-height: 150vh; padding: 22vh 5vw 14vh; display: grid; grid-template-columns: .95fr 1.3fr; gap: 5vw; align-items: start; }
-  #inv .left { position: sticky; top: 20vh; }
-  #inv .statement { font-size: clamp(32px, 3.5vw, 56px); }
-  .lede { font-family: var(--serif); font-size: 22px; line-height: 1.38; color: var(--dim); max-width: 34ch; margin-top: 26px; }
-  .ledger .lg-head, .ledger .lg-row { display: grid; grid-template-columns: 64px 1fr 56px 56px 70px; gap: 10px; padding: 0 16px; font-size: 12px; }
-  .ledger .lg-head { color: var(--mute); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; padding-top: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-  .ledger .lg-row { line-height: 34px; border-bottom: 1px dashed var(--line); color: var(--dim); transition: background .25s; }
-  .ledger .lg-row:hover { background: rgba(255,255,255,.03); color: var(--text); }
-  .ledger .lg-row span:last-child, .ledger .lg-head span:last-child { text-align: right; color: var(--text); }
-  .ledger .in { color: var(--ok); } .ledger .out { color: var(--bad); }
-  .ledger .lg-foot { padding: 10px 16px 14px; font-size: 11px; }
-  .flap { display: inline-flex; gap: 3px; }
-  .flap span { width: 18px; height: 24px; background: #1a1d22; border: 1px solid var(--line-2); border-radius: 3px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--text); position: relative; overflow: hidden; }
-  .flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.6); }
-  .flap.big span { width: 54px; height: 74px; font-size: 44px; border-radius: 6px; }
-  .flapwrap { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; }
-  .flapwrap .mono-s { color: var(--dim); }
-  .sops { margin-top: 18px; }
-  .sop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
-  .sop-grid div { background: var(--panel); padding: 9px 12px; font-size: 11px; color: var(--mute); display: flex; gap: 8px; align-items: center; transition: color .3s; }
-  .sop-grid div i { font-style: normal; width: 14px; height: 14px; border: 1px solid var(--line-2); border-radius: 3px; display: grid; place-items: center; font-size: 10px; flex: none; }
-  .sop-grid div.on { color: var(--text); }
-  .sop-grid div.on i { background: var(--amp); border-color: var(--amp); color: var(--bg); }
-
-  #invwall { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .9fr 1.2fr; gap: 4vw; align-items: center; padding: 44px 5vw 26px; }
-  #invwall h2 { font-size: clamp(56px, 6.4vw, 108px); }
-  .bugs { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
-  .bug { border: 1px solid var(--line); border-left: 2px solid var(--bad); border-radius: 6px; padding: 10px 14px; font-size: 12px; line-height: 1.6; color: var(--dim); background: var(--panel); opacity: 0; }
-  .bug b { display: block; color: var(--bad); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-bottom: 2px; }
-  .race { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 18px; position: relative; }
-  .lane-h { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 11px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .lanes { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 54px); gap: 10px 14px; margin-top: 14px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)); }
-  .step { border: 1px solid var(--line-2); border-radius: 6px; padding: 0 14px; display: flex; align-items: center; font-size: 12.5px; color: var(--text); background: var(--panel-2); opacity: 0; }
-  .step b { color: var(--amp); margin-left: 6px; font-weight: 600; }
-  .step.bad { border-color: var(--bad); background: rgba(255,255,255,.04); }
-  .step.bad b { color: var(--bad); }
-  .balbox { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px; }
-  .balbox .mono-s { color: var(--dim); }
-  .bal { font-family: var(--serif); font-size: clamp(64px, 7vw, 110px); line-height: .9; color: var(--text); font-variant-numeric: tabular-nums; }
-  .bal.neg { color: var(--bad); text-shadow: 2px 0 rgba(255,255,255,.4), -2px 0 rgba(120,120,120,.5); }
-  .wall-cap { margin-top: 24px; font-family: var(--serif); font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; opacity: 0; }
-
-
-  #invfix { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .85fr 1.2fr; gap: 4vw; align-items: center; padding: 44px 5vw 26px; }
-  #invfix h2 { font-size: clamp(56px, 6.2vw, 104px); }
-  .if-r { display: flex; flex-direction: column; gap: 14px; }
-  .sql { padding: 12px 0; }
-  .fefo .body, .tests .body { padding: 12px 16px; font-size: 12px; line-height: 2.1; }
-  .fb { display: grid; grid-template-columns: 56px 120px 1fr 60px; gap: 12px; align-items: center; }
-  .fb i { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
-  .fb u { display: block; height: 100%; width: var(--w); background: var(--amp); transform-origin: left; transform: scaleX(0); }
-  .fb span:last-child { text-align: right; color: var(--dim); }
-  .tr { display: flex; justify-content: space-between; }
-  .tr .okk { color: var(--ok); opacity: 0; }
-
-  #cibfix { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .9fr 1.3fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; }
-  #cibfix h2 { font-size: clamp(56px, 6.2vw, 104px); margin: 14px 0 20px; }
-  .ch2-r.single { grid-template-rows: 1fr; height: 62vh; }
-  .ch2-cap { margin-top: 18px; font-size: 12px; color: var(--dim); }
-  @media (max-width: 900px) { #inv, #invwall, #invfix, #cibfix { grid-template-columns: minmax(0, 1fr); } #inv .left { position: static; } .ledger { overflow-x: auto; } }
   @media (max-width: 900px) {
     .gutter, .tabs .tab:not(.on) { display: none; } main { padding-left: 0; }
     #hero, #ch1, #ch2, #chess, #books { grid-template-columns: 1fr; }
@@ -437,6 +243,79 @@ scrollTo(0, 0);</script>
   .light .sec-head .mono-s { color: var(--amp); }
   .light .sec-head h2 { font: 800 clamp(44px, 5vw, 84px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 10px; }
   .rb-works .label ol li .go { display: inline-block; margin: 10px 14px 0 0; background: none; border: 0; padding: 0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; text-decoration: none; }
+  #work { padding: 16vh 0 14vh; margin-left: -46px; width: calc(100% + 46px); }
+  #work .intro { text-align: center; max-width: 780px; margin: 0 auto 6vh; padding: 0 6vw; }
+  #work .kick { font: 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+  #work .kick b { font-weight: 400; color: var(--text); }
+  #work .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 12px; }
+  #work .intro p { margin: 18px auto 0; max-width: 60ch; font: 12px/1.8 var(--mono); color: var(--dim); }
+  #work .wbar, #work .wcat { max-width: 1420px; margin-left: auto; margin-right: auto; padding: 0 4vw 0 calc(46px + 3vw); }
+  #work .wbar { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: center; margin-bottom: 26px; }
+  #work .wf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #work .wl { font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); width: 44px; }
+  #work .wbar button { font: 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--dim); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  #work .wbar button span { opacity: .5; margin-left: 6px; }
+  #work .wbar button:hover { color: var(--text); border-color: var(--dim); }
+  #work .wbar button[aria-pressed="true"] { background: var(--text); color: #0a0a0a; border-color: var(--text); }
+  #work .wv { display: flex; gap: 4px; justify-self: end; }
+  #work .wcount { justify-self: end; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  #work .wcat.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; perspective: 1400px; }
+  #work .wk { position: relative; grid-column: span 3; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 12px 16px; cursor: pointer; transform-style: preserve-3d; transition: opacity .45s, border-color .35s, background .35s, box-shadow .35s; overflow: hidden; }
+  #work .wk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.07), transparent 65%); opacity: 0; transition: opacity .3s; }
+  #work .wk:hover { border-color: var(--dim); background: #121317; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+  #work .wk:hover::after { opacity: 1; }
+  #work .wk.feat { grid-column: span 4; }
+  #work .wk.dim { opacity: .14; pointer-events: none; }
+  #work .wk-img { aspect-ratio: 16 / 10; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); background: #050506; transform: translateZ(24px); }
+  #work .wk-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(1) contrast(1.05) brightness(.82); transition: filter .5s, transform .8s cubic-bezier(.2,.8,.2,1); }
+  #work .wk:hover .wk-img img, #work .wk:focus-visible .wk-img img { filter: none; transform: scale(1.04); }
+  #work .wk-no, #work .wk-fn { display: inline-block; margin-top: 12px; font: 10px var(--mono); letter-spacing: .1em; color: var(--mute); }
+  #work .wk-fn { float: right; }
+  #work .wk h3 { clear: both; margin-top: 6px; font: 800 22px/1 "Inter", sans-serif; letter-spacing: -.025em; text-transform: uppercase; }
+  #work .wk.feat h3 { font-size: 30px; }
+  #work .wk p { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--dim); }
+  #work .wk-for, #work .wk-ty { display: block; margin-top: 10px; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  #work .wk-ty { margin-top: 4px; }
+  #work .wk-st { display: none; }
+  #work .wk-story { display: inline-block; margin-top: 12px; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text); border: 1px solid var(--line-2); padding: 5px 9px; border-radius: 99px; }
+  #work .wk-go { position: absolute; right: 14px; bottom: 14px; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text); opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
+  #work .wk:hover .wk-go, #work .wk:focus-visible .wk-go { opacity: 1; transform: none; }
+  #work .wk.feat .wk-go { position: static; display: inline-block; margin: 12px 0 0 10px; }
+  /* list view: one row per project */
+  #work .wcat.list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  #work .wcat.list .wk { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, .9fr) minmax(0, 1.1fr) 140px; gap: 16px; align-items: center; padding: 18px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+  #work .wcat.list .wk:hover { background: rgba(255,255,255,.03); }
+  #work .wcat.list .wk-img, #work .wcat.list .wk-fn, #work .wcat.list .wk-story { display: none; }
+  #work .wcat.list .wk-no { grid-column: 1; grid-row: 1; margin: 0; }
+  #work .wcat.list h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 18px; transition: transform .35s; }
+  #work .wcat.list .wk:hover h3 { transform: translateX(8px); }
+  #work .wcat.list .wk.feat h3::after { content: " ▸ story"; font: 400 9.5px var(--mono); letter-spacing: .1em; color: var(--dim); vertical-align: middle; }
+  #work .wcat.list p { grid-column: 3; grid-row: 1; margin: 0; }
+  #work .wcat.list .wk-for { grid-column: 4; grid-row: 1; margin: 0; }
+  #work .wcat.list .wk-ty { grid-column: 5; grid-row: 1; margin: 0; }
+  #work .wcat.list .wk-go { position: static; grid-column: 6; grid-row: 1; text-align: right; margin: 0; }
+  #work .wpeek { position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: 0 30px 60px rgba(0,0,0,.7); pointer-events: none; z-index: 60; opacity: 0; scale: .92; transition: opacity .25s, scale .3s; }
+  #work .wpeek.on { opacity: 1; scale: 1; }
+  @media (max-width: 900px) { #work .wpeek { display: none; } }
+  @media (max-width: 1180px) { #work .wk { grid-column: span 4; } }
+  @media (max-width: 900px) {
+    #work { margin-left: 0; width: 100%; padding-top: 14vh; }
+    #work .wbar, #work .wcat { padding: 0 5vw; }
+    #work .wbar { grid-template-columns: 1fr; } #work .wv, #work .wcount { justify-self: start; }
+    #work .wk { grid-column: span 6; } #work .wk.feat { grid-column: span 12; }
+    #work .wcat.list .wk { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 12px; }
+    #work .wcat.list p { grid-column: 2 / 4; grid-row: 2; }
+    #work .wcat.list .wk-for { grid-column: 2; grid-row: 3; } #work .wcat.list .wk-ty { display: none; }
+    #work .wcat.list .wk-go { grid-column: 3; grid-row: 1; opacity: 1; transform: none; }
+  }
+  @media (max-width: 640px) {
+    #work .wcat.grid { gap: 10px; }
+    #work .wk { padding: 8px 8px 12px; border-radius: 10px; }
+    #work .wk h3 { font-size: 15px; } #work .wk.feat h3 { font-size: 24px; }
+    #work .wk:not(.feat) p, #work .wk:not(.feat) .wk-ty, #work .wk:not(.feat) .wk-fn { display: none; }
+    #work .wl { width: 100%; }
+    #work .wbar button { padding: 7px 10px; font-size: 9.5px; }
+  }
   #stack { padding: 16vh 0 6vh; margin-left: -46px; width: calc(100% + 46px); overflow: hidden; }
   #stack .intro { text-align: center; max-width: 760px; margin: 0 auto 5vh; padding: 0 6vw; }
   #stack .kick { font: 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; opacity: .55; }
@@ -502,7 +381,7 @@ scrollTo(0, 0);</script>
 <header class="topbar">
   <div class="brand"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
-  <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#ch1">Loops</a><a href="#projects">Projects</a><a href="#works">Works</a><a href="#stack">Stack</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="socials"><a href="https://github.com/rehrabbi" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a><a href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">IN</a><a href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">IG</a></div>
 </header>
 <div class="gutter" id="gutter"></div>
@@ -531,8 +410,8 @@ scrollTo(0, 0);</script>
       <div class="top"><span>Turning stuck into shipped</span><span>Based in Manila · PH</span></div>
       
       <div class="bot">
-        <div class="bio"><b>rabbyte · how I work, in loops</b>Every project here follows the same shape. A real problem, a wall I hit, and the idea that finally worked. Scroll through three of them.</div>
-        <div class="btns"><a class="pill solid" href="#ch1">Start loop 01 ↓</a><a class="pill" href="#contact">Get in touch</a></div>
+        <div class="bio"><b>rabbyte · how I work, in loops</b>Every project follows the same shape. A real problem, a wall I hit, and the idea that finally worked. The work index has all of them, and three tell the whole story.</div>
+        <div class="btns"><a class="pill solid" href="#work">See the work ↓</a><a class="pill" href="#contact">Get in touch</a></div>
       </div>
     </div>
   </div>
@@ -557,319 +436,17 @@ scrollTo(0, 0);</script>
   <div class="folders"><button type="button" class="fd" data-i="0" aria-label="Go to Origin"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">00</span></span><span class="lbl">Origin<small>2023</small></span></button><button type="button" class="fd" data-i="1" aria-label="Go to Internship"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">01</span></span><span class="lbl">Internship<small>2026</small></span></button><button type="button" class="fd" data-i="2" aria-label="Go to Pivot Lab"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">02</span></span><span class="lbl">Pivot Lab<small>2026</small></span></button><button type="button" class="fd" data-i="3" aria-label="Go to University"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">03</span></span><span class="lbl">University<small>2023 to now</small></span></button><button type="button" class="fd" data-i="4" aria-label="Go to Building"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">04</span></span><span class="lbl">Building<small>always</small></span></button></div>
 </section>
 
-<!-- ================= LOOP 01 ================= -->
-<section id="ch1" data-file="authz/policy.go">
-  <div class="left">
-    <span class="mono-s kicker">Loop 01 · the problem</span>
-    <p class="statement">
-      <span class="line"><span>A security app where</span></span>
-      <span class="line"><span>every record has to know</span></span>
-      <span class="line"><span><em class="a redact">who is allowed</em> to see it.</span></span>
-    </p>
-    <div class="facts"><div><b>3</b>roles</div><div><b>1</b>policy layer</div><div><b>100</b>% of decisions audited</div></div>
-    <div class="tags" style="margin-top:26px"><span class="tag">Go</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">RBAC</span></div>
+<!-- ================= WORK INDEX ================= -->
+<section id="work" data-file="work/index.md">
+  <div class="intro"><span class="kick">work/ · <b id="workCount"></b> projects</span><h2>The work</h2><p>Everything I've built, in one place. Open a file for the details. The first three also tell the whole story: the problem, the wall and the fix.</p></div>
+  <div class="wbar">
+    <div class="wf" id="workFor" role="group" aria-label="Filter by who it was for"></div>
+    <div class="wv" role="group" aria-label="Layout"><button type="button" data-v="grid" aria-pressed="true">▦ Grid</button><button type="button" data-v="list" aria-pressed="false">☰ List</button></div>
+    <div class="wf" id="workType" role="group" aria-label="Filter by type"></div>
+    <span class="wcount" id="workShown" aria-live="polite"></span>
   </div>
-  <div>
-    <div class="win">
-      <div class="win-h"><span><b>sentinelops</b> / authz / policy.go</span><span>Go · LF</span></div>
-      <div class="ide">
-        <div class="tree">
-          <div class="d">▾ sentinelops</div><div>&nbsp;&nbsp;▸ cmd</div><div class="d">&nbsp;&nbsp;▾ authz</div><div class="on">&nbsp;&nbsp;&nbsp;&nbsp;policy.go</div><div>&nbsp;&nbsp;&nbsp;&nbsp;policy_test.go</div><div>&nbsp;&nbsp;▸ handlers</div><div>&nbsp;&nbsp;▸ store</div><div>&nbsp;&nbsp;▸ audit</div><div>&nbsp;&nbsp;▸ web</div><div>&nbsp;&nbsp;go.mod</div><div>&nbsp;&nbsp;README.md</div>
-        </div>
-        <div class="pane code" id="policy">
-<div class="ln" data-n="1" data-blame="rabbyte · wip: policy layer"><span><span class="c">// Package authz decides who may touch which record.</span></span></div>
-<div class="ln" data-n="2" data-blame="rabbyte · wip: policy layer"><span><span class="k">package</span> authz</span></div>
-<div class="ln" data-n="3" data-blame=""><span> </span></div>
-<div class="ln" data-n="4" data-blame="rabbyte · policy per object"><span><span class="c">// Can runs at load time, once per record.</span></span></div>
-<div class="ln" data-n="5" data-blame="rabbyte · policy per object"><span><span class="k">func</span> <span class="f">Can</span>(actor <span class="t">User</span>, rec <span class="t">Record</span>, act <span class="t">Action</span>) <span class="t">bool</span> {</span></div>
-<div class="ln" data-n="6" data-blame="rabbyte · admins see all"><span>    <span class="k">if</span> actor.Role == <span class="t">Admin</span> {</span></div>
-<div class="ln" data-n="7" data-blame="rabbyte · audit every verdict"><span>        <span class="k">return</span> <span class="f">audit</span>(actor, rec, act, <span class="n">true</span>)</span></div>
-<div class="ln" data-n="8" data-blame=""><span>    }</span></div>
-<div class="ln" data-n="9" data-blame="rabbyte · owner or assigned"><span>    <span class="k">if</span> rec.OwnerID == actor.ID || rec.<span class="f">Assigned</span>(actor) {</span></div>
-<div class="ln" data-n="10" data-blame="rabbyte · no deletes for analysts"><span>        <span class="k">return</span> <span class="f">audit</span>(actor, rec, act, act != <span class="t">Delete</span>)</span></div>
-<div class="ln" data-n="11" data-blame=""><span>    }</span></div>
-<div class="ln" data-n="12" data-blame="rabbyte · deny by default"><span>    <span class="k">return</span> <span class="f">audit</span>(actor, rec, act, <span class="n">false</span>) <span class="c">// denied by default</span></span></div>
-<div class="ln" data-n="13" data-blame=""><span>}</span></div>
-<div class="ln" data-n="14" data-blame=""><span><span class="caret"></span></span></div>
-        </div>
-        <div class="minimap"><i style="width:80%"></i><i style="width:40%"></i><i style="width:0"></i><i style="width:70%"></i><i class="o" style="width:95%"></i><i style="width:60%"></i><i class="o" style="width:75%"></i><i style="width:20%"></i><i style="width:90%"></i><i class="o" style="width:85%"></i><i style="width:20%"></i><i class="o" style="width:92%"></i><i style="width:15%"></i><i style="width:50%"></i><i style="width:70%"></i><i style="width:35%"></i><i class="view" id="mmView"></i></div>
-      </div>
-    </div>
-    <div class="win term-mini"><span class="p">$</span> go test ./authz/...<br><span class="okk">ok</span>&nbsp; sentinelops/authz &nbsp;0.42s &nbsp;<span class="p">coverage 94%</span></div>
-    <div class="win shotwin"><div class="win-h"><span><b>sentinelops</b> · incident list</span><span>running build</span></div><img src="shot-sentinel-list.jpg" alt="SentinelOps incident list"></div>
-  </div>
-</section>
-
-<!-- ================= WALL ================= -->
-<section id="wall" data-file="attempts.diff">
-  <div class="wall-track">
-    <div class="wall-head"><span class="mono-s kicker">Loop 01 · the wall</span><h2 class="h-serif" style="margin-top:14px">The <i>wall.</i></h2><p>Three pull requests. Two got reverted. Scroll sideways through them.</p></div>
-
-    <article class="pr win">
-      <div class="win-h"><span>#12 · attempt-01</span><span class="state rev">reverted</span></div>
-      <h3>Check permissions in every handler</h3>
-      <div class="meta">rabbyte wants to merge 3 commits into main</div>
-      <div class="diff">
-        <div class="hh">@@ handlers/incident.go @@</div>
-        <div class="add">if u.Role != "admin" { return 403 }</div>
-        <div class="hh">@@ handlers/comment.go @@</div>
-        <div class="add">if u.Role != "admin" { return 403 }</div>
-        <div class="hh">@@ handlers/report.go @@</div>
-        <div class="add">// forgot the check here</div>
-      </div>
-      <div class="review"><span class="av">rv</span><p>Same rule copied <b>14 times</b>. One miss and a record leaks.</p></div>
-      <div class="stampx rev">reverted</div>
-    </article>
-
-    <article class="pr win">
-      <div class="win-h"><span>#14 · attempt-02</span><span class="state rev">reverted</span></div>
-      <h3>One middleware in front of everything</h3>
-      <div class="meta">rabbyte wants to merge 2 commits into main</div>
-      <div class="diff">
-        <div class="hh">@@ router.go @@</div>
-        <div class="del">r.Get("/incidents/{id}", h.Incident)</div>
-        <div class="add">r.With(RequireRole("analyst")).Get(...)</div>
-        <div class="hh">@@ test/access_test.go @@</div>
-        <div class="add">// FAIL analyst can read INC-190</div>
-      </div>
-      <div class="review"><span class="av">rv</span><p>It knows the <b>route</b>, not the <b>record</b>. An analyst saw admin data.</p></div>
-      <div class="stampx rev">reverted</div>
-    </article>
-
-    <article class="pr win">
-      <div class="win-h"><span>#17 · attempt-03</span><span class="state mrg">merged</span></div>
-      <h3>Check access per object, the moment it loads</h3>
-      <div class="meta">rabbyte merged 4 commits into main</div>
-      <div class="diff">
-        <div class="hh">@@ authz/policy.go @@</div>
-        <div class="add">func Can(actor, rec, act) bool { ... }</div>
-        <div class="hh">@@ store/incident.go @@</div>
-        <div class="add">if !authz.Can(u, rec, Read) {</div>
-        <div class="add">    return ErrForbidden</div>
-        <div class="add">}</div>
-      </div>
-      <div class="review"><span class="av">rv</span><p>One rule, one place. <b>Approved.</b></p></div>
-      <div class="stampx mrg">merged</div>
-    </article>
-
-    <div class="graph">
-      <svg viewBox="0 0 560 240" id="gitgraph">
-        <path class="gl" d="M10 200 H550" stroke="#4b525c" stroke-width="2" fill="none"/>
-        <path class="gl" d="M70 200 C90 200 90 70 120 70 H200" stroke="#8c8c8c" stroke-width="2" fill="none"/>
-        <path class="gl" d="M200 70 C230 70 230 200 250 200" stroke="#8c8c8c" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
-        <path class="gl" d="M260 200 C280 200 280 120 310 120 H380" stroke="#8c8c8c" stroke-width="2" fill="none"/>
-        <path class="gl" d="M380 120 C410 120 410 200 430 200" stroke="#8c8c8c" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
-        <path class="gl" d="M440 200 C455 200 455 30 475 30 H500 C520 30 520 200 540 200" stroke="#f2f2f0" stroke-width="2.4" fill="none"/>
-        <g class="gn"><circle cx="120" cy="70" r="6" fill="#0a0b0d" stroke="#8c8c8c" stroke-width="2"/><circle cx="200" cy="70" r="6" fill="#8c8c8c"/><text x="104" y="52">attempt-01</text><text x="186" y="94">revert</text></g>
-        <g class="gn"><circle cx="310" cy="120" r="6" fill="#0a0b0d" stroke="#8c8c8c" stroke-width="2"/><circle cx="380" cy="120" r="6" fill="#8c8c8c"/><text x="292" y="104">attempt-02</text><text x="366" y="144">revert</text></g>
-        <g class="gn"><circle cx="475" cy="30" r="6" fill="#0a0b0d" stroke="#f2f2f0" stroke-width="2"/><circle cx="540" cy="200" r="8" fill="#f2f2f0"/><text x="440" y="16">attempt-03</text><text x="500" y="226">merged ✓</text></g>
-        <text x="10" y="226">main</text>
-      </svg>
-    </div>
-
-    <div class="wall-end">Two reverts in a row.<br>So I stopped adding checks<br>and asked <em class="a">who owns the rule.</em></div>
-  </div>
-</section>
-
-<!-- ================= BREAKTHROUGH ================= -->
-<section id="click" data-file="build.log">
-  <div class="win buildlog">
-    <div class="win-h"><span><b>zsh</b> · make build</span><span>sentinelops</span></div>
-    <div class="body" id="buildLog">
-      <div><span class="p">$</span> make build</div>
-      <div>▸ compiling authz/policy.go</div>
-      <div>▸ compiling store/*.go &nbsp;<span class="p">(14 files)</span></div>
-      <div>▸ running 48 tests</div>
-      <div>&nbsp; <span class="okk">✓</span> admin can read any incident</div>
-      <div>&nbsp; <span class="okk">✓</span> analyst reads assigned only</div>
-      <div>&nbsp; <span class="okk">✓</span> analyst denied INC-190 <span class="p">(403)</span></div>
-      <div>&nbsp; <span class="okk">✓</span> every decision audited</div>
-      <div class="big"><span class="okk">✓ build passed</span> in 3.2s</div>
-    </div>
-  </div>
-  <div class="spark" id="spark"></div>
-  <div class="reveal" id="reveal">
-    <div>
-      <span class="mono-s kicker">Loop 01 · the breakthrough</span>
-      <h2 class="h-serif" style="margin-top:14px">It <i>clicked.</i></h2>
-      <p>Access is decided per record, in one place, and refused unless proven. Every handler asks the same question, and the answer is written once.</p>
-    </div>
-    <div class="app win" id="app">
-      <div class="win-h"><span><b>sentinelops</b> · dashboard</span><span>running build</span></div>
-      <img class="appshot" src="shot-sentinel-dash.jpg" alt="SentinelOps dashboard">
-      <span class="anno" style="left:0;bottom:-28px">one rule, one place</span>
-      <span class="anno" style="right:0;bottom:-28px">denied by default</span>
-      
-    </div>
-  </div>
-</section>
-
-<!-- ================= LOOP 02 · APC INVENTORY ================= -->
-<section id="inv" data-file="inventory/stock_card.sql">
-  <div class="left">
-    <span class="mono-s kicker">Loop 02 · the problem</span>
-    <p class="statement">
-      <span class="line"><span>A pharma warehouse where</span></span>
-      <span class="line"><span>every box has an expiry date</span></span>
-      <span class="line"><span>and the <em class="a">books must match the shelves.</em></span></span>
-    </p>
-    <div class="facts inv-facts"><div><b>15</b>warehouse SOPs</div><div><b>262</b>commits</div><div><b>0</b>negative stock</div></div>
-    <p class="lede">Built for Amazing Pharma Corporation. Receiving, QA, FEFO picking, dispatch, counts and batch trace, from a paper process to a system the database itself keeps honest.</p>
-    <div class="tags" style="margin-top:22px"><span class="tag">React 19</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Row Level Security</span></div>
-  </div>
-  <div>
-    <div class="win ledger">
-      <div class="win-h"><span><b>stock card</b> · LOT A2611 · exp 2027-03-15</span><span class="flap" id="flap"><span>0</span><span>0</span><span>0</span></span></div>
-      <div class="lg-head"><span>date</span><span>document</span><span>in</span><span>out</span><span>balance</span></div>
-      <div class="lg-body" id="ledgerRows">
-        <div class="lg-row" data-bal="120"><span>Aug 21</span><span>RR-0412 receiving</span><span class="in">+120</span><span></span><span>120</span></div>
-        <div class="lg-row" data-bal="120"><span>Aug 21</span><span>FIR-0390 QA accept</span><span></span><span></span><span>120</span></div>
-        <div class="lg-row" data-bal="96"><span>Aug 25</span><span>SO-1188 dispatch</span><span></span><span class="out">−24</span><span>96</span></div>
-        <div class="lg-row" data-bal="84"><span>Aug 29</span><span>EV-031 event release</span><span></span><span class="out">−12</span><span>84</span></div>
-        <div class="lg-row" data-bal="86"><span>Sep 02</span><span>RT-0077 return</span><span class="in">+2</span><span></span><span>86</span></div>
-        <div class="lg-row" data-bal="80"><span>Sep 05</span><span>SO-1197 dispatch</span><span></span><span class="out">−6</span><span>80</span></div>
-        <div class="lg-row" data-bal="79"><span>Sep 12</span><span>CC-014 cycle count</span><span></span><span class="out">−1</span><span>79</span></div>
-      </div>
-      <div class="lg-foot"><span class="c">-- balance is calculated from the log, never typed in</span></div>
-    </div>
-    <div class="win sops">
-      <div class="win-h"><span><b>SOP coverage</b> · paper → software</span><span id="sopCount">15 / 15</span></div>
-      <div class="sop-grid" id="sopGrid"></div>
-    </div>
-  </div>
-</section>
-
-<section id="invwall" data-file="race.log">
-  <div class="iw-l">
-    <span class="mono-s kicker">Loop 02 · the wall</span>
-    <h2 class="h-serif" style="margin-top:14px">The screens <i>looked fine.</i></h2>
-    <p class="lede" style="margin-top:20px">Then I reviewed the database itself. Three bugs no screen would ever show, and the database let every one of them through.</p>
-    <div class="bugs">
-      <div class="bug" id="bug1"><b>01 · race</b>Two sales in the same second pushed a batch below zero.</div>
-      <div class="bug" id="bug2"><b>02 · merged lots</b>Two deliveries with the same expiry became one batch. One lot number vanished.</div>
-      <div class="bug" id="bug3"><b>03 · time zone</b>Expiry ran on UTC, a day behind Manila before 8 AM.</div>
-    </div>
-  </div>
-  <div class="iw-r">
-    <div class="race">
-      <div class="lane-h"><span>T1 · order SO-1201</span><span>T2 · order SO-1202</span></div>
-      <div class="lanes">
-        <div class="step s1" style="grid-column:1;grid-row:1">read balance → <b>5</b></div>
-        <div class="step s2" style="grid-column:2;grid-row:2">read balance → <b>5</b></div>
-        <div class="step s3" style="grid-column:1;grid-row:3">5 ≥ 4 ✓ · insert sale <b>−4</b></div>
-        <div class="step s4 bad" style="grid-column:2;grid-row:4">5 ≥ 4 ✓ · insert sale <b>−4</b></div>
-      </div>
-      <div class="balbox"><span class="mono-s">LOT A2611 · on hand</span><span class="bal" id="raceBal">5</span></div>
-    </div>
-    <div class="wall-cap" id="wallCap">Both orders checked the same old number. <em class="a">They had to take turns.</em></div>
-  </div>
-</section>
-
-<section id="invfix" data-file="migrations/0007_integrity.sql">
-  <div class="if-l">
-    <span class="mono-s kicker">Loop 02 · the breakthrough</span>
-    <h2 class="h-serif" style="margin-top:14px">The database <i>keeps the books.</i></h2>
-    <p class="lede" style="margin-top:20px">Balances are calculated from a movement log that is never overwritten. Every rule lives in the database, so even a buggy screen cannot corrupt stock.</p>
-    <div class="flapwrap"><span class="mono-s">LOT A2611 · on hand</span><span class="flap big" id="flap2"><span>0</span><span>0</span><span>1</span></span></div>
-  </div>
-  <div class="if-r">
-    <div class="win code-w" id="sqlWin"><div class="win-h"><span><b>0007_integrity.sql</b></span><span>PostgreSQL</span></div>
-      <div class="code sql">
-<div class="ln" data-n="1"><span><span class="c">-- each sale waits its turn on the batch</span></span></div>
-<div class="ln" data-n="2"><span><span class="k">select</span> qty <span class="k">from</span> batches <span class="k">where</span> id = $1 <span class="k">for update</span>;</span></div>
-<div class="ln" data-n="3"><span><span class="k">if</span> qty &lt; $2 <span class="k">then raise</span> <span class="s">'not enough stock'</span>; <span class="k">end if</span>;</span></div>
-<div class="ln" data-n="4"><span><span class="k">insert into</span> transactions <span class="p">(...)</span>; <span class="c">-- append only</span></span></div>
-      </div>
-    </div>
-    <div class="win fefo" id="fefoWin"><div class="win-h"><span><b>FEFO</b> · pick 24 for SO-1203</span><span>first expired, first out</span></div>
-      <div class="body">
-        <div class="fb"><span>A2609</span><span class="p">exp 2026-12-02</span><i><u style="--w:100%"></u></i><span>10 / 10</span></div>
-        <div class="fb"><span>A2611</span><span class="p">exp 2027-03-15</span><i><u style="--w:47%"></u></i><span>14 / 30</span></div>
-        <div class="fb"><span>A2702</span><span class="p">exp 2027-08-01</span><i><u style="--w:0%"></u></i><span>0 / 40</span></div>
-      </div>
-    </div>
-    <div class="win tests" id="testWin"><div class="win-h"><span><b>integrity_tests.sql</b></span><span id="testCount">0 / 5</span></div>
-      <div class="body">
-        <div class="tr"><span>no negative stock</span><span class="okk">pass = true</span></div>
-        <div class="tr"><span>transactions are immutable</span><span class="okk">pass = true</span></div>
-        <div class="tr"><span>QA before sale</span><span class="okk">pass = true</span></div>
-        <div class="tr"><span>FEFO allocation</span><span class="okk">pass = true</span></div>
-        <div class="tr"><span>one batch per lot</span><span class="okk">pass = true</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LOOP 03 · CIB ================= -->
-<section id="ch2" data-file="cib/model.py">
-  <div class="ch2-copy">
-    <span class="mono-s kicker">Loop 03 · the problem</span>
-    <h2 class="h-serif">Fake crowds, <i>real views.</i></h2>
-    <p>Groups of accounts on YouTube acting together to look like organic opinion. I wanted a tool that spots the coordination and explains why it flagged it.</p>
-    <div class="note"><b>the wall</b> · no labeled data. Nobody hands you a list of who is fake, and every account looks normal on its own.</div>
-    <div class="tags"><span class="tag">Isolation Forest</span><span class="tag">SHAP</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
-  </div>
-  <div class="ch2-r single"><div class="thumbs" id="thumbs"><div class="thumbs-grid" id="thumbGrid"></div></div><div class="ch2-cap c">// 30 accounts. which ones are working together?</div></div>
-</section>
-
-<!-- ================= CHESS ================= -->
-<section id="chess" data-file="game.pgn">
-  <div class="chess-copy">
-    <span class="mono-s kicker">Loop 03 · stepping away</span>
-    <h2 class="h-serif">See the board, <i>not the square.</i></h2>
-    <p>Looking at one account, nothing seems off. Chess taught me this long before the thesis did. Stare at one square long enough and you miss what the whole board is doing.</p>
-    <div class="win pgn"><div class="win-h"><span><b>game.pgn</b></span><span id="evalTxt">eval +0.3</span></div>
-      <div class="body" id="moves">
-        <span>1.</span><span data-m="0">e4</span><span data-m="1">e5</span>
-        <span>2.</span><span data-m="2">Bc4</span><span data-m="3">Nc6</span>
-        <span>3.</span><span data-m="4">Qh5</span><span data-m="5">Nf6??</span>
-        <span>4.</span><span data-m="6">Qxf7#</span><span></span>
-      </div>
-    </div>
-  </div>
-  <div class="board-wrap">
-    <div class="evalbar"><i id="evalFill"></i><b id="evalB"></b></div>
-    <div class="board" id="board"><div class="mate" id="mate">checkmate</div></div>
-  </div>
-</section>
-
-<!-- ================= LOOP 03 · CIB BREAKTHROUGH ================= -->
-<section id="cibfix" data-file="cluster_07.json">
-  <div class="ch2-copy">
-    <span class="mono-s kicker">Loop 03 · the breakthrough</span>
-    <h2 class="h-serif">Look at <i>the crowd.</i></h2>
-    <p>One account looks normal. Nine accounts posting the same words within four minutes do not. Isolation Forest finds the odd group, and SHAP explains why it was flagged.</p>
-  </div>
-  <div class="ch2-r">
-    <div class="thumbs" id="thumbs2"><div class="thumbs-grid" id="thumbGrid2"></div><svg id="links2"></svg><span class="flag-label" id="flagLabel2">flagged · 9 accounts · posted within 4 min</span></div>
-    <div class="win shap"><div class="win-h"><span><b>explain</b> · cluster_07.json</span><span>shap values</span></div>
-      <div class="body">
-        <div class="bar"><span>upload_time_gap</span><i style="width:92%"></i><span class="v">0.41</span></div>
-        <div class="bar"><span>shared_phrases</span><i style="width:74%"></i><span class="v">0.33</span></div>
-        <div class="bar"><span>account_age_days</span><i style="width:42%"></i><span class="v">0.19</span></div>
-        <div class="bar"><span>comment_burst</span><i style="width:16%"></i><span class="v">0.07</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SHIPPED (reel style curved carousel) ================= -->
-<section id="projects" class="rb-curve light" data-file="shipped/">
-  <div class="sec-head"><span class="mono-s">Shipped work</span><h2>Built for<br>Amazing Pharma</h2></div>
-  <div class="stage"><div class="ring"></div></div>
-  <div class="cap"></div>
-  <div class="hint">click a screen to open its case file</div>
-  <h2 class="sec glitch light" data-text="Shipped work">Shipped work</h2>
-</section>
-
-<!-- ================= WORKS INDEX (build A) ================= -->
-<section id="works" class="rb-works light" data-file="works/index">
-  <div class="sec-head"><span class="mono-s">Every project</span><h2>Works '26</h2></div>
-  <div class="stage"></div>
-  <div class="center">WORKS '26</div>
-  <div class="list"></div>
-  <div class="label" id="workLabel"><h3 id="wlName"></h3><ol id="wlLoop"></ol></div>
-  <div class="hint">↕ scroll or drag the drum · click a card to open its case file</div>
+  <div class="wcat grid" id="workCat"></div>
+  <img class="wpeek" id="workPeek" alt="" aria-hidden="true">
 </section>
 
 <!-- ================= STACK ================= -->
@@ -909,7 +486,7 @@ scrollTo(0, 0);</script>
 <!-- ================= FINALE ================= -->
 <section id="finale" data-file="COMMIT_EDITMSG">
   <canvas id="figBird"></canvas>
-  <div class="fin-top"><span id="ft1">Every line from every loop.</span><span id="ft2" style="color:var(--amp);font-style:italic">It was one picture all along.</span></div>
+  <div class="fin-top"><span id="ft1">Every line from every project.</span><span id="ft2" style="color:var(--amp);font-style:italic">It was one picture all along.</span></div>
   <div class="win commit"><div class="win-h"><span><b>zsh</b> · git commit</span><span>main</span></div>
     <div class="body"><span class="p">$</span> git commit -m "<span class="msg" id="commitMsg"></span>"<span class="caret"></span><div class="out" id="commitOut">[main 1a2b3c] 1 file changed, 0 regrets</div></div>
   </div>
@@ -928,9 +505,10 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.6.1"></script>
-<script src="cases.js?v=0.6.1"></script>
-<script src="stack-icons.js?v=0.6.1"></script>
+<script src="kit-mono.js?v=0.7.0"></script>
+<script src="stories.js?v=0.7.0"></script>
+<script src="cases.js?v=0.7.0"></script>
+<script src="stack-icons.js?v=0.7.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -1037,188 +615,93 @@ RB.expandCard(document.getElementById('about'), { mark: true, lenis, figSrc: 'fi
 /* ---------- EXPERIENCE (build A) ---------- */
 RB.kineticRail(document.getElementById('experience'));
 
-/* ---------- LOOP 01: code types in, minimap follows ---------- */
-gsap.to('#ch1 .statement .line > span', { y: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '#ch1 .statement', start: 'top 75%' } });
-const policyLines = gsap.utils.toArray('#policy .ln > span');
-gsap.timeline({ scrollTrigger: { trigger: '#policy', start: 'top 80%', end: 'bottom 45%', scrub: .6 } })
-  .to(policyLines, { opacity: 1, stagger: .1, duration: .1, ease: 'none' })
-  .to('#mmView', { top: 'calc(100% - 82px)', ease: 'none', duration: policyLines.length * .1 }, 0);
-gsap.from('#ch1 .facts b', { textContent: 0, duration: 1.4, ease: 'power2.out', snap: { textContent: 1 }, stagger: .15, scrollTrigger: { trigger: '#ch1 .facts', start: 'top 85%' } });
-
-/* ---------- WALL ---------- */
-const track = document.querySelector('.wall-track');
-const dist = () => track.scrollWidth - innerWidth + 46;
-const hTween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#wall', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-document.querySelectorAll('.pr').forEach(card => {
-  const tl = gsap.timeline({ scrollTrigger: { trigger: card, containerAnimation: hTween, start: 'left 55%', toggleActions: 'play none none reverse' } });
-  tl.from(card.querySelectorAll('.diff div'), { x: -20, opacity: 0, stagger: .05, duration: .3 })
-    .from(card.querySelector('.review'), { y: 16, opacity: 0, duration: .3 }, '-=.1')
-    .fromTo(card.querySelector('.stampx'), { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' });
-  card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    card.style.setProperty('--gx', px * 100 + '%'); card.style.setProperty('--gy', py * 100 + '%'); gsap.to(card, { rotateY: (px - .5) * 10, rotateX: (.5 - py) * 8, duration: .5, ease: 'power3.out' }); });
-  card.addEventListener('pointerleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .9, ease: 'elastic.out(1, .4)' }));
-});
-document.querySelectorAll('#gitgraph .gl').forEach(p => { const l = p.getTotalLength(); p.dataset.dash = p.getAttribute('stroke-dasharray') || ''; gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
-gsap.timeline({ scrollTrigger: { trigger: '.graph', containerAnimation: hTween, start: 'left 85%', end: 'right 60%', scrub: true } })
-  .to('#gitgraph .gl', { strokeDashoffset: 0, stagger: .15, ease: 'none' })
-  .from('#gitgraph .gn', { opacity: 0, scale: .6, transformOrigin: 'center', stagger: .2 }, .1);
-
-/* ---------- BREAKTHROUGH ---------- */
-gsap.timeline({ scrollTrigger: { trigger: '#click', start: 'top top', end: '+=240%', scrub: 1, pin: true } })
-  .to('#buildLog div', { opacity: 1, stagger: .12, duration: .05 })
-  .to('.buildlog', { scale: .92, opacity: .25, duration: .3 }, '+=.15')
-  .to('#spark', { scale: 1, duration: .25, ease: 'back.out(3)' }, '<')
-  .to('#spark', { scale: 3, duration: .25 })
-  .to('#reveal', { '--r': '85%', duration: .9, ease: 'power2.in' }, '<.05')
-  .from('#reveal h2, #reveal p, #reveal .kicker', { y: 50, opacity: 0, stagger: .08, duration: .35 }, '-=.25')
-  .from('#app', { y: 120, opacity: 0, duration: .45 }, '<')
-  .fromTo('#app .row-i', { x: 30, opacity: 0 }, { x: 0, opacity: 1, stagger: .06, duration: .25 }, '-=.2')
-  .from('#app .anno', { opacity: 0, y: 8, stagger: .15, duration: .2 })
-  .to({}, { duration: .3 });
-
-/* ---------- LOOP 02 · INVENTORY ---------- */
-function setFlap(el, n) {
-  const s = String(Math.max(0, n)).padStart(el.children.length, '0').slice(-el.children.length);
-  [...el.children].forEach((d, i) => { if (d.textContent !== s[i]) { d.textContent = s[i]; gsap.fromTo(d, { rotateX: -90 }, { rotateX: 0, duration: .35, ease: 'power2.out' }); } });
-}
-gsap.to('#inv .statement .line > span', { y: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '#inv .statement', start: 'top 75%' } });
-gsap.from('.inv-facts b', { textContent: 0, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 }, stagger: .15, scrollTrigger: { trigger: '.inv-facts', start: 'top 85%' } });
-const SOPS = ['Receiving', 'QA inspection', 'Storage', 'Temperature', 'Stock card', 'FEFO / FIFO', 'Counting', 'Near-expiry', 'Dispatch', 'Returns', 'Non-conformance', 'Housekeeping', 'Traceability', 'Records', 'Review'];
-const sopGrid = document.getElementById('sopGrid');
-sopGrid.innerHTML = SOPS.map((s, i) => `<div><i>✓</i>${String(i + 1).padStart(2, '0')} ${s}</div>`).join('');
-const ledgerRows = gsap.utils.toArray('#ledgerRows .lg-row'), flap = document.getElementById('flap'), sopCells = [...sopGrid.children], sopCount = document.getElementById('sopCount');
-gsap.set(ledgerRows, { opacity: 0, x: -14 });
-let ledgerN = -1, sopK = -1;
-ScrollTrigger.create({ trigger: '.ledger', start: 'top 80%', end: () => '+=' + innerHeight * .9, scrub: true, onUpdate: s => {
-  const n = Math.round(s.progress * ledgerRows.length);
-  if (n !== ledgerN) { ledgerN = n; ledgerRows.forEach((r, i) => gsap.to(r, { opacity: i < n ? 1 : 0, x: i < n ? 0 : -14, duration: .3, overwrite: true })); setFlap(flap, n ? +ledgerRows[n - 1].dataset.bal : 0); }
-} });
-const setSop = k => { if (k === sopK) return; sopK = k; sopCells.forEach((c, i) => c.classList.toggle('on', i < k)); sopCount.textContent = k + ' / 15'; };
-if (reduce) setSop(SOPS.length);
-else { setSop(0); ScrollTrigger.create({ trigger: '.sops', start: 'top 95%', end: 'center 60%', scrub: true, onUpdate: s => setSop(Math.round(s.progress * SOPS.length)), onLeave: () => setSop(SOPS.length) }); }
-
-const raceBal = document.getElementById('raceBal');
-gsap.timeline({ scrollTrigger: { trigger: '#invwall', start: 'top top', end: '+=220%', scrub: 1, pin: true,
-  onUpdate: s => { const p = s.progress, v = p < .42 ? 5 : p < .58 ? 1 : -3; if (raceBal.textContent != v) { raceBal.textContent = v; raceBal.classList.toggle('neg', v < 0); gsap.fromTo(raceBal, { x: v < 0 ? -10 : 0, scale: 1.08 }, { x: 0, scale: 1, duration: .4, ease: 'elastic.out(1,.4)' }); } } } })
-  .fromTo('#invwall .iw-l > *:not(.bugs)', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: .05, duration: .2 }, 0)
-  .to('.s1', { opacity: 1, duration: .1 }, .15).to('.s2', { opacity: 1, duration: .1 }, .28)
-  .to('.s3', { opacity: 1, duration: .1 }, .4).to('.s4', { opacity: 1, duration: .1 }, .56)
-  .to('#bug1', { opacity: 1, duration: .1 }, .62).to('#bug2', { opacity: 1, duration: .1 }, .7).to('#bug3', { opacity: 1, duration: .1 }, .78)
-  .to('#wallCap', { opacity: 1, duration: .1 }, .86).to({}, { duration: .1 }, .96);
-
-/* ---------- LOOP 02 breakthrough ---------- */
-const testRows = gsap.utils.toArray('.tr .okk'), testCount = document.getElementById('testCount'), flap2 = document.getElementById('flap2');
-gsap.timeline({ scrollTrigger: { trigger: '#invfix', start: 'top top', end: '+=240%', scrub: 1, pin: true,
-  onUpdate: s => { const k = clamp(0, 5, Math.floor((s.progress - .62) / .06) + 1); testCount.textContent = Math.max(0, k) + ' / 5'; } } })
-  .fromTo('#invfix .if-l > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: .03, duration: .1 }, 0)
-  .fromTo('#sqlWin', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .1 }, .08)
-  .fromTo('#sqlWin .ln', { opacity: 0, x: -10 }, { opacity: 1, x: 0, stagger: .04, duration: .05 }, .14)
-  .fromTo('#fefoWin', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .1 }, .32)
-  .to('#fefoWin u', { scaleX: 1, stagger: .08, duration: .12, ease: 'power2.out' }, .4)
-  .fromTo('#testWin', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .1 }, .56)
-  .to(testRows, { opacity: 1, stagger: .06, duration: .03 }, .62)
-  .to({}, { duration: .1 }, .94);
-
-/* ---------- LOOP 03 · CIB problem: every account looks normal ---------- */
-const FLAG = [3, 8, 10, 15, 17, 20, 22, 27, 29];
-function makeThumbs(gridEl) {
-  for (let i = 0; i < 30; i++) { const t = document.createElement('div'); t.className = 'thumb' + (FLAG.includes(i) ? ' flag-c' : ''); t.innerHTML = `<i></i><b>${(Math.random() * 900 + 20).toFixed(0)}K views</b>`; gridEl.appendChild(t); }
-  const thumbs = [...gridEl.children]; return { thumbs, flagged: thumbs.filter(t => t.classList.contains('flag-c')), others: thumbs.filter(t => !t.classList.contains('flag-c')) };
-}
-const probThumbs = makeThumbs(document.getElementById('thumbGrid'));
-gsap.timeline({ scrollTrigger: { trigger: '#ch2', start: 'top top', end: '+=140%', scrub: 1, pin: true } })
-  .fromTo('#ch2 .ch2-copy > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .06, duration: .3 }, 0)
-  .fromTo(probThumbs.thumbs, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, stagger: { each: .015, from: 'random' }, duration: .3 }, 0)
-  .fromTo('#ch2 .ch2-cap', { opacity: 0 }, { opacity: 1, duration: .2 }, .7)
-  .to({}, { duration: .3 });
-
-/* ---------- CHESS ---------- */
-const board = document.getElementById('board');
-for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const sq = document.createElement('div'); sq.className = 'sq' + ((r + f) % 2 ? ' d' : ''); sq.dataset.sq = 'abcdefgh'[f] + (8 - r); if (f === 0) sq.dataset.coord = 8 - r; if (r === 7) sq.dataset.coord = (sq.dataset.coord || '') + 'abcdefgh'[f]; sq.style.position = 'relative'; board.appendChild(sq); }
-const glyph = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
-const setup = { a1: 'wr', b1: 'wn', c1: 'wb', d1: 'wq', e1: 'wk', f1: 'wb', g1: 'wn', h1: 'wr', a8: 'br', b8: 'bn', c8: 'bb', d8: 'bq', e8: 'bk', f8: 'bb', g8: 'bn', h8: 'br' };
-'abcdefgh'.split('').forEach(f => { setup[f + '2'] = 'wp'; setup[f + '7'] = 'bp'; });
-const pos = sq => ({ left: 'abcdefgh'.indexOf(sq[0]) * 12.5 + '%', top: (8 - +sq[1]) * 12.5 + '%' });
-const live = {};
-Object.entries(setup).forEach(([sq, code]) => { const p = document.createElement('div'); p.className = 'piece ' + code[0]; p.textContent = glyph[code[1]]; p.dataset.hover = 'piece lifts with a shadow'; Object.assign(p.style, pos(sq)); board.appendChild(p); live[sq] = p; });
-const MOVES = [['e2', 'e4'], ['e7', 'e5'], ['f1', 'c4'], ['b8', 'c6'], ['d1', 'h5'], ['g8', 'f6'], ['h5', 'f7']];
-const EVALS = ['+0.3', '+0.3', '+0.2', '+0.3', '+0.4', '+0.9', '+5.8', '#M1'];
-const EVAL_H = [52, 52, 51, 52, 53, 58, 86, 100];
-const moveSpans = document.querySelectorAll('#moves [data-m]'), evalFill = document.getElementById('evalFill'), evalTxt = document.getElementById('evalTxt'), evalB = document.getElementById('evalB');
-const chessTl = gsap.timeline({ scrollTrigger: { trigger: '#chess', start: 'top top', end: '+=300%', scrub: .6, pin: true,
-  onUpdate: s => { const m = clamp(-1, 6, Math.floor(s.progress * 8.2) - 1); moveSpans.forEach(sp => sp.classList.toggle('on', +sp.dataset.m === m)); evalFill.style.height = EVAL_H[m + 1] + '%'; evalTxt.textContent = 'eval ' + EVALS[m + 1]; evalB.textContent = m === 6 ? 'M1' : ''; } } });
-MOVES.forEach(([from, to], i) => { const p = live[from], cap = live[to]; chessTl.to(p, { ...pos(to), duration: .6, ease: 'power3.inOut' }, i + .2); if (cap) chessTl.to(cap, { opacity: 0, scale: .2, rotation: 90, duration: .3 }, i + .55); live[to] = p; delete live[from]; });
-chessTl.to('#board [data-sq="e8"]', { boxShadow: 'inset 0 0 0 3px #f2f2f0', duration: .2 }, 7.2).fromTo('#mate', { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, 7.3).to({}, { duration: .5 }, 7.7);
-
-/* ---------- LOOP 03 · CIB breakthrough: look at the crowd ---------- */
-const fix = makeThumbs(document.getElementById('thumbGrid2'));
-const flagged = fix.flagged, others = fix.others, thumbs = fix.thumbs;
-const box = document.getElementById('thumbs2'), links = document.getElementById('links2');
-function clusterPos(i) { const b = box.getBoundingClientRect(), cxp = b.width * .64, cyp = b.height * .55, rad = Math.min(b.width, b.height) * .28, a = i / flagged.length * Math.PI * 2; return { x: cxp + Math.cos(a) * rad * (i % 2 ? 1 : .6), y: cyp + Math.sin(a) * rad * (i % 2 ? 1 : .6) }; }
-function delta(t, i, axis) { const b = box.getBoundingClientRect(), r = t.getBoundingClientRect(); const curX = r.left - b.left + r.width / 2 - (gsap.getProperty(t, 'x') || 0), curY = r.top - b.top + r.height / 2 - (gsap.getProperty(t, 'y') || 0); const p = clusterPos(i); return axis === 'x' ? p.x - curX : p.y - curY; }
-const PAIRS = []; for (let i = 0; i < flagged.length; i++) for (let j = i + 1; j < flagged.length; j++) if ((i + j) % 3 === 0 || j === i + 1) PAIRS.push([i, j]);
-links.innerHTML = PAIRS.map(() => '<line stroke="#f2f2f0" stroke-width="1.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>').join('');
-function drawLinks() { const b = box.getBoundingClientRect(); links.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`); links.querySelectorAll('line').forEach((l, k) => { const a = clusterPos(PAIRS[k][0]), c = clusterPos(PAIRS[k][1]); l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', c.x); l.setAttribute('y2', c.y); }); }
-drawLinks(); addEventListener('resize', drawLinks);
-gsap.timeline({ scrollTrigger: { trigger: '#cibfix', start: 'top top', end: '+=230%', scrub: 1, pin: true, invalidateOnRefresh: true, onRefresh: drawLinks } })
-  .fromTo('#cibfix .ch2-copy > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .06, duration: .3 }, 0)
-  .to(flagged, { borderColor: '#f2f2f0', duration: .1, stagger: .02 }, .4)
-  .to(others, { opacity: .1, scale: .9, duration: .4 }, .6)
-  .to(flagged, { x: (i, t) => delta(t, i, 'x'), y: (i, t) => delta(t, i, 'y'), scale: .72, rotation: () => R(-6, 6), duration: .7, ease: 'power3.inOut', stagger: .03 }, .7)
-  .to('#links2 line', { strokeDashoffset: 0, duration: .5, stagger: .02 }, 1.4)
-  .to('#flagLabel2', { opacity: 1, duration: .2 }, 1.7)
-  .fromTo('#cibfix .shap', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 1.6)
-  .to('#cibfix .shap .bar i', { scaleX: 1, stagger: .1, duration: .4, ease: 'power3.out' }, 1.8)
-  .to({}, { duration: .3 });
-
-/* ---------- SHIPPED: curved carousel ---------- */
-const SHIPPED = [
-  { img: 'shot-amaztra-hero.jpg', case: 'amaztra', name: 'AMAZTRA', cat: 'Cinematic product site' },
-  { img: 'shot-amaztra-story.jpg', case: 'amaztra', name: 'AMAZTRA · story', cat: 'Scroll told brand film' },
-  { img: 'shot-rsvp.jpg', case: 'rsvp', name: 'Amazing Rowena @50', cat: 'Event RSVP with admin dashboard' },
-  { img: 'shot-orderdesk.jpg', case: 'orderdesk', name: 'APC Order Desk', cat: 'Package pricing and order builder' },
-  { img: 'shot-apclinks.jpg', case: 'apclinks', name: 'APC Links', cat: 'Brand link hub' },
-  { img: 'shot-distributor.jpg', case: 'partners', name: 'Distributor Desk', cat: 'Partner applications' },
-  { img: 'shot-amaztra-peel.jpg', case: 'amaztra', name: 'AMAZTRA · label', cat: 'Peel the label back' },
-  { img: 'shot-apcis-attendance.jpg', case: 'apcis', name: 'APCIS', cat: 'HR system: team attendance' },
-  { img: 'shot-apcis-performance.jpg', case: 'apcis', name: 'APCIS · performance', cat: 'Targets and daily entries per team' },
-  { img: 'shot-inventory-today.jpg', case: 'inventory', name: 'APC Inventory · today', cat: 'What the warehouse does first' },
-  { img: 'shot-partner-dashboard.jpg', case: 'partners', name: 'Partner dashboard', cat: 'Applications with owners and notes' },
-  { img: 'shot-salesinvoice.jpg', case: 'salesinvoice', name: 'APC Sales Invoice', cat: 'Invoices with lot and expiry per line' },
+/* ---------- WORK INDEX: every project as a file, filterable, in a grid or a list ---------- */
+const FOR = { apc: 'Amazing Pharma', pivot: 'The Pivot Lab', school: 'School', own: 'My own' };
+const TYPE = { system: 'Business system', web: 'Website', ml: 'Machine learning', sec: 'Security' };
+const WORK = [
+  { id: 'sentinelops', for: 'own', type: ['sec', 'system'], img: 'shot-sentinel-dash.jpg', line: 'Incident tracking where every record knows who may see it', story: 'one rule per record' },
+  { id: 'inventory', for: 'apc', type: ['system'], img: 'shot-inventory-today.jpg', line: 'A pharma warehouse where the database keeps the books', story: 'two sales, one batch' },
+  { id: 'cib', for: 'school', type: ['ml', 'sec'], img: 'card-cib-mono.jpg', line: 'Spotting fake crowds on YouTube, and explaining why', story: 'see the whole board' },
+  { id: 'labbook', for: 'pivot', type: ['system'], img: 'shot-labbook.jpg', line: 'Client portal with progress, tickets and a sealed vault' },
+  { id: 'apcis', for: 'apc', type: ['system'], img: 'shot-apcis-attendance.jpg', line: 'HR system for attendance, leave, reviews and tickets' },
+  { id: 'orderdesk', for: 'apc', type: ['system'], img: 'shot-orderdesk.jpg', line: 'Partner orders priced live by rank and package' },
+  { id: 'salesinvoice', for: 'apc', type: ['system'], img: 'shot-salesinvoice.jpg', line: 'Invoices and delivery receipts with lot and expiry' },
+  { id: 'partners', for: 'apc', type: ['system', 'web'], img: 'shot-partner-dashboard.jpg', line: 'Partner sign-up pages and a sales follow-up dashboard' },
+  { id: 'amaztra', for: 'apc', type: ['web'], img: 'shot-amaztra-hero.jpg', line: 'A cinematic launch site for a coffee and capsule' },
+  { id: 'rsvp', for: 'apc', type: ['web'], img: 'shot-rsvp.jpg', line: 'An RSVP site with a guest list run from a phone' },
+  { id: 'apclinks', for: 'apc', type: ['web'], img: 'shot-apclinks.jpg', line: 'The link page behind the QR code on every pack' },
+  { id: 'hookd', for: 'school', type: ['ml', 'sec'], img: 'shot-hookd-verdict.jpg', line: 'Flags phishing messages and explains the verdict' },
+  { id: 'visitalbay', for: 'school', type: ['web'], img: 'shot-albay-home.jpg', line: 'A tourism site for Albay with bookings and an admin side' },
+  { id: 'bsp', for: 'own', type: ['system'], img: 'shot-business-systems.jpg', line: 'Twelve business problems and the systems that fix them' },
+  { id: 'umbrista', for: 'own', type: ['web'], img: 'shot-umbrista.jpg', line: 'A night café site with reservations and orders' },
 ];
-RB.curvedCarousel(document.getElementById('projects'), SHIPPED, { R: 760, step: 32 });
-CASES.bind([...document.querySelectorAll('#projects .ring .panel')], i => SHIPPED[i].case, i => SHIPPED[i].name);
-
-/* ---------- WORKS INDEX + SERVICES (build A) ---------- */
-const WORKS = [
-  { img: 'shot-sentinel-roles.jpg', case: 'sentinelops', name: 'SentinelOps', go: '#ch1', loop: [['what', 'Secure incident and ticket management'], ['stack', 'Go · React · PostgreSQL'], ['loop', '01 · one rule per record']] },
-  { img: 'card-inventory-mono.jpg', case: 'inventory', name: 'APC Inventory', go: '#inv', loop: [['what', 'Transaction based pharma inventory'], ['stack', 'React 19 · Supabase · PostgreSQL'], ['loop', '02 · two sales, one batch']] },
-  { img: 'card-cib-mono.jpg', case: 'cib', name: 'CIB Detection', go: '#ch2', loop: [['what', 'Coordinated behaviour on YouTube'], ['stack', 'Isolation Forest · SHAP · FastAPI'], ['loop', '03 · the chessboard']] },
-  { img: 'shot-amaztra-peel.jpg', case: 'amaztra', name: 'AMAZTRA', loop: [['what', 'Cinematic product launch site'], ['stack', 'Vite · React 18 · custom CSS'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-rsvp-details.jpg', case: 'rsvp', name: 'Rowena @50 RSVP', loop: [['what', 'Event RSVP with admin dashboard'], ['stack', 'Vercel · Upstash Redis · Resend'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-orderdesk-2.jpg', case: 'orderdesk', name: 'APC Order Desk', loop: [['what', 'Live tier pricing as orders are built'], ['stack', 'Vanilla JS · Vercel'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-apcis-attendance.jpg', case: 'apcis', name: 'APCIS', loop: [['what', 'HR system: attendance, leave, performance, tickets'], ['stack', 'React · TypeScript · Vite'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-salesinvoice.jpg', case: 'salesinvoice', name: 'APC Sales Invoice', loop: [['what', 'Invoices and delivery receipts with lot and expiry'], ['stack', 'HTML · CSS · JS'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-partner-dashboard.jpg', case: 'partners', name: 'Partner applications', loop: [['what', 'Partner sign-up pages and a sales dashboard'], ['stack', 'HTML · CSS · Supabase'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-apclinks.jpg', case: 'apclinks', name: 'APC Links', url: 'https://apclinks.vercel.app', loop: [['what', 'The QR link page on every pack'], ['stack', 'HTML · CSS'], ['client', 'Amazing Pharma Corporation']] },
-  { img: 'shot-labbook.jpg', case: 'labbook', name: 'Labbook', loop: [['what', 'Client portal: progress, tickets, a sealed vault'], ['stack', 'Next.js · Neon · Better Auth'], ['client', 'The Pivot Lab'], ['note', 'shown with made-up data']] },
-  { img: 'shot-business-systems.jpg', case: 'bsp', name: 'Business Systems', url: 'https://business-systems-portfolio.vercel.app', loop: [['what', 'Twelve business problems and the systems that fix them'], ['stack', 'React · TypeScript · Vite'], ['note', 'every record is made up']] },
-  { img: 'shot-umbrista.jpg', case: 'umbrista', name: 'Umbrista', url: 'https://umbrista.vercel.app', loop: [['what', 'A night coffee bar site with reservations'], ['stack', 'React · GSAP · Lenis'], ['note', 'concept brand']] },
-];
-const wlName = document.getElementById('wlName'), wlLoop = document.getElementById('wlLoop');
-RB.worksRing(document.getElementById('works'), WORKS, { onActive: i => {
-  const w = WORKS[i]; wlName.textContent = w.name;
-  const more = `<li><button type="button" class="go" data-case="${w.case}">open the case file →</button>`
-    + (w.url ? `<a class="go" href="${w.url}" target="_blank" rel="noopener">live ↗</a>` : '')
-    + (w.go ? `<button type="button" class="go" data-go="${w.go}">read the loop ↑</button>` : '') + '</li>';
-  wlLoop.innerHTML = w.loop.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('') + more;
-  gsap.fromTo('#wlLoop li', { opacity: 0, x: -10 }, { opacity: 1, x: 0, stagger: .06, duration: .3 });
-} });
-document.getElementById('wlLoop').addEventListener('click', e => { const g = e.target.closest('.go'); if (!g) return; if (g.dataset.case) CASES.open(g.dataset.case); else if (g.dataset.go) lenis ? lenis.scrollTo(document.querySelector(g.dataset.go)) : document.querySelector(g.dataset.go).scrollIntoView(); });
-CASES.bind([...document.querySelectorAll('#works .stage .card')], i => WORKS[i].case, i => WORKS[i].name);
-CASES.bind([...document.querySelectorAll('#works .list div')], i => WORKS[i].case, i => WORKS[i].name);
+(function () {
+  const cat = document.getElementById('workCat'), peek = document.getElementById('workPeek'), shown = document.getElementById('workShown');
+  const year = c => (c.kind.match(/\d{4}/) || [''])[0];
+  document.getElementById('workCount').textContent = WORK.length;
+  cat.innerHTML = WORK.map((w, i) => { const c = CASES.get(w.id);
+    return `<article class="wk${w.story ? ' feat' : ''}" data-id="${w.id}" data-for="${w.for}" data-type="${w.type.join(' ')}">
+      <div class="wk-img"><img src="${w.img}" alt="" loading="lazy"></div>
+      <span class="wk-no">${String(i + 1).padStart(2, '0')}</span><span class="wk-fn">${c.file}</span>
+      <h3>${c.title}</h3><p>${w.line}</p>
+      <span class="wk-for">${FOR[w.for]} · ${year(c)}</span><span class="wk-ty">${w.type.map(t => TYPE[t]).join(' · ')}</span>
+      <span class="wk-st">${c.stack}</span>
+      ${w.story ? `<span class="wk-story">▸ story · ${w.story}</span>` : ''}<span class="wk-go" aria-hidden="true">${w.story ? 'read the story →' : 'open →'}</span>
+    </article>`; }).join('');
+  const cards = [...cat.children];
+  cards.forEach((el, i) => { const w = WORK[i], c = CASES.get(w.id);
+    el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${c.title}. ${w.line}. ${w.story ? 'Read the story' : 'Open the case file'}`); el.classList.add('has-case');
+    const go = () => CASES.open(w.id, { story: !!w.story });
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  // filters: who it was for, and what kind of thing it is; the rest step back
+  const sel = { for: '', type: '' };
+  const chips = (key, map) => `<span class="wl">${key}</span><button type="button" data-k="${key}" data-v="" aria-pressed="true">${key === 'for' ? 'All' : 'Any'}<span>${WORK.length}</span></button>`
+    + Object.entries(map).map(([v, label]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="false">${label}<span>${WORK.filter(w => key === 'for' ? w.for === v : w.type.includes(v)).length}</span></button>`).join('');
+  document.getElementById('workFor').innerHTML = chips('for', FOR);
+  document.getElementById('workType').innerHTML = chips('type', TYPE);
+  function apply(animate) {
+    let n = 0; const hits = [];
+    cards.forEach((el, i) => { const w = WORK[i], ok = (!sel.for || w.for === sel.for) && (!sel.type || w.type.includes(sel.type));
+      el.classList.toggle('dim', !ok); el.setAttribute('aria-hidden', !ok); el.tabIndex = ok ? 0 : -1; if (ok) { n++; hits.push(el); } });
+    shown.textContent = `showing ${n} of ${WORK.length}`;
+    if (animate && !reduce && hits.length) gsap.fromTo(hits, { y: 14, rotateX: -30 }, { y: 0, rotateX: 0, duration: .55, stagger: .035, ease: 'back.out(2)', clearProps: 'transform' });
+  }
+  document.querySelector('#work .wbar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) { sel[b.dataset.k] = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); apply(true); return; }
+    if (b.dataset.v && !b.dataset.k) {
+      const v = b.dataset.v; if (cat.classList.contains(v)) return;
+      b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const swap = () => { cat.classList.remove('grid', 'list'); cat.classList.add(v); ScrollTrigger.refresh(); };
+      if (reduce) return swap();
+      gsap.to(cards, { opacity: 0, y: 8, duration: .18, stagger: .01, onComplete: () => { swap(); gsap.fromTo(cards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .35, stagger: .025, ease: 'power2.out', clearProps: 'opacity,transform' }); } });
+    }
+  });
+  apply(false);
+  // grid: cards lean toward the cursor. list: a screenshot follows the cursor down the rows
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) cards.forEach(el => {
+    const rx = gsap.quickTo(el, 'rotateX', { duration: .5, ease: 'power3.out' }), ry = gsap.quickTo(el, 'rotateY', { duration: .5, ease: 'power3.out' });
+    el.addEventListener('pointermove', e => { if (!cat.classList.contains('grid')) return; const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; rx((.5 - y) * 10); ry((x - .5) * 10); el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); });
+    el.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+  if (fine) {
+    const px = reduce ? null : gsap.quickTo(peek, 'x', { duration: .45, ease: 'power3.out' }), py = reduce ? null : gsap.quickTo(peek, 'y', { duration: .45, ease: 'power3.out' });
+    cards.forEach((el, i) => {
+      el.addEventListener('pointerenter', () => { if (!cat.classList.contains('list') || el.classList.contains('dim')) return; peek.src = WORK[i].img; peek.classList.add('on'); });
+      el.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+    addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
+    cat.addEventListener('pointermove', e => { if (!cat.classList.contains('list')) return; const x = e.clientX + 28, y = e.clientY - 90; if (px) { px(x); py(y); } else gsap.set(peek, { x, y }); });
+  }
+  // cards flip in as they arrive
+  if (!reduce) ScrollTrigger.batch(cards, { start: 'top 90%', once: true, onEnter: b => gsap.fromTo(b, { rotateX: -55, y: 40, opacity: 0 }, { rotateX: 0, y: 0, opacity: 1, duration: .8, stagger: .06, ease: 'power3.out', transformOrigin: '50% 100%', clearProps: 'transform,opacity' }) });
+})();
 RB.accordion(document.getElementById('acc'));
 RB.pillNav(document.getElementById('nav'), lenis);
+
 /* ---------- STACK: a periodic table of the tools I use, with a drifting strip above it ---------- */
 const STACK = [
   ['Languages', 'LN', [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Python', 'python'], ['SQL', 'postgresql', 'SQL'], ['Go', 'go'], ['HTML', 'html5'], ['CSS', 'css'], ['Bash', 'gnubash']]],

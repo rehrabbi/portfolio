@@ -1,4 +1,4 @@
-/* Case files: one full-screen "file" per project, opened from Works '26 and the Shipped carousel. */
+/* Case files: one full-screen "file" per project, opened from the work index. Three of them also tell their story (stories.js). */
 (() => {
   const CASES = {
     sentinelops: {
@@ -13,7 +13,6 @@
       stack: 'Go · React · PostgreSQL',
       shots: [['shot-sentinel-dash.jpg', 'Dashboard'], ['shot-sentinel-list.jpg', 'Incident list'], ['shot-sentinel-roles.jpg', 'Roles and access']],
       links: [['Open it live', 'https://sentinelops.pages.dev'], ['Source on GitHub', 'https://github.com/rehrabbi/SentinelOps']],
-      loop: '#ch1',
     },
     inventory: {
       title: 'APC Inventory', kind: 'Amazing Pharma Corporation · 2026', file: 'apc-inventory.md',
@@ -27,7 +26,6 @@
       stack: 'React 19 · Supabase · PostgreSQL',
       shots: [['shot-inventory-today.jpg', 'Today'], ['shot-inventory-expiry.jpg', 'Expiry monitor'], ['shot-inventory-trace.jpg', 'Batch trace']],
       note: 'Screenshots use made-up stock in a throwaway database.',
-      loop: '#inv',
     },
     cib: {
       title: 'CIB Detection', kind: 'Thesis research · PUP · 2026', file: 'cib-detection.md',
@@ -42,7 +40,6 @@
       shots: [['card-cib-mono.jpg', 'Flagged cluster']],
       links: [['Demo on GitHub', 'https://github.com/rehrabbi/cib-detection-demo']],
       note: 'The public demo is trained on synthetic data only.',
-      loop: '#ch2',
     },
     amaztra: {
       title: 'AMAZTRA', kind: 'Amazing Pharma Corporation · 2026', file: 'amaztra.md',
@@ -165,11 +162,38 @@
       shots: [['shot-umbrista.jpg', 'Landing'], ['shot-umbrista-menu.jpg', 'Menu'], ['shot-umbrista-staff.jpg', 'Staff demo']],
       links: [['Open it live', 'https://umbrista.vercel.app'], ['Source on GitHub', 'https://github.com/rehrabbi/umbrista']],
     },
+    hookd: {
+      title: 'HookD', kind: 'School project · PUP · 2026', file: 'hookd.md',
+      summary: 'A phishing and social engineering detector for emails, texts and links. Paste a message and it gives a verdict, a confidence score and the reasons behind it.',
+      does: [
+        'Scans pasted text, a link, or a screenshot of a message',
+        'Checks the sender against the message, like a sender name that does not match its domain',
+        'A "why this verdict?" panel lists the signals that decided the score',
+        'A results page shows how it did on a 200-message test set: 93.5% accuracy and no false alarms',
+      ],
+      stack: 'Python · Flask · scikit-learn · SQLite',
+      shots: [['shot-hookd-verdict.jpg', 'A verdict'], ['shot-hookd-metrics.jpg', 'Test results'], ['shot-hookd-scanner.jpg', 'Scanner']],
+      note: 'A team project for an AI course. The scanned message is a built-in example, not a real email. It runs offline, so there is no live link.',
+    },
+    visitalbay: {
+      title: 'Visit Albay', kind: 'School project · PUP · 2026', file: 'visit-albay.md',
+      summary: 'A tourism site for Albay in Bicol. Browse destinations, plan a trip with a place to stay, and manage bookings, with an admin side that approves every change.',
+      does: [
+        'Destinations, experiences and a best-season guide, with a map of every spot',
+        'Book a trip with stays sorted by distance, a live total and peak-season pricing',
+        'Ask for a change or a cancellation, and an admin approves or rejects it',
+        'Dates that are already booked are blocked in the calendar and on the server',
+      ],
+      stack: 'PHP · MySQL · JavaScript · Leaflet',
+      shots: [['shot-albay-home.jpg', 'Home'], ['shot-albay-destinations.jpg', 'Destinations'], ['shot-albay-experiences.jpg', 'Experiences']],
+      links: [['Source on GitHub', 'https://github.com/rehrabbi/visit-albay-lamp']],
+      note: 'A team project for a web development course. Prices and ratings in it are illustrative.',
+    },
   };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let root, img, cap, count, thumbs, cur = null, shot = 0, lastFocus = null;
+  let root, img, cap, count, thumbs, cur = null, curId = null, shot = 0, step = 0, mode = 'over', lastFocus = null;
 
   function build() {
     root = document.createElement('div');
@@ -181,11 +205,24 @@
         <div class="win-h"><span><b>zsh</b> · cat cases/<span id="caseFile"></span></span><button type="button" class="case-x" data-close aria-label="Close the case file">esc ✕</button></div>
         <div class="case-body">
           <figure class="case-view">
+            <div class="case-shots">
             <div class="case-frame"><img id="caseImg" alt=""><button type="button" class="case-nav prev" aria-label="Previous screenshot">‹</button><button type="button" class="case-nav next" aria-label="Next screenshot">›</button></div>
             <figcaption><span id="caseCap"></span><i id="caseCount"></i></figcaption>
             <div class="case-thumbs" id="caseThumbs"></div>
+            </div>
+            <div class="story-vis" id="storyVis" hidden></div>
           </figure>
           <div class="case-text">
+            <div class="case-modes" id="caseModes" role="tablist" aria-label="Case file view"><button type="button" role="tab" data-mode="over">Overview</button><button type="button" role="tab" data-mode="story">The story</button></div>
+            <div class="case-story" id="caseStory" hidden>
+              <span class="mono-s st-k" id="stK"></span>
+              <h2 class="st-h" id="stH"></h2>
+              <p id="stP"></p>
+              <div class="st-facts" id="stFacts"></div>
+              <ol class="st-steps" id="stSteps"></ol>
+              <div class="st-nav"><button type="button" data-step-go="-1">← back</button><button type="button" data-step-go="1" id="stNext">next →</button></div>
+            </div>
+            <div class="case-over" id="caseOver">
             <span class="mono-s" id="caseKind"></span>
             <h2 id="caseTitle"></h2>
             <p id="caseSum"></p>
@@ -194,22 +231,28 @@
             <div class="case-stack"><span class="mono-s">Stack</span><b id="caseStack"></b></div>
             <p class="case-note" id="caseNote"></p>
             <div class="case-links" id="caseLinks"></div>
+            </div>
           </div>
         </div>
       </div>`;
     document.body.appendChild(root);
+    let sx = null; const vis = root.querySelector('#storyVis');
+    vis.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    vis.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) showStep(step + (dx < 0 ? 1 : -1)); });
     img = root.querySelector('#caseImg'); cap = root.querySelector('#caseCap'); count = root.querySelector('#caseCount'); thumbs = root.querySelector('#caseThumbs');
     root.addEventListener('click', e => {
       if (e.target.closest('[data-close]')) return close();
       if (e.target.closest('.prev')) return go(-1);
       if (e.target.closest('.next')) return go(1);
       const t = e.target.closest('[data-shot]'); if (t) return show(+t.dataset.shot);
-      const l = e.target.closest('[data-loop]'); if (l) { const to = l.dataset.loop; close(); setTimeout(() => window.lenis ? window.lenis.scrollTo(document.querySelector(to)) : document.querySelector(to).scrollIntoView(), 60); }
+      const m = e.target.closest('[data-mode]'); if (m) return setMode(m.dataset.mode);
+      const sg = e.target.closest('[data-step-go]'); if (sg) return showStep(step + +sg.dataset.stepGo);
+      const st = e.target.closest('[data-step]'); if (st) return showStep(+st.dataset.step);
     });
     root.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowRight') go(1);
-      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') mode === 'story' ? showStep(step + 1) : go(1);
+      else if (e.key === 'ArrowLeft') mode === 'story' ? showStep(step - 1) : go(-1);
       else if (e.key === 'Tab') {
         const f = [...root.querySelectorAll('button, a[href]')].filter(el => el.offsetParent !== null);
         if (!f.length) return;
@@ -228,10 +271,41 @@
   }
   const go = d => cur && cur.shots.length > 1 && show(shot + d);
 
-  function open(id) {
+  const story = () => (window.STORIES || {})[curId];
+
+  function showStep(i) {
+    const s = story(); if (!s) return;
+    step = Math.max(0, Math.min(s.length - 1, i)); const st = s[step], vis = root.querySelector('#storyVis');
+    if (vis._tl) { vis._tl.kill(); vis._tl = null; }
+    root.querySelector('#stK').textContent = `${String(step + 1).padStart(2, '0')} / ${String(s.length).padStart(2, '0')} · ${st.k}`;
+    root.querySelector('#stH').innerHTML = st.h;
+    root.querySelector('#stP').textContent = st.p;
+    root.querySelector('#stFacts').innerHTML = (st.facts || []).map(([n, l]) => `<div><b>${esc(n)}</b>${esc(l)}</div>`).join('');
+    root.querySelector('#stSteps').innerHTML = s.map((x, k) => `<li><button type="button" data-step="${k}" aria-current="${k === step}">${String(k + 1).padStart(2, '0')} · ${esc(x.k)}</button></li>`).join('');
+    root.querySelector('[data-step-go="-1"]').disabled = step === 0;
+    const nx = root.querySelector('#stNext'); nx.disabled = step === s.length - 1; nx.textContent = step < s.length - 1 ? `next: ${s[step + 1].k} →` : 'the end';
+    vis.innerHTML = st.vis; vis.dataset.step = step;
+    if (st.fx) st.fx(vis, reduce);
+    if (!reduce && window.gsap) {
+      gsap.fromTo(vis.children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .45, ease: 'power3.out' });
+      gsap.fromTo(['#stK', '#stH', '#stP', '#stFacts'].map(q => root.querySelector(q)), { y: 10, opacity: 0 }, { y: 0, opacity: 1, stagger: .05, duration: .35, ease: 'power2.out' });
+    }
+  }
+
+  function setMode(m) {
+    mode = m === 'story' && story() ? 'story' : 'over';
+    root.querySelectorAll('#caseModes [data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === mode));
+    root.querySelector('#caseStory').hidden = mode !== 'story'; root.querySelector('#storyVis').hidden = mode !== 'story';
+    root.querySelector('#caseOver').hidden = mode === 'story'; root.querySelector('.case-shots').hidden = mode === 'story';
+    root.classList.toggle('in-story', mode === 'story');
+    if (mode === 'story') showStep(0);
+    else { const vis = root.querySelector('#storyVis'); if (vis._tl) vis._tl.kill(); vis.innerHTML = ''; }
+  }
+
+  function open(id, opts = {}) {
     const c = CASES[id]; if (!c) return;
     if (!root) build();
-    cur = c; lastFocus = document.activeElement;
+    cur = c; curId = id; lastFocus = document.activeElement;
     root.querySelector('#caseFile').textContent = c.file;
     root.querySelector('#caseKind').textContent = c.kind;
     root.querySelector('#caseTitle').textContent = c.title;
@@ -240,24 +314,26 @@
     root.querySelector('#caseStack').textContent = c.stack;
     const note = root.querySelector('#caseNote'); note.textContent = c.note || ''; note.hidden = !c.note;
     const links = (c.links || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`);
-    if (c.loop) links.unshift(`<button type="button" data-loop="${c.loop}">Read the loop ↓</button>`);
+    if ((window.STORIES || {})[id]) links.unshift(`<button type="button" data-mode="story">Read the story →</button>`);
     root.querySelector('#caseLinks').innerHTML = links.join('');
     thumbs.innerHTML = c.shots.length > 1 ? c.shots.map((s, k) => `<button type="button" data-shot="${k}" aria-label="Show ${esc(s[1])}"><img src="${esc(s[0])}" alt="" loading="lazy"></button>`).join('') : '';
     root.querySelectorAll('.case-nav').forEach(b => b.hidden = c.shots.length < 2);
     show(0);
+    root.querySelector('#caseModes').hidden = !(window.STORIES || {})[id];
+    setMode(opts.story ? 'story' : 'over');
     root.hidden = false; document.documentElement.classList.add('case-open');
     window.lenis && window.lenis.stop();
     if (!reduce && window.gsap) {
       gsap.fromTo(root.querySelector('.case-bg'), { opacity: 0 }, { opacity: 1, duration: .3 });
       gsap.fromTo(root.querySelector('.case-win'), { y: 40, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .55, ease: 'expo.out' });
-      gsap.fromTo(root.querySelectorAll('.case-text > *'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: .04, duration: .4, delay: .15, ease: 'power2.out' });
+      gsap.fromTo(root.querySelectorAll('.case-over > *'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: .04, duration: .4, delay: .15, ease: 'power2.out' });
     }
     root.querySelector('.case-x').focus();
   }
 
   function close() {
     if (!root || root.hidden) return;
-    const done = () => { root.hidden = true; document.documentElement.classList.remove('case-open'); window.lenis && window.lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
+    const done = () => { const v = root.querySelector('#storyVis'); if (v._tl) v._tl.kill(); root.hidden = true; document.documentElement.classList.remove('case-open'); window.lenis && window.lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
     if (!reduce && window.gsap) gsap.to(root.querySelector('.case-win'), { y: 30, opacity: 0, duration: .25, ease: 'power2.in', onComplete: done });
     else done();
   }
@@ -274,5 +350,5 @@
     });
   }
 
-  window.CASES = { open, bind, has: id => !!CASES[id] };
+  window.CASES = { open, bind, has: id => !!CASES[id], get: id => CASES[id] };
 })();

@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-15
+
+### Fixed
+
+- Project pages in the work editor were cut off at the bottom on wide screens and trimmed at the sides for the APC dashboards. The browser frame now takes the shape of each page and sizes itself to the screen, so the whole page always shows
+
 ## [0.8.0] - 2026-12-15
 
 ### Changed

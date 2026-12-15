@@ -174,19 +174,52 @@
 /* ---------- enter gate on the boot screen ---------- */
 .rb-pre .term, .rb-pre .stage, .rb-pre .pct { transition: opacity .5s; }
 .rb-pre.gated .term, .rb-pre.gated .stage, .rb-pre.gated .pct { opacity: 0; }
-.rb-pre .gate { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 26px; font: 11px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #6b717a; }
-.rb-pre .gate .h { color: #7d838c; font-size: 10px; }
-.rb-pre .gate .go { min-width: 190px; padding: 22px 34px 26px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #121316; color: #f2f2f0; cursor: pointer;
+.rb-pre .gate { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font: 10px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #6b717a;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,.05), transparent 70%), repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,.025) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,.025) 39px 40px); }
+.rb-pre .gate .frame { position: absolute; inset: 22px; border: 1px solid rgba(255,255,255,.07); pointer-events: none; }
+.rb-pre .gate .frame i { position: absolute; width: 14px; height: 14px; border: 0 solid #f2f2f0; }
+.rb-pre .gate .frame i:nth-child(1) { left: -1px; top: -1px; border-width: 1px 0 0 1px; }
+.rb-pre .gate .frame i:nth-child(2) { right: -1px; top: -1px; border-width: 1px 1px 0 0; }
+.rb-pre .gate .frame i:nth-child(3) { left: -1px; bottom: -1px; border-width: 0 0 1px 1px; }
+.rb-pre .gate .frame i:nth-child(4) { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+.rb-pre .gate .cn { position: absolute; }
+.rb-pre .gate .tl { left: 44px; top: 40px; } .rb-pre .gate .tr { right: 44px; top: 40px; }
+.rb-pre .gate .bl { left: 44px; bottom: 40px; } .rb-pre .gate .br { right: 44px; bottom: 40px; }
+.rb-pre .gate .clk { margin-left: .5em; color: #f2f2f0; font-weight: 400; font-variant-numeric: tabular-nums; }
+.rb-pre .gate .mid { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 0 6vw; max-width: 980px; }
+.rb-pre .gate .k { color: #8b9099; }
+.rb-pre .gate .nm { font: 400 clamp(46px, 7.4vw, 118px)/.95 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; text-transform: none; color: #f2f2f0; }
+.rb-pre .gate .nm i { font-style: italic; color: #c9c5bc; }
+.rb-pre .gate .role { font-size: 12px; letter-spacing: .3em; color: #f2f2f0; }
+.rb-pre .gate .intro { max-width: 58ch; font: 13px/1.75 "JetBrains Mono", monospace; letter-spacing: .01em; text-transform: none; color: #9a9fa7; }
+.rb-pre .gate .caps { display: flex; gap: 6px; margin-top: 12px; }
+.rb-pre .gate .caps i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: #121316; color: #8b9099; font: 500 13px "JetBrains Mono", monospace; font-style: normal; text-transform: none; box-shadow: inset 0 -3px 0 rgba(0,0,0,.6); }
+.rb-pre .gate .h { color: #7d838c; }
+.rb-pre .gate .go { margin-top: 6px; min-width: 200px; padding: 20px 34px 24px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #121316; color: #f2f2f0; cursor: pointer;
   font: 500 14px "JetBrains Mono", monospace; letter-spacing: .24em; text-transform: lowercase;
   box-shadow: inset 0 -5px 0 rgba(0,0,0,.65), 0 14px 40px rgba(0,0,0,.6), 0 0 44px rgba(255,255,255,.08); transition: transform .25s, box-shadow .25s, background .25s, color .25s; }
 .rb-pre .gate .go i { font-style: normal; margin-left: 10px; opacity: .55; }
 .rb-pre .gate .go:hover, .rb-pre .gate .go:focus-visible { background: #f2f2f0; color: #0a0a0a; box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), 0 14px 40px rgba(0,0,0,.6), 0 0 54px rgba(255,255,255,.35); outline: none; }
 .rb-pre .gate .go:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.6); }
+@media (max-width: 640px) {
+  .rb-pre .gate .frame { inset: 12px; }
+  .rb-pre .gate .tl, .rb-pre .gate .bl { left: 24px; } .rb-pre .gate .tr, .rb-pre .gate .br { right: 24px; }
+  .rb-pre .gate .tl, .rb-pre .gate .tr { top: 26px; } .rb-pre .gate .bl, .rb-pre .gate .br { bottom: 26px; }
+  .rb-pre .gate .cn { font-size: 8.5px; letter-spacing: .12em; }
+  .rb-pre .gate .mid { gap: 13px; }
+  .rb-pre .gate .role { font-size: 10px; letter-spacing: .2em; }
+  .rb-pre .gate .intro { font-size: 11.5px; }
+  .rb-pre .gate .caps i { width: 30px; height: 30px; font-size: 12px; }
+}
+@media (max-height: 560px) { .rb-pre .gate .intro { display: none; } }
 
 /* ---------- about: the keyboard the mark is pressed out of ---------- */
 .rb-about .card .kb { --g: clamp(4px, .6vw, 9px); position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(80vw, 720px); display: flex; flex-direction: column; gap: var(--g); z-index: 3; opacity: 0; pointer-events: none; }
 .rb-about .card .kb .row { display: flex; justify-content: center; gap: var(--g); }
 .rb-about .card .kb i { flex: 0 0 calc((100% - 9 * var(--g)) / 10); aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.09); background: #121316; color: #8b9099; font: 500 clamp(11px, 1.3vw, 18px) "JetBrains Mono", monospace; font-style: normal; box-shadow: inset 0 -3px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.5); }
+.rb-about .card .kb-out { height: 1.6em; margin-bottom: calc(var(--g) * 2); text-align: center; font: 500 clamp(18px, 2.2vw, 30px)/1.6 "JetBrains Mono", monospace; letter-spacing: .28em; color: #f2f2f0; text-shadow: 0 0 18px rgba(255,255,255,.45); }
+.rb-about .card .kb-out b { font-weight: 500; }
+.rb-about .card .kb-out::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: .08em; vertical-align: -.12em; background: #f2f2f0; animation: rb-cur 1s steps(1) infinite; }
 .rb-about .card .kb i.sp { flex-basis: 54%; aspect-ratio: 6 / 1; }
 .rb-about .card .kb-fly { position: absolute; left: 0; top: 0; z-index: 4; opacity: 0; display: grid; place-items: center; background: #fff; color: #0a0a0a; font: 600 16px/1 "JetBrains Mono", monospace; pointer-events: none; box-shadow: 0 0 40px rgba(255,255,255,.45); }
 @media (max-width: 640px) {
@@ -196,3 +229,23 @@
   .rb-about .meta .bot { flex-direction: column; align-items: flex-start; gap: 16px; }
   .rb-about .meta .bio { font-size: 11px; line-height: 1.7; }
 }
+
+/* ---------- experience: a row of folders; the one you are on opens as you scroll ---------- */
+.rb-rail .folders { --fw: 74px; position: absolute; left: 8vw; bottom: 5vh; display: flex; gap: 14px; z-index: 3; }
+.rb-rail .fd { --lift: 0; width: var(--fw); padding: 0; border: 0; background: none; cursor: pointer; color: var(--rb-dim); display: flex; flex-direction: column; align-items: center; gap: 10px; font: inherit; }
+.rb-rail .fd .ico { position: relative; width: 100%; height: calc(var(--fw) * .78); transform: translateY(calc(var(--lift) * -10px)) scale(calc(1 + var(--lift) * .12)); transform-origin: 50% 100%; }
+.rb-rail .fd .back { position: absolute; left: 0; right: 0; bottom: 0; top: 14%; border-radius: 3px 6px 6px 6px; background: #24272c; border: 1px solid rgba(255,255,255,.12); }
+.rb-rail .fd .back::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 44%; height: 9px; border-radius: 5px 6px 0 0; background: inherit; border: 1px solid rgba(255,255,255,.12); border-bottom: 0; }
+.rb-rail .fd .paper { position: absolute; left: 12%; right: 12%; top: 24%; bottom: 14%; border-radius: 2px; background: #e9e6df; display: flex; flex-direction: column; gap: 4px; padding: 7px 7px; transform: translateY(calc(14% - var(--lift) * 36%)); }
+.rb-rail .fd .paper i { display: block; height: 2px; border-radius: 1px; background: rgba(10,10,10,.3); }
+.rb-rail .fd .paper i:nth-child(1) { width: 70%; background: rgba(10,10,10,.65); } .rb-rail .fd .paper i:nth-child(2) { width: 90%; } .rb-rail .fd .paper i:nth-child(3) { width: 55%; }
+.rb-rail .fd .front { position: absolute; left: 0; right: 0; bottom: 0; height: 66%; border-radius: 5px 5px 6px 6px; background: linear-gradient(180deg, #34383e, #23262b); border: 1px solid rgba(255,255,255,.16);
+  display: grid; place-items: end start; padding: 0 0 6px 8px; font: 9px "JetBrains Mono", monospace; color: rgba(255,255,255,.45);
+  transform-origin: 50% 100%; transform: perspective(240px) rotateX(calc(var(--lift) * -38deg)); box-shadow: 0 -4px 12px rgba(0,0,0,.35); transition: background .35s, color .35s; }
+.rb-rail .fd .lbl { display: flex; flex-direction: column; align-items: center; gap: 3px; font: 9.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition: color .3s; }
+.rb-rail .fd .lbl small { font-size: 8.5px; letter-spacing: .1em; opacity: .6; }
+.rb-rail .fd.on .lbl { color: var(--rb-ink); }
+.rb-rail .fd.on .front { background: linear-gradient(180deg, #f2f2f0, #d8d4cc); color: #0a0a0a; border-color: #f2f2f0; }
+.rb-rail .fd:hover .lbl { color: var(--rb-ink); }
+.rb-rail .fd:focus-visible { outline: none; } .rb-rail .fd:focus-visible .ico { outline: 2px solid #f2f2f0; outline-offset: 5px; border-radius: 4px; }
+@media (max-width: 640px) { .rb-rail .folders { --fw: calc((88vw - 40px) / 5); left: 6vw; gap: 10px; bottom: 4vh; } .rb-rail .fd .lbl { font-size: 8px; letter-spacing: .06em; } .rb-rail .fd .lbl small { display: none; } }

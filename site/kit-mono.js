@@ -78,15 +78,11 @@
     el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · chess · stack · books</div><div class="pgn"></div></div>
       <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`
       + (gate ? `<div class="gate">
-        <div class="frame"><i></i><i></i><i></i><i></i></div>
-        <span class="cn tl">rabbyte · portfolio</span><span class="cn tr">Manila <b class="clk">--:--:--</b></span>
-        <span class="cn bl">CS · PUP Manila · est. 2023</span><span class="cn br">13 projects · 3 loops</span>
         <div class="mid">
           <span class="k">$ whoami</span>
-          <p class="nm"><span>Jireh Rabbi</span> <i>Bernardo</i></p>
+          <div class="caps" role="img" aria-label="${word}">${[...word].map(c => `<i>${c}</i>`).join('')}</div>
           <p class="role">AI automation and systems analyst</p>
           <p class="intro">I build business systems, automations and the web for small businesses: inventory, HR, ordering and client portals. Based in the Philippines, working remotely.</p>
-          <div class="caps" aria-hidden="true">${[...word].map(c => `<i>${c}</i>`).join('')}</div>
           <button type="button" class="go">enter <i>↵</i></button>
           <span class="h">click or press enter to open</span>
         </div></div>` : '');
@@ -121,22 +117,20 @@
     // the visitor opens the portfolio on purpose, so the boot sequence plays while they are watching
     if (gate) {
       el.classList.add('gated');
-      const g = el.querySelector('.gate'), btn = g.querySelector('.go'), clk = g.querySelector('.clk');
-      const tick = () => { clk.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Manila', hour12: false }); };
-      tick(); const clock = setInterval(tick, 1000);
-      // the keycaps spell the name in turn, a hint of the keyboard further down
-      const caps = gsap.timeline({ repeat: -1, repeatDelay: 1.4, delay: 1.2 });
-      g.querySelectorAll('.caps i').forEach((c, i) => caps.to(c, { backgroundColor: '#f2f2f0', color: '#0a0a0a', y: 2, duration: .08 }, i * .16).to(c, { backgroundColor: '#121316', color: '#8b9099', y: 0, duration: .3 }, i * .16 + .1));
+      const g = el.querySelector('.gate'), btn = g.querySelector('.go'), keys = g.querySelectorAll('.caps i');
+      // the name types itself: each key goes down and stays lit, then the row resets and types again
+      const caps = gsap.timeline({ repeat: -1, repeatDelay: 1.1, delay: .9 });
+      keys.forEach((c, i) => caps.to(c, { y: 6, scale: .96, backgroundColor: '#f2f2f0', color: '#0a0a0a', borderColor: '#f2f2f0', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.2), 0 0 46px rgba(255,255,255,.35)', duration: .08, ease: 'power2.in' }, i * .24)
+        .to(c, { y: 2, scale: 1, duration: .22, ease: 'back.out(3)' }, i * .24 + .08));
+      caps.to(keys, { y: 0, backgroundColor: '#121316', color: '#f2f2f0', borderColor: 'rgba(255,255,255,.16)', boxShadow: 'inset 0 -8px 0 rgba(0,0,0,.65), 0 18px 40px rgba(0,0,0,.6)', duration: .35, stagger: .03, ease: 'power2.out' }, '+=1.4');
       const go = () => {
         if (!el.classList.contains('gated')) return;
-        el.classList.remove('gated'); removeEventListener('keydown', key); clearInterval(clock); caps.kill();
+        el.classList.remove('gated'); removeEventListener('keydown', key); caps.kill();
         scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true });
         gsap.to(g, { opacity: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: () => { g.remove(); tl.play(); } });
       };
       const key = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
       btn.addEventListener('click', go); addEventListener('keydown', key);
-      gsap.from(g.querySelectorAll('.frame i'), { scale: 0, duration: .6, stagger: .06, ease: 'power3.out' });
-      gsap.from(g.querySelectorAll('.cn'), { opacity: 0, duration: .8, stagger: .08, delay: .2 });
       gsap.from(g.querySelectorAll('.mid > *'), { opacity: 0, y: 18, duration: .8, stagger: .09, ease: 'power3.out', delay: .1 });
       btn.focus({ preventScroll: true });
     }

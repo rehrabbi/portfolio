@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
+### Added
+
+- An enter screen: the portfolio opens when the visitor clicks Enter or presses the Enter key, and only then does the boot animation play
+- A keyboard intro in the About scene: the R key lights up, the other keys fall away, and R moves to the centre to become the mark under the spotlight
+- A Stack section with the languages, frameworks, platforms and tools I use and have used, each tagged with the projects it shipped in; a tag opens that project's case file
+
+### Removed
+
+- The gym and guitar scenes, with the story lines around them rewritten so each loop runs straight from the wall to the fix
+
+### Fixed
+
+- On phones, the About legend no longer overlaps the bio
+
 ## [0.4.4] - 2026-12-14
 
 ### Added

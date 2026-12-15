@@ -29,8 +29,8 @@
 <meta name="twitter:image" content="https://rabbyte-dev.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="The portfolio's hero: the name Jireh Rabbi Bernardo in large white letters over a portrait drawn in code, with the line I build business systems, automations and the web.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.4.0">
-<link rel="stylesheet" href="cases.css?v=0.4.0">
+<link rel="stylesheet" href="kit-mono.css?v=0.5.0">
+<link rel="stylesheet" href="cases.css?v=0.5.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -195,25 +195,6 @@
   .graph text { font-family: var(--mono); font-size: 11px; fill: var(--dim); }
   .wall-end { flex: none; width: 36vw; min-width: 320px; font-family: var(--serif); font-size: clamp(38px, 4.2vw, 66px); line-height: 1.05; }
 
-  /* ---------- GYM ---------- */
-  #gym { height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; }
-  #gym .term { display: flex; flex-direction: column; }
-  #gym .term .body { flex: 1; padding: 16px 18px; font-size: 13px; line-height: 1.85; color: var(--dim); overflow: hidden; }
-  #gym .term .body div { opacity: 0; }
-  #gym .term .body .okk { color: var(--ok); } #gym .term .body .hi { color: var(--amp); }
-  .gym-r { position: relative; height: 70vh; display: flex; flex-direction: column; justify-content: center; }
-  .ascii-bar { font-size: clamp(12px, 1.5vw, 21px); line-height: 1.05; color: var(--text); white-space: pre; position: relative; z-index: 2; text-align: center; }
-  .ascii-bar .pl { color: var(--amp); }
-  .gym-word { font-family: var(--serif); font-size: clamp(90px, 13vw, 220px); line-height: .82; text-align: center; color: transparent; -webkit-text-stroke: 1px var(--text);
-    background: linear-gradient(0deg, var(--text) 0 var(--fill, 0%), transparent var(--fill, 0%)); -webkit-background-clip: text; background-clip: text; margin-top: 3vh; }
-  .gym-word i { font-style: italic; }
-  .reps { position: absolute; right: 0; top: -9vh; text-align: right; }
-  .reps .num { font-family: var(--serif); font-size: clamp(70px, 8vw, 130px); color: var(--amp); line-height: .9; font-variant-numeric: tabular-nums; }
-  .reps .mono-s { color: var(--dim); }
-  #hr { width: 100%; height: 70px; margin-top: 3vh; }
-  .gym-caption { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.2vw, 32px); }
-  .gym-caption span { position: absolute; left: 0; right: 0; opacity: 0; }
-  #chalk { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
   /* ---------- BREAKTHROUGH ---------- */
   #click { height: 100vh; overflow: hidden; display: grid; place-items: center; }
@@ -264,18 +245,6 @@
   .shap .bar i { height: 6px; background: var(--amp); border-radius: 3px; transform-origin: left; transform: scaleX(0); }
   .shap .bar .v { color: var(--dim); text-align: right; }
 
-  /* ---------- GUITAR ---------- */
-  #guitar { height: 100vh; overflow: hidden; display: grid; place-items: center; cursor: none; }
-  .fretboard { position: absolute; left: 46px; right: 0; top: 22vh; height: 56vh; background: linear-gradient(180deg, #14100c, #1d1610 50%, #14100c); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .fretboard::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), #4a4740 calc(12.5% - 2px) 12.5%); }
-  .fretboard .inlay { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #3d3a35; top: calc(50% - 6px); }
-  #strings { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-  .guitar-copy { position: relative; z-index: 3; text-align: center; pointer-events: none; }
-  .guitar-copy p { font-family: var(--serif); font-size: clamp(38px, 5.2vw, 86px); line-height: 1.02; max-width: 15ch; margin: 0 auto; text-shadow: 0 0 40px var(--bg), 0 0 20px var(--bg); }
-  .guitar-copy .mono-s { color: var(--dim); margin-top: 26px; display: block; }
-  .tabsheet { position: absolute; left: 46px; right: 0; bottom: 6vh; height: 84px; z-index: 3; overflow: hidden; border-top: 1px solid var(--line); padding-top: 4px; }
-  .tabsheet .staff { position: absolute; left: 0; top: 6px; font-size: 12px; line-height: 13px; color: var(--mute); white-space: pre; will-change: transform; }
-  .tabsheet .playhead { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--amp); box-shadow: 0 0 10px var(--amp); }
   .pick { position: fixed; left: 0; top: 0; width: 26px; height: 30px; pointer-events: none; z-index: 85; opacity: 0; transform: translate(-50%, -50%); }
 
   /* ---------- CHESS ---------- */
@@ -399,17 +368,6 @@
   .bal.neg { color: var(--bad); text-shadow: 2px 0 rgba(255,255,255,.4), -2px 0 rgba(120,120,120,.5); }
   .wall-cap { margin-top: 24px; font-family: var(--serif); font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; opacity: 0; }
 
-  #guitar { height: 100vh; overflow: hidden; cursor: none; }
-  .g-head { position: absolute; left: 6vw; top: 9vh; z-index: 3; pointer-events: none; }
-  .g-head h2 { font-size: clamp(40px, 4.6vw, 78px); margin-top: 14px; }
-  #strings { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-  .g-cap { position: absolute; left: 6vw; bottom: 14vh; z-index: 3; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); height: 1.4em; width: 50vw; pointer-events: none; }
-  .g-cap span { position: absolute; left: 0; opacity: 0; white-space: nowrap; }
-  .g-log { position: absolute; right: 5vw; bottom: 9vh; z-index: 3; width: min(430px, 40vw); }
-  .g-log .body { padding: 12px 16px; font-size: 12px; line-height: 1.85; color: var(--dim); }
-  .g-log .body div { opacity: 0; }
-  .g-log .okk { color: var(--ok); }
-  .g-hint { position: absolute; left: 6vw; bottom: 8vh; z-index: 3; color: var(--mute); }
 
   #invfix { height: 100vh; overflow: hidden; display: grid; grid-template-columns: .85fr 1.2fr; gap: 4vw; align-items: center; padding: 44px 5vw 26px; }
   #invfix h2 { font-size: clamp(56px, 6.2vw, 104px); }
@@ -427,15 +385,15 @@
   #cibfix h2 { font-size: clamp(56px, 6.2vw, 104px); margin: 14px 0 20px; }
   .ch2-r.single { grid-template-rows: 1fr; height: 62vh; }
   .ch2-cap { margin-top: 18px; font-size: 12px; color: var(--dim); }
-  @media (max-width: 900px) { #inv, #invwall, #invfix, #cibfix { grid-template-columns: minmax(0, 1fr); } #inv .left { position: static; } .g-log { display: none; } .ledger { overflow-x: auto; } }
+  @media (max-width: 900px) { #inv, #invwall, #invfix, #cibfix { grid-template-columns: minmax(0, 1fr); } #inv .left { position: static; } .ledger { overflow-x: auto; } }
   @media (max-width: 900px) {
     .gutter, .tabs .tab:not(.on) { display: none; } main { padding-left: 0; }
-    #hero, #ch1, #gym, #ch2, #chess, #books { grid-template-columns: 1fr; }
+    #hero, #ch1, #ch2, #chess, #books { grid-template-columns: 1fr; }
     .hero-r { position: absolute; inset: 44px 0 26px; opacity: .45; }
     #ch1 .left { position: static; } .ide { grid-template-columns: 1fr; } .tree, .minimap { display: none; }
-    .reveal { grid-template-columns: 1fr; } .gym-r { display: none; }
+    .reveal { grid-template-columns: 1fr; }
     .ch2-r { height: 50vh; } .board { --s: min(84vw, 44vh); } .pgn { display: none; }
-    .book { height: 40vh; } .fretboard, .tabsheet, #figBird { left: 0; }
+    .book { height: 40vh; } #figBird { left: 0; }
   }
 
   /* build B additions */
@@ -475,6 +433,26 @@
   .light .sec-head .mono-s { color: var(--amp); }
   .light .sec-head h2 { font: 800 clamp(44px, 5vw, 84px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 10px; }
   .rb-works .label ol li .go { display: inline-block; margin: 10px 14px 0 0; background: none; border: 0; padding: 0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amp); cursor: pointer; text-decoration: none; }
+  #stack { padding: 16vh 6vw 4vh calc(46px + 6vw); margin-left: -46px; width: calc(100% + 46px); }
+  #stack .intro { text-align: center; max-width: 760px; margin: 0 auto 6vh; }
+  #stack .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
+  #stack .intro p { margin-top: 18px; font: 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+  #stack .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  #stack .grp { border-radius: 14px; border: 1px solid rgba(0,0,0,.1); background: rgba(255,255,255,.55); padding: 18px 20px 10px; transition: background .45s, color .45s, transform .35s; }
+  @media (hover: hover) { #stack .grp:hover { background: #111215; color: #f2efe8; transform: translateY(-2px); } #stack .grp:hover .row { border-top-color: rgba(255,255,255,.1); } }
+  #stack .grp:focus-within { background: #111215; color: #f2efe8; }
+  #stack .grp h3 { display: flex; justify-content: space-between; font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+  #stack .grp h3 span { opacity: .5; }
+  #stack .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(0,0,0,.08); }
+  #stack .grp:focus-within .row { border-top-color: rgba(255,255,255,.1); }
+  #stack .row b { font: 600 15px/1.3 "Inter", sans-serif; letter-spacing: -.01em; }
+  #stack .row .in { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  #stack .row .in > * { font: 9.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; border: 1px solid currentColor; background: none; color: inherit; opacity: .5; white-space: nowrap; }
+  #stack .row .in button { cursor: pointer; transition: opacity .2s, background .2s, color .2s; }
+  #stack .row .in button:hover, #stack .row .in button:focus-visible { opacity: 1; outline: none; }
+  @media (max-width: 1000px) { #stack .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { #stack { margin-left: 0; width: 100%; padding: 14vh 5vw 4vh; } }
+  @media (max-width: 640px) { #stack .grid { grid-template-columns: minmax(0, 1fr); } }
   #services { padding: 18vh 6vw 20vh calc(46px + 6vw); }
   #services .intro { text-align: center; max-width: 760px; margin: 0 auto 6vh; }
   #services .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
@@ -504,7 +482,7 @@
 <header class="topbar">
   <div class="brand"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
-  <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#ch1">Loops</a><a href="#projects">Projects</a><a href="#works">Works</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#ch1">Loops</a><a href="#projects">Projects</a><a href="#works">Works</a><a href="#stack">Stack</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="socials"><a href="https://github.com/rehrabbi" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a><a href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">IN</a><a href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">IG</a></div>
 </header>
 <div class="gutter" id="gutter"></div>
@@ -533,7 +511,7 @@
       <div class="top"><span>Turning stuck into shipped</span><span>Based in Manila · PH</span></div>
       
       <div class="bot">
-        <div class="bio"><b>rabbyte · how I work, in loops</b>Every project here follows the same shape. A real problem, a wall I hit, a moment away from the screen, and the idea that finally worked. Scroll through three of them.</div>
+        <div class="bio"><b>rabbyte · how I work, in loops</b>Every project here follows the same shape. A real problem, a wall I hit, and the idea that finally worked. Scroll through three of them.</div>
         <div class="btns"><a class="pill solid" href="#ch1">Start loop 01 ↓</a><a class="pill" href="#contact">Get in touch</a></div>
       </div>
     </div>
@@ -669,36 +647,7 @@
       </svg>
     </div>
 
-    <div class="wall-end">Two reverts in a row.<br>So I closed the laptop<br>and went to <em class="a">the gym.</em></div>
-  </div>
-</section>
-
-<!-- ================= GYM ================= -->
-<section id="gym" data-file="rest.js">
-  <canvas id="chalk"></canvas>
-  <div class="win term">
-    <div class="win-h"><span><b>zsh</b> · rest.js</span><span>pid 4021</span></div>
-    <div class="body" id="gymLog">
-      <div><span class="p">$</span> node rest.js</div>
-      <div><span class="k">while</span> (rep &lt; <span class="n">8</span>) <span class="f">lift</span>()</div>
-      <div>rep 1 <span class="okk">✓</span> &nbsp; hr 118</div>
-      <div>rep 2 <span class="okk">✓</span> &nbsp; hr 126</div>
-      <div>rep 3 <span class="okk">✓</span> &nbsp; hr 133</div>
-      <div>rep 4 <span class="okk">✓</span> &nbsp; hr 139 &nbsp;<span class="c">// laptop: closed</span></div>
-      <div>rep 5 <span class="okk">✓</span> &nbsp; hr 144</div>
-      <div>rep 6 <span class="okk">✓</span> &nbsp; hr 148 &nbsp;<span class="c">// mind: wandering</span></div>
-      <div>rep 7 <span class="okk">✓</span> &nbsp; hr 151</div>
-      <div class="hi">rep 8 ✓ &nbsp; idea: check access per object ←</div>
-    </div>
-  </div>
-  <div class="gym-r">
-    <div class="reps"><span class="mono-s">set 03 · rep</span><div class="num" id="repNum">01</div></div>
-    <pre class="ascii-bar" id="bar"><span class="pl"> ▐██▌</span>                                <span class="pl">▐██▌</span>
-<span class="pl">▐███▌▐▌</span>════════════════════════<span class="pl">▐▌▐███▌</span>
-<span class="pl"> ▐██▌</span>                                <span class="pl">▐██▌</span></pre>
-    <div class="gym-word" id="gymWord">Step<br><i>away.</i></div>
-    <svg id="hr" viewBox="0 0 1000 70" preserveAspectRatio="none"><path id="hrPath" d="" fill="none" stroke="#f2f2f0" stroke-width="2"/></svg>
-    <div class="gym-caption" style="bottom:-6vh"><span id="gc1">Rest is part of the rep.</span><span id="gc2">Set three, rep eight.</span><span id="gc3" style="color:var(--amp)">And then, mid set, it compiled.</span></div>
+    <div class="wall-end">Two reverts in a row.<br>So I stopped adding checks<br>and asked <em class="a">who owns the rule.</em></div>
   </div>
 </section>
 
@@ -723,7 +672,7 @@
     <div>
       <span class="mono-s kicker">Loop 01 · the breakthrough</span>
       <h2 class="h-serif" style="margin-top:14px">It <i>clicked.</i></h2>
-      <p>Access is decided per record, in one place, and refused unless proven. The fix came on a bench, not at a desk.</p>
+      <p>Access is decided per record, in one place, and refused unless proven. Every handler asks the same question, and the answer is written once.</p>
     </div>
     <div class="app win" id="app">
       <div class="win-h"><span><b>sentinelops</b> · dashboard</span><span>running build</span></div>
@@ -792,28 +741,8 @@
       </div>
       <div class="balbox"><span class="mono-s">LOT A2611 · on hand</span><span class="bal" id="raceBal">5</span></div>
     </div>
-    <div class="wall-cap" id="wallCap">Both orders checked the same old number. <em class="a">So I picked up the guitar.</em></div>
+    <div class="wall-cap" id="wallCap">Both orders checked the same old number. <em class="a">They had to take turns.</em></div>
   </div>
-</section>
-
-<section id="guitar" data-file="riff.tab">
-  <div class="g-head">
-    <span class="mono-s kicker">Loop 02 · stepping away</span>
-    <h2 class="h-serif">Two notes at once is a <i>chord.</i><br>Two writes at once is a <i>bug.</i></h2>
-  </div>
-  <svg id="strings"></svg>
-  <div class="g-cap"><span id="gcap1">Same beat. They collide.</span><span id="gcap2">Play it slow. One note at a time, in order.</span><span id="gcap3" style="color:var(--amp)">Let them take turns.</span></div>
-  <div class="win g-log"><div class="win-h"><span><b>transactions</b> · with a lock</span><span>batch A2611</span></div>
-    <div class="body" id="gLog">
-      <div><span class="t">T1</span> lock batch A2611</div>
-      <div><span class="t">T1</span> read 5 · insert −4 · now 1</div>
-      <div><span class="t">T1</span> unlock</div>
-      <div><span class="t">T2</span> lock batch A2611 <span class="c">-- waited 12 ms</span></div>
-      <div><span class="t">T2</span> read 1 · need 4 · <span class="k">refused</span></div>
-      <div class="okk">✓ balance never went below zero</div>
-    </div>
-  </div>
-  <span class="mono-s g-hint">move across the strings</span>
 </section>
 
 <section id="invfix" data-file="migrations/0007_integrity.sql">
@@ -868,7 +797,7 @@
   <div class="chess-copy">
     <span class="mono-s kicker">Loop 03 · stepping away</span>
     <h2 class="h-serif">See the board, <i>not the square.</i></h2>
-    <p>Looking at one account, nothing seems off. Chess taught me the same thing the gym did. Stare at one square long enough and you miss what the whole board is doing.</p>
+    <p>Looking at one account, nothing seems off. Chess taught me this long before the thesis did. Stare at one square long enough and you miss what the whole board is doing.</p>
     <div class="win pgn"><div class="win-h"><span><b>game.pgn</b></span><span id="evalTxt">eval +0.3</span></div>
       <div class="body" id="moves">
         <span>1.</span><span data-m="0">e4</span><span data-m="1">e5</span>
@@ -923,6 +852,12 @@
   <div class="hint">↕ scroll or drag the drum · click a card to open its case file</div>
 </section>
 
+<!-- ================= STACK ================= -->
+<section id="stack" class="light" data-file="stack.json">
+  <div class="intro"><h2>The stack</h2><p>Languages, frameworks, platforms and tools I use and have used. Each one is tagged with the projects it shipped in, so tap a tag to open that case file.</p></div>
+  <div class="grid" id="stackGrid"></div>
+</section>
+
 <!-- ================= SERVICES (build A) ================= -->
 <section id="services" class="light" data-file="services.md">
   <div class="intro"><h2>What I build</h2><p>Systems that stay honest under pressure, interfaces that feel considered, and research that explains itself.</p></div>
@@ -971,8 +906,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.4.0"></script>
-<script src="cases.js?v=0.4.0"></script>
+<script src="kit-mono.js?v=0.5.0"></script>
+<script src="cases.js?v=0.5.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -986,7 +921,7 @@ if (!reduce && window.Lenis) {
 }
 window.lenis = lenis;
 const velocity = () => lenis ? lenis.velocity : 0;
-RB.preloader({ word: 'rabbyte', lenis, onDone: () => heroIntro() });
+RB.preloader({ word: 'rabbyte', lenis, gate: true, onDone: () => heroIntro() });
 RB.velocitySplit(lenis);
 const GLYPHS = '{}[]()<>/\\;:=+-*#%&|!?01';
 
@@ -1105,29 +1040,6 @@ gsap.timeline({ scrollTrigger: { trigger: '.graph', containerAnimation: hTween, 
   .to('#gitgraph .gl', { strokeDashoffset: 0, stagger: .15, ease: 'none' })
   .from('#gitgraph .gn', { opacity: 0, scale: .6, transformOrigin: 'center', stagger: .2 }, .1);
 
-/* ---------- GYM ---------- */
-const chalkCv = document.getElementById('chalk'), cx = chalkCv.getContext('2d'); let parts = [];
-function sizeChalk() { chalkCv.width = chalkCv.offsetWidth * devicePixelRatio; chalkCv.height = chalkCv.offsetHeight * devicePixelRatio; }
-sizeChalk(); addEventListener('resize', sizeChalk);
-function puff() { const w = chalkCv.width, h = chalkCv.height; for (let i = 0; i < 70; i++) parts.push({ x: w * .74 + (Math.random() - .5) * w * .3, y: h * .3, vx: (Math.random() - .5) * 3, vy: (Math.random() - .3) * 2.4, a: .7, g: '.:·*'[Math.random() * 4 | 0] }); }
-runWhenVisible(document.getElementById('gym'), () => {
-  if (!parts.length) return;
-  cx.clearRect(0, 0, chalkCv.width, chalkCv.height); cx.font = `${12 * devicePixelRatio}px JetBrains Mono`;
-  parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= .98; p.a *= .975; cx.fillStyle = `rgba(232,228,219,${p.a})`; cx.fillText(p.g, p.x, p.y); });
-  parts = parts.filter(p => p.a > .03); if (!parts.length) cx.clearRect(0, 0, chalkCv.width, chalkCv.height);
-});
-(function buildHR() { let d = 'M0 40'; for (let rep = 0; rep < 8; rep++) { const s = rep * 125; d += ` L${s + 40} 40 L${s + 52} 33 L${s + 60} 44 L${s + 70} 6 L${s + 80} 60 L${s + 90} 40 L${s + 125} 40`; }
-  const p = document.getElementById('hrPath'); p.setAttribute('d', d); const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); })();
-const repNum = document.getElementById('repNum');
-const gym = gsap.timeline({ scrollTrigger: { trigger: '#gym', start: 'top top', end: '+=300%', scrub: 1, pin: true, onUpdate: s => { repNum.textContent = String(clamp(1, 8, Math.ceil(s.progress * 9))).padStart(2, '0'); } } });
-gym.to('#gymLog div', { opacity: 1, stagger: .42, duration: .1 }, 0)
-   .to('#hrPath', { strokeDashoffset: 0, ease: 'none', duration: 4.2 }, 0)
-   .to('#gymWord', { '--fill': '100%', ease: 'none', duration: 4.2 }, 0)
-   .to('#gc1', { opacity: 1, duration: .2 }, .1).to('#gc1', { opacity: 0, duration: .2 }, 1.6)
-   .to('#gc2', { opacity: 1, duration: .2 }, 1.7).to('#gc2', { opacity: 0, duration: .2 }, 3.3)
-   .to('#gc3', { opacity: 1, duration: .2 }, 3.4).to({}, { duration: .5 }, 4.2);
-for (let i = 0; i < 4; i++) gym.to('#bar', { y: 46, duration: .45, ease: 'power1.inOut' }, i * 1.05).call(puff, null, i * 1.05 + .45).to('#bar', { y: 0, duration: .45, ease: 'power2.out' }, i * 1.05 + .5);
-
 /* ---------- BREAKTHROUGH ---------- */
 gsap.timeline({ scrollTrigger: { trigger: '#click', start: 'top top', end: '+=240%', scrub: 1, pin: true } })
   .to('#buildLog div', { opacity: 1, stagger: .12, duration: .05 })
@@ -1170,56 +1082,6 @@ gsap.timeline({ scrollTrigger: { trigger: '#invwall', start: 'top top', end: '+=
   .to('.s3', { opacity: 1, duration: .1 }, .4).to('.s4', { opacity: 1, duration: .1 }, .56)
   .to('#bug1', { opacity: 1, duration: .1 }, .62).to('#bug2', { opacity: 1, duration: .1 }, .7).to('#bug3', { opacity: 1, duration: .1 }, .78)
   .to('#wallCap', { opacity: 1, duration: .1 }, .86).to({}, { duration: .1 }, .96);
-
-/* ---------- GUITAR: strings are the timeline, notes are transactions ---------- */
-const svg = document.getElementById('strings'), strings = [];
-const NOTES = [{ s: 1, b: 0, f: 3 }, { s: 4, b: 0, f: 5 }, { s: 0, b: 1, f: 0 }, { s: 3, b: 1, f: 2 }, { s: 2, b: 2, f: 5 }, { s: 5, b: 2, f: 3 }, { s: 1, b: 3, f: 7 }, { s: 3, b: 3, f: 5 }];
-NOTES.forEach((n, i) => { n.second = i % 2 === 1; n.spread = 0; n.scale = 0; });
-let noteLayer;
-function buildStrings() {
-  const W = innerWidth, H = innerHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = ''; strings.length = 0;
-  ['e', 'B', 'G', 'D', 'A', 'E'].forEach((n, i) => {
-    const y = H * .38 + i * H * .062;
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', .9 + i * .38);
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', 62); t.setAttribute('y', y + 4); t.setAttribute('fill', '#4b525c'); t.setAttribute('font-family', 'JetBrains Mono'); t.setAttribute('font-size', 11); t.textContent = n;
-    svg.append(p, t); strings.push({ p, y, amp: 0, px: W / 2, f: .55 - i * .05, ph: 0 });
-  });
-  noteLayer = document.createElementNS('http://www.w3.org/2000/svg', 'g'); svg.appendChild(noteLayer);
-  NOTES.forEach(n => {
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<circle r="15" fill="#0a0b0d" stroke-width="1.6"/><text text-anchor="middle" dy="4" font-family="JetBrains Mono" font-size="12" font-weight="600">${n.f}</text><text class="lab" text-anchor="middle" dy="-24" font-family="JetBrains Mono" font-size="10" fill="#7c8490">${n.second ? 'T2' : 'T1'}</text>`;
-    noteLayer.appendChild(g); n.el = g;
-  });
-}
-buildStrings(); addEventListener('resize', buildStrings);
-const beatX = (n, W) => { const x0 = W * .2, step = W * .16; return x0 + n.b * step + (n.second ? n.spread * W * .07 : 0); };
-let last = null; const guitarEl = document.getElementById('guitar');
-guitarEl.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(), y = e.clientY - r.top, x = e.clientX - r.left; if (last) strings.forEach(s => { if ((last.y - s.y) * (y - s.y) < 0) { s.amp = Math.min(30, Math.abs(y - last.y) * 1.2 + 10); s.px = x; s.ph = 0; } }); last = { x, y }; });
-guitarEl.addEventListener('pointerleave', () => last = null);
-runWhenVisible(guitarEl, () => {
-  const W = innerWidth, v = Math.abs(velocity());
-  strings.forEach((s, i) => { if (v > 18 && s.amp < 6) { s.amp = Math.min(20, v * .5); s.px = W * (.3 + i * .08); } s.ph += s.f; s.amp *= .955; s.off = Math.sin(s.ph) * s.amp * 2; s.p.setAttribute('d', `M80 ${s.y} Q ${s.px} ${s.y + s.off} ${W} ${s.y}`); s.p.setAttribute('stroke', s.amp > 4 ? '#f2f2f0' : '#5d646f'); });
-  NOTES.forEach(n => {
-    const s = strings[n.s], x = beatX(n, W), span = Math.max(s.px - 80, W - s.px), k = Math.max(0, 1 - Math.pow((x - s.px) / span, 2));
-    const partner = n.second ? n : NOTES[NOTES.indexOf(n) + 1], y = s.y + s.off * k * .5, clash = partner.spread < .5;
-    n.el.setAttribute('transform', `translate(${x} ${y}) scale(${n.scale})`);
-    const col = clash ? '#f2f2f0' : '#f2f2f0';
-    n.el.querySelector('circle').setAttribute('stroke', col); n.el.querySelector('text').setAttribute('fill', col);
-    n.el.querySelector('.lab').setAttribute('opacity', n.scale > .9 ? 1 : 0);
-  });
-});
-gsap.timeline({ scrollTrigger: { trigger: '#guitar', start: 'top top', end: '+=240%', scrub: 1, pin: true } })
-  .fromTo('.g-head', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .1 }, 0)
-  .to(NOTES, { scale: 1, duration: .12, stagger: .015, ease: 'back.out(2)' }, .05)
-  .to('#gcap1', { opacity: 1, duration: .05 }, .12).to('#gcap1', { opacity: 0, duration: .05 }, .36)
-  .to(NOTES.filter(n => n.second), { spread: 1, duration: .25, stagger: .04, ease: 'power3.inOut' }, .38)
-  .to('#gcap2', { opacity: 1, duration: .05 }, .4).to('#gcap2', { opacity: 0, duration: .05 }, .7)
-  .to('#gLog div', { opacity: 1, stagger: .045, duration: .03 }, .62)
-  .to('#gcap3', { opacity: 1, duration: .05 }, .74).to({}, { duration: .1 }, .92);
-const pick = document.getElementById('pick'); const pX = gsap.quickTo(pick, 'x', { duration: .25, ease: 'power3.out' }), pY = gsap.quickTo(pick, 'y', { duration: .25, ease: 'power3.out' }); let lastPX = 0;
-guitarEl.addEventListener('pointerenter', () => gsap.to(pick, { opacity: 1, scale: 1, duration: .3 }));
-guitarEl.addEventListener('pointerleave', () => gsap.to(pick, { opacity: 0, scale: .4, duration: .3 }));
-guitarEl.addEventListener('pointermove', e => { pX(e.clientX); pY(e.clientY); gsap.to(pick, { rotation: clamp(-35, 35, (e.clientX - lastPX) * 2), duration: .3 }); lastPX = e.clientX; });
 
 /* ---------- LOOP 02 breakthrough ---------- */
 const testRows = gsap.utils.toArray('.tr .okk'), testCount = document.getElementById('testCount'), flap2 = document.getElementById('flap2');
@@ -1306,8 +1168,8 @@ CASES.bind([...document.querySelectorAll('#projects .ring .panel')], i => SHIPPE
 
 /* ---------- WORKS INDEX + SERVICES (build A) ---------- */
 const WORKS = [
-  { img: 'shot-sentinel-roles.jpg', case: 'sentinelops', name: 'SentinelOps', go: '#ch1', loop: [['what', 'Secure incident and ticket management'], ['stack', 'Go · React · PostgreSQL'], ['loop', '01 · the gym']] },
-  { img: 'card-inventory-mono.jpg', case: 'inventory', name: 'APC Inventory', go: '#inv', loop: [['what', 'Transaction based pharma inventory'], ['stack', 'React 19 · Supabase · PostgreSQL'], ['loop', '02 · the guitar']] },
+  { img: 'shot-sentinel-roles.jpg', case: 'sentinelops', name: 'SentinelOps', go: '#ch1', loop: [['what', 'Secure incident and ticket management'], ['stack', 'Go · React · PostgreSQL'], ['loop', '01 · one rule per record']] },
+  { img: 'card-inventory-mono.jpg', case: 'inventory', name: 'APC Inventory', go: '#inv', loop: [['what', 'Transaction based pharma inventory'], ['stack', 'React 19 · Supabase · PostgreSQL'], ['loop', '02 · two sales, one batch']] },
   { img: 'card-cib-mono.jpg', case: 'cib', name: 'CIB Detection', go: '#ch2', loop: [['what', 'Coordinated behaviour on YouTube'], ['stack', 'Isolation Forest · SHAP · FastAPI'], ['loop', '03 · the chessboard']] },
   { img: 'shot-amaztra-peel.jpg', case: 'amaztra', name: 'AMAZTRA', loop: [['what', 'Cinematic product launch site'], ['stack', 'Vite · React 18 · custom CSS'], ['client', 'Amazing Pharma Corporation']] },
   { img: 'shot-rsvp-details.jpg', case: 'rsvp', name: 'Rowena @50 RSVP', loop: [['what', 'Event RSVP with admin dashboard'], ['stack', 'Vercel · Upstash Redis · Resend'], ['client', 'Amazing Pharma Corporation']] },
@@ -1334,6 +1196,20 @@ CASES.bind([...document.querySelectorAll('#works .stage .card')], i => WORKS[i].
 CASES.bind([...document.querySelectorAll('#works .list div')], i => WORKS[i].case, i => WORKS[i].name);
 RB.accordion(document.getElementById('acc'));
 RB.pillNav(document.getElementById('nav'), lenis);
+/* ---------- STACK: every tool, tagged with the projects it shipped in ---------- */
+const SHORT = { sentinelops: 'SentinelOps', inventory: 'APC Inventory', cib: 'CIB', amaztra: 'Amaztra', rsvp: 'RSVP', orderdesk: 'Order Desk', apcis: 'APCIS', salesinvoice: 'Sales Invoice', partners: 'Partners', apclinks: 'APC Links', labbook: 'Labbook', bsp: 'Business Systems', umbrista: 'Umbrista' };
+const STACK = [
+  ['Languages', [['TypeScript', ['apcis', 'bsp']], ['JavaScript', ['orderdesk', 'salesinvoice']], ['Python', ['cib']], ['SQL', ['inventory', 'sentinelops', 'umbrista']], ['Go', ['sentinelops']], ['HTML and CSS', ['apclinks', 'partners', 'salesinvoice']], ['Bash', []]]],
+  ['Front end', [['React', ['inventory', 'apcis', 'bsp', 'sentinelops', 'umbrista', 'amaztra', 'cib']], ['Next.js', ['labbook']], ['Vite', ['apcis', 'bsp', 'amaztra']], ['GSAP and Lenis', ['umbrista', '@this site']], ['Tailwind CSS', []]]],
+  ['Back end and data', [['PostgreSQL', ['inventory', 'sentinelops', 'umbrista']], ['Supabase', ['inventory', 'partners']], ['Neon', ['labbook']], ['Better Auth', ['labbook']], ['Upstash Redis', ['rsvp']], ['FastAPI and Celery', ['cib']]]],
+  ['Platforms', [['Vercel', ['labbook', 'orderdesk', 'rsvp', 'umbrista', 'amaztra', 'partners']], ['GitHub', ['@every repo']], ['Resend', ['rsvp']]]],
+  ['Machine learning', [['scikit-learn', ['cib']], ['Isolation Forest', ['cib']], ['SHAP', ['cib']], ['pandas and NetworkX', ['cib']], ['MLflow', ['cib']]]],
+  ['Practice', [['Git and pull requests', []], ['GitHub Actions', []], ['Vitest and Playwright', []], ['Docker', []], ['Claude Code', []]]]
+];
+document.getElementById('stackGrid').innerHTML = STACK.map(([g, rows], i) => `<div class="grp"><h3>${g}<span>${String(i + 1).padStart(2, '0')} · ${rows.length}</span></h3>${rows.map(([n, ids]) =>
+  `<div class="row"><b>${n}</b><span class="in">${ids.map(id => id[0] === '@' ? `<span>${id.slice(1)}</span>` : `<button type="button" data-case="${id}" aria-label="Open the ${SHORT[id]} case file">${SHORT[id]}</button>`).join('')}</span></div>`).join('')}</div>`).join('');
+document.getElementById('stackGrid').addEventListener('click', e => { const b = e.target.closest('button[data-case]'); if (b) CASES.open(b.dataset.case); });
+if (!reduce) gsap.from('#stack .grp', { y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: '#stack .grid', start: 'top 85%' } });
 gsap.from('#services .rb-acc .item', { y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: '#services .rb-acc', start: 'top 80%' } });
 
 /* ---------- BOOKS ---------- */

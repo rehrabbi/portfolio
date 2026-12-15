@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
+### Changed
+
+- The work index is now a code editor. Folders are who the project was for, each project is a file, and opening one loads its real home page or dashboard in a browser pane while the address types out. Tabs, a find box and arrow keys work like an editor
+- Every project shows its actual hero or main screen, never a sign-in page. Public sites were captured live, the rest come from demo data
+
+### Fixed
+
+- The Amaztra case file linked to an address that no longer exists. It now points to amaztra.vercel.app
+
 ## [0.7.0] - 2026-12-15
 
 ### Added

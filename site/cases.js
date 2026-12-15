@@ -51,7 +51,7 @@
       ],
       stack: 'Vite · React 18 · custom CSS',
       shots: [['shot-amaztra-hero.jpg', 'Hero'], ['shot-amaztra-story.jpg', 'Story'], ['shot-amaztra-peel.jpg', 'Peel the label']],
-      links: [['Open it live', 'https://amaztra-website.vercel.app']],
+      links: [['Open it live', 'https://amaztra.vercel.app']],
     },
     rsvp: {
       title: 'Rowena @50 RSVP', kind: 'Amazing Pharma Corporation · 2026', file: 'rowena-rsvp.md',

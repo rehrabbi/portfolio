@@ -73,10 +73,11 @@
   }
 
   /* ---------- preloader: name glows in while a knight tours the board behind it ---------- */
-  function preloader({ word = 'rabbyte', lenis, onDone }) {
+  function preloader({ word = 'rabbyte', lenis, onDone, gate = false }) {
     const el = document.createElement('div'); el.className = 'rb-pre';
-    el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · gym · guitar · chess · books</div><div class="pgn"></div></div>
-      <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`;
+    el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · chess · stack · books</div><div class="pgn"></div></div>
+      <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`
+      + (gate ? `<div class="gate"><span class="k">Jireh Rabbi Bernardo · portfolio</span><button type="button" class="go">enter <i>↵</i></button><span class="h">click or press enter</span></div>` : '');
     document.body.appendChild(el); document.documentElement.classList.remove('is-loading'); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
     const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), board = svg.querySelector('.board'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct'), pgn = el.querySelector('.pgn');
     const r = wordEl.getBoundingClientRect(), S = Math.min(innerHeight * .86, innerWidth * .94, Math.max(r.width, r.height) * 1.05), c = S / 8, files = 'abcdefgh';
@@ -91,7 +92,7 @@
     path.setAttribute('d', d); const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
     rects[1].classList.add('hit'); let lit = 0;
     const st = { p: 0 };
-    const tl = gsap.timeline({ onComplete: () => { el.remove(); document.documentElement.style.overflow = ''; lenis && lenis.start(); onDone && onDone(); } });
+    const tl = gsap.timeline({ paused: gate, onComplete: () => { el.remove(); document.documentElement.style.overflow = ''; lenis && lenis.start(); onDone && onDone(); } });
     tl.from(rects, { opacity: 0, duration: .5, stagger: { grid: [8, 8], from: 'center', amount: .45 } }, 0)
       .from(board.querySelectorAll('text'), { opacity: 0, duration: .4 }, .4)
       .to(el.querySelectorAll('.word span'), { opacity: 1, duration: .5, stagger: .07, ease: 'power2.out' }, .2)
@@ -105,6 +106,20 @@
       .to(wordEl, { letterSpacing: '.6em', opacity: 0, filter: 'blur(8px)', duration: .55, ease: 'power2.in' }, '>')
       .to([path, board], { opacity: 0, duration: .3 }, '<')
       .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut' }, '>-0.1');
+    // the visitor opens the portfolio on purpose, so the boot sequence plays while they are watching
+    if (gate) {
+      el.classList.add('gated');
+      const g = el.querySelector('.gate'), btn = g.querySelector('.go');
+      const go = () => {
+        if (!el.classList.contains('gated')) return;
+        el.classList.remove('gated'); removeEventListener('keydown', key);
+        gsap.to(g, { opacity: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: () => { g.remove(); tl.play(); } });
+      };
+      const key = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+      btn.addEventListener('click', go); addEventListener('keydown', key);
+      gsap.from(g.children, { opacity: 0, y: 14, duration: .7, stagger: .12, ease: 'power3.out' });
+      btn.focus({ preventScroll: true });
+    }
     return tl;
   }
 
@@ -223,19 +238,54 @@
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
     const blk = wrap.querySelector('.blk');
     gsap.set(beam, { opacity: 0 });
+    // the mark arrives as a key: a keyboard, R is pressed, the rest fall away and R flies to centre stage
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let kb = null, fly = null, rKey = null, others = [];
+    if (!still) {
+      kb = document.createElement('div'); kb.className = 'kb'; kb.setAttribute('aria-hidden', 'true');
+      kb.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
+      fly = document.createElement('div'); fly.className = 'kb-fly'; fly.setAttribute('aria-hidden', 'true'); fly.textContent = 'r';
+      card.insertBefore(kb, wrap); card.insertBefore(fly, wrap);
+      rKey = kb.querySelector('[data-k="r"]'); others = [...kb.querySelectorAll('i')].filter(k => k !== rKey);
+    }
+    const rel = el => { const a = el.getBoundingClientRect(), c = card.getBoundingClientRect(); return { x: a.left - c.left, y: a.top - c.top, w: a.width, h: a.height }; };
     // once the card fills the screen the reveal plays on its own clock, so it is seen whole instead of scrubbed and left half drawn.
     // The first time it plays, scrolling pauses until it finishes
     let locked = false;
     const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
-    const reveal = gsap.timeline({ paused: true, onComplete: unlock })
-      .to(beam, { opacity: 1, duration: .9, ease: 'power2.out' })
-      .to(wrap, { opacity: 1, duration: .2 }, .35)
-      .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35)
-      .to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, .9)
-      .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, 1.5)
-      .to(legend, { opacity: 1, duration: .5 }, 1.9)
-      .from(legend.children, { y: 16, stagger: .15, duration: .55 }, 1.9)
-      .to(meta, { opacity: 1, duration: .7 }, 2.6);
+    const reveal = gsap.timeline({ paused: true, onComplete: unlock });
+    let o = 0;
+    if (kb) {
+      const box = () => { const r = rel(blk), k = rel(rKey); return { r, k }; };
+      let B = null; const at = () => (B = B || box());
+      reveal.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: .3 }, 0)
+        .fromTo(kb.querySelectorAll('i'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
+        .to(rKey, { scale: .86, y: 3, duration: .12, ease: 'power2.in' }, .95)
+        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, 1.07)
+        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, 1.07)
+        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, 1.5)
+        .set(rKey, { opacity: 0 }, 1.6)
+        .fromTo(fly, { opacity: 1, left: () => at().k.x, top: () => at().k.y, width: () => at().k.w, height: () => at().k.h, borderRadius: 10, fontSize: () => at().k.h * .42 },
+          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, 1.6)
+        .set(blk, { scaleY: 1 }, 2.6)
+        .set(wrap, { opacity: 1 }, 2.6)
+        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, 2.62)
+        .set(fly, { opacity: 0 }, 2.95);
+      // remeasure on the next play if the window changed size while the scene was closed
+      addEventListener('resize', () => { if (reveal.progress() === 0) { B = null; reveal.invalidate(); } });
+      o = 2.3;
+      reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, o);
+    } else {
+      reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, 0)
+        .to(wrap, { opacity: 1, duration: .2 }, .35)
+        .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35);
+    }
+    const s = kb ? 2.7 : .9;
+    reveal.to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, s)
+      .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, s + .6)
+      .to(legend, { opacity: 1, duration: .5 }, s + 1)
+      .from(legend.children, { y: 16, stagger: .15, duration: .55 }, s + 1)
+      .to(meta, { opacity: 1, duration: .7 }, s + 1.7);
     let full = false, seen = false;
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=180%', scrub: 1, pin: true }, onUpdate() {
         const now = this.time() >= 1.1; if (now === full) return; full = now;
@@ -253,7 +303,7 @@
   }
 
   /* ---------- between ABOUT and ME: a mini board where a knight tours, and a terminal whose last command reports it live ---------- */
-  const PEEK = [['whoami', 'jireh rabbi · cs @ pup manila'], ['ls ~/loops', 'gym/  guitar/  chess/  books/'], ['./knight --tour', null]];
+  const PEEK = [['whoami', 'jireh rabbi · cs @ pup manila'], ['ls ~/loops', 'authz/  inventory/  cib/'], ['./knight --tour', null]];
   function peekBoard(el, onMove) {
     const tour = knightTour(64), files = 'abcdefgh', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cells = ''; for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) cells += `<i class="${(f + r) % 2 ? 'dk' : ''}"></i>`;

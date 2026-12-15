@@ -170,3 +170,29 @@
 .rb-talk .mail { font: 12px "JetBrains Mono", monospace; letter-spacing: .04em; color: var(--rb-dim); }
 .rb-talk .mail a { color: inherit; text-underline-offset: 3px; }
 .rb-talk .mail a:hover { color: #fff; }
+
+/* ---------- enter gate on the boot screen ---------- */
+.rb-pre .term, .rb-pre .stage, .rb-pre .pct { transition: opacity .5s; }
+.rb-pre.gated .term, .rb-pre.gated .stage, .rb-pre.gated .pct { opacity: 0; }
+.rb-pre .gate { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 26px; font: 11px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #6b717a; }
+.rb-pre .gate .h { color: #7d838c; font-size: 10px; }
+.rb-pre .gate .go { min-width: 190px; padding: 22px 34px 26px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #121316; color: #f2f2f0; cursor: pointer;
+  font: 500 14px "JetBrains Mono", monospace; letter-spacing: .24em; text-transform: lowercase;
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.65), 0 14px 40px rgba(0,0,0,.6), 0 0 44px rgba(255,255,255,.08); transition: transform .25s, box-shadow .25s, background .25s, color .25s; }
+.rb-pre .gate .go i { font-style: normal; margin-left: 10px; opacity: .55; }
+.rb-pre .gate .go:hover, .rb-pre .gate .go:focus-visible { background: #f2f2f0; color: #0a0a0a; box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), 0 14px 40px rgba(0,0,0,.6), 0 0 54px rgba(255,255,255,.35); outline: none; }
+.rb-pre .gate .go:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.6); }
+
+/* ---------- about: the keyboard the mark is pressed out of ---------- */
+.rb-about .card .kb { --g: clamp(4px, .6vw, 9px); position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(80vw, 720px); display: flex; flex-direction: column; gap: var(--g); z-index: 3; opacity: 0; pointer-events: none; }
+.rb-about .card .kb .row { display: flex; justify-content: center; gap: var(--g); }
+.rb-about .card .kb i { flex: 0 0 calc((100% - 9 * var(--g)) / 10); aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.09); background: #121316; color: #8b9099; font: 500 clamp(11px, 1.3vw, 18px) "JetBrains Mono", monospace; font-style: normal; box-shadow: inset 0 -3px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.5); }
+.rb-about .card .kb i.sp { flex-basis: 54%; aspect-ratio: 6 / 1; }
+.rb-about .card .kb-fly { position: absolute; left: 0; top: 0; z-index: 4; opacity: 0; display: grid; place-items: center; background: #fff; color: #0a0a0a; font: 600 16px/1 "JetBrains Mono", monospace; pointer-events: none; box-shadow: 0 0 40px rgba(255,255,255,.45); }
+@media (max-width: 640px) {
+  .rb-about .card .legend { top: 60%; gap: 3vw; width: 88vw; }
+  .rb-about .card .legend div { flex: 1; }
+  .rb-about .card .legend span { font-size: 9px; letter-spacing: .1em; }
+  .rb-about .meta .bot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .rb-about .meta .bio { font-size: 11px; line-height: 1.7; }
+}

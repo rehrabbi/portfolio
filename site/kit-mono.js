@@ -77,7 +77,19 @@
     const el = document.createElement('div'); el.className = 'rb-pre';
     el.innerHTML = `<div class="term"><div>$ ./boot <b>--user ${word}</b></div><div id="rbTerm2" style="opacity:0">mounting loops · chess · stack · books</div><div class="pgn"></div></div>
       <div class="stage"><div class="word">${[...word].map(c => `<span>${c}</span>`).join('')}<span class="dot">.</span></div><svg width="10" height="10"><g class="board"></g><path/><circle r="4"/></svg></div><div class="pct">000</div>`
-      + (gate ? `<div class="gate"><span class="k">Jireh Rabbi Bernardo · portfolio</span><button type="button" class="go">enter <i>↵</i></button><span class="h">click or press enter</span></div>` : '');
+      + (gate ? `<div class="gate">
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
+        <span class="cn tl">rabbyte · portfolio</span><span class="cn tr">Manila <b class="clk">--:--:--</b></span>
+        <span class="cn bl">CS · PUP Manila · est. 2023</span><span class="cn br">13 projects · 3 loops</span>
+        <div class="mid">
+          <span class="k">$ whoami</span>
+          <p class="nm"><span>Jireh Rabbi</span> <i>Bernardo</i></p>
+          <p class="role">AI automation and systems analyst</p>
+          <p class="intro">I build business systems, automations and the web for small businesses: inventory, HR, ordering and client portals. Based in the Philippines, working remotely.</p>
+          <div class="caps" aria-hidden="true">${[...word].map(c => `<i>${c}</i>`).join('')}</div>
+          <button type="button" class="go">enter <i>↵</i></button>
+          <span class="h">click or press enter to open</span>
+        </div></div>` : '');
     document.body.appendChild(el); document.documentElement.classList.remove('is-loading'); document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
     const wordEl = el.querySelector('.word'), svg = el.querySelector('svg'), board = svg.querySelector('.board'), path = svg.querySelector('path'), head = svg.querySelector('circle'), pct = el.querySelector('.pct'), pgn = el.querySelector('.pgn');
     const r = wordEl.getBoundingClientRect(), S = Math.min(innerHeight * .86, innerWidth * .94, Math.max(r.width, r.height) * 1.05), c = S / 8, files = 'abcdefgh';
@@ -109,15 +121,23 @@
     // the visitor opens the portfolio on purpose, so the boot sequence plays while they are watching
     if (gate) {
       el.classList.add('gated');
-      const g = el.querySelector('.gate'), btn = g.querySelector('.go');
+      const g = el.querySelector('.gate'), btn = g.querySelector('.go'), clk = g.querySelector('.clk');
+      const tick = () => { clk.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Manila', hour12: false }); };
+      tick(); const clock = setInterval(tick, 1000);
+      // the keycaps spell the name in turn, a hint of the keyboard further down
+      const caps = gsap.timeline({ repeat: -1, repeatDelay: 1.4, delay: 1.2 });
+      g.querySelectorAll('.caps i').forEach((c, i) => caps.to(c, { backgroundColor: '#f2f2f0', color: '#0a0a0a', y: 2, duration: .08 }, i * .16).to(c, { backgroundColor: '#121316', color: '#8b9099', y: 0, duration: .3 }, i * .16 + .1));
       const go = () => {
         if (!el.classList.contains('gated')) return;
-        el.classList.remove('gated'); removeEventListener('keydown', key);
+        el.classList.remove('gated'); removeEventListener('keydown', key); clearInterval(clock); caps.kill();
+        scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true });
         gsap.to(g, { opacity: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: () => { g.remove(); tl.play(); } });
       };
       const key = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
       btn.addEventListener('click', go); addEventListener('keydown', key);
-      gsap.from(g.children, { opacity: 0, y: 14, duration: .7, stagger: .12, ease: 'power3.out' });
+      gsap.from(g.querySelectorAll('.frame i'), { scale: 0, duration: .6, stagger: .06, ease: 'power3.out' });
+      gsap.from(g.querySelectorAll('.cn'), { opacity: 0, duration: .8, stagger: .08, delay: .2 });
+      gsap.from(g.querySelectorAll('.mid > *'), { opacity: 0, y: 18, duration: .8, stagger: .09, ease: 'power3.out', delay: .1 });
       btn.focus({ preventScroll: true });
     }
     return tl;
@@ -238,12 +258,12 @@
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
     const blk = wrap.querySelector('.blk');
     gsap.set(beam, { opacity: 0 });
-    // the mark arrives as a key: a keyboard, R is pressed, the rest fall away and R flies to centre stage
+    // the mark arrives as a key: the keyboard types rabbyte, R lights up, the rest fall away and R flies to centre stage
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let kb = null, fly = null, rKey = null, others = [];
     if (!still) {
       kb = document.createElement('div'); kb.className = 'kb'; kb.setAttribute('aria-hidden', 'true');
-      kb.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
+      kb.innerHTML = '<div class="kb-out"><b></b></div>' + ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
       fly = document.createElement('div'); fly.className = 'kb-fly'; fly.setAttribute('aria-hidden', 'true'); fly.textContent = 'r';
       card.insertBefore(kb, wrap); card.insertBefore(fly, wrap);
       rKey = kb.querySelector('[data-k="r"]'); others = [...kb.querySelectorAll('i')].filter(k => k !== rKey);
@@ -254,33 +274,45 @@
     let locked = false;
     const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
     const reveal = gsap.timeline({ paused: true, onComplete: unlock });
+    // r a b b y t e, one key at a time, with the word appearing above the keys
+    const typed = gsap.timeline();
+    if (kb) {
+      const W = 'rabbyte', out = kb.querySelector('.kb-out b'), gap = .22, pos = { n: 0 };
+      [...W].forEach((c, i) => {
+        const k = kb.querySelector(`[data-k="${c}"]`), at0 = .22 + i * gap;
+        typed.to(k, { scale: .86, y: 3, backgroundColor: '#3a3d44', color: '#ffffff', duration: .07, ease: 'power2.in' }, at0)
+          .to(k, { scale: 1, y: 0, backgroundColor: '#121316', color: '#8b9099', duration: .14, ease: 'power2.out' }, at0 + .07);
+      });
+      typed.fromTo(pos, { n: 0 }, { n: W.length, duration: W.length * gap, ease: 'none', onUpdate: () => { out.textContent = W.slice(0, Math.floor(pos.n + 1e-6)); } }, 0);
+    }
     let o = 0;
     if (kb) {
       const box = () => { const r = rel(blk), k = rel(rKey); return { r, k }; };
       let B = null; const at = () => (B = B || box());
       reveal.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: .3 }, 0)
         .fromTo(kb.querySelectorAll('i'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
-        .to(rKey, { scale: .86, y: 3, duration: .12, ease: 'power2.in' }, .95)
-        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, 1.07)
-        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, 1.07)
-        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, 1.5)
-        .set(rKey, { opacity: 0 }, 1.6)
+        .add(typed, .58)
+        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, 2.32)
+        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, 2.32)
+        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, 2.75)
+        .to(kb.querySelector('.kb-out'), { opacity: 0, y: -14, duration: .35, ease: 'power2.in' }, 2.75)
+        .set(rKey, { opacity: 0 }, 2.85)
         .fromTo(fly, { opacity: 1, left: () => at().k.x, top: () => at().k.y, width: () => at().k.w, height: () => at().k.h, borderRadius: 10, fontSize: () => at().k.h * .42 },
-          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, 1.6)
-        .set(blk, { scaleY: 1 }, 2.6)
-        .set(wrap, { opacity: 1 }, 2.6)
-        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, 2.62)
-        .set(fly, { opacity: 0 }, 2.95);
+          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, 2.85)
+        .set(blk, { scaleY: 1 }, 3.85)
+        .set(wrap, { opacity: 1 }, 3.85)
+        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, 3.87)
+        .set(fly, { opacity: 0 }, 4.2);
       // remeasure on the next play if the window changed size while the scene was closed
       addEventListener('resize', () => { if (reveal.progress() === 0) { B = null; reveal.invalidate(); } });
-      o = 2.3;
+      o = 3.55;
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, o);
     } else {
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, 0)
         .to(wrap, { opacity: 1, duration: .2 }, .35)
         .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35);
     }
-    const s = kb ? 2.7 : .9;
+    const s = kb ? 3.95 : .9;
     reveal.to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, s)
       .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, s + .6)
       .to(legend, { opacity: 1, duration: .5 }, s + 1)
@@ -341,11 +373,27 @@
   function kineticRail(section) {
     const track = section.querySelector('.track'), panels = [...track.children], tabs = [...section.querySelectorAll('.tabs span')], bar = section.querySelector('.bar i');
     const dist = () => track.scrollWidth - innerWidth;
+    // a row of folders, one per panel: the folder for where you are opens and its page slides out, the rest close
+    const folders = [...section.querySelectorAll('.folders .fd')], nF = folders.length;
+    const fold = p => {
+      if (!nF) return;
+      const at = p * (nF - 1), near = Math.round(at);
+      folders.forEach((f, k) => {
+        const lift = Math.max(0, 1 - Math.abs(at - k));
+        f.style.setProperty('--lift', lift.toFixed(3));
+        f.classList.toggle('on', k === near);
+      });
+    };
+    fold(0);
     const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
-      onUpdate: s => { const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
+      onUpdate: s => { fold(s.progress); const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
     section.querySelectorAll('.ghost').forEach(g => { const sp = parseFloat(g.dataset.speed || .4); gsap.to(g, { x: () => -dist() * sp, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true } }); });
     const heads = section.querySelectorAll('h2'); const skew = gsap.quickTo(heads, 'skewX', { duration: .4, ease: 'power3.out' });
     ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, onUpdate: s => skew(clamp(-14, 14, s.getVelocity() / -260)) });
+    folders.forEach((f, k) => f.addEventListener('click', () => {
+      const st = tw.scrollTrigger, y = st.start + (st.end - st.start) * (k / (nF - 1)) + 2;
+      if (window.lenis) window.lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
     return tw;
   }
 

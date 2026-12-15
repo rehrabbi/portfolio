@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
+### Added
+
+- The enter screen is now a short introduction: name, role, a one-line intro, a live Manila clock and keycaps that spell rabbyte, framed like an editor window
+- The About keyboard types r-a-b-b-y-t-e one key at a time before R lights up and becomes the mark
+- Experience chapters are a row of folders: the folder for the panel you are on opens as you scroll, and clicking a folder jumps to that chapter
+- The Stack section is rebuilt as a table of 36 tools in six categories, with each tool's logo, a drifting strip of logos that speeds up as you scroll, category filters, tiles that lean toward the cursor, and rows that flip in on arrival. Logos come from Simple Icons (CC0)
+
+### Changed
+
+- The Stack no longer tags each tool with projects
+- The Experience intro says five chapters, matching the five panels
+
+### Fixed
+
+- Refreshing the page always starts at the top, so the intro is followed by the hero instead of the section you were last on
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
+### Added
+
+- A work index: all 15 projects as files in one section, with filters for who it was for and what kind of thing it is, a grid or list view, cards that lean toward the cursor, and a screenshot that follows the cursor in the list
+- Case files for HookD, a phishing detector, and Visit Albay, a tourism and booking site, with screenshots from local runs on demo data
+- The three long stories (SentinelOps, APC Inventory, CIB Detection) now live inside their case files as three steps: the problem, the wall and the fix. The race count, the chess game and the flagged crowd still play
+
+### Changed
+
+- The page is less than half as long: the nine story sections, the Shipped carousel and the Works ring are replaced by the work index
+- The menu has one Work link in place of Loops, Projects and Works, and the About button now points to the work
+
+### Fixed
+
+- Removed the "placeholder" label from the CIB Detection image
+
 ## [0.6.1] - 2026-12-15
 
 ### Changed

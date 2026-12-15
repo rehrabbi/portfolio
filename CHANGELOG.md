@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-15
+
+### Added
+
+- A menu for phones and tablets. The section links were hidden below desktop width, so there was no way to jump around. A "menu" button now opens the sections as a file listing, with the social links
+
+### Fixed
+
+- Every project picture in the work editor now shows a complete screen with nothing cut at the edges. APCIS shows its People screen, the Sales Invoice shows the whole page, and SentinelOps, APC Links, Business Systems, Order Desk and Labbook are cut on a clean line. The frame narrows for tall pages so the editor still fits the screen
+- Jumping to a section from a menu no longer stops at the About scene
+- On phones: the hero name and the experience titles fit the screen, the books window no longer runs off the edge, small labels are at least 10px, and the email and "Inquire" links are easier to tap
+
 ## [0.8.1] - 2026-12-15
 
 ### Fixed

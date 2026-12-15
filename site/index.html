@@ -33,8 +33,8 @@ scrollTo(0, 0);</script>
 <meta name="twitter:image" content="https://rabbyte-dev.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="The portfolio's hero: the name Jireh Rabbi Bernardo in large white letters over a portrait drawn in code, with the line I build business systems, automations and the web.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23f2f2f0'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%230a0a0a' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23f2f2f0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="kit-mono.css?v=0.8.1">
-<link rel="stylesheet" href="cases.css?v=0.8.1">
+<link rel="stylesheet" href="kit-mono.css?v=0.8.2">
+<link rel="stylesheet" href="cases.css?v=0.8.2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -198,7 +198,8 @@ scrollTo(0, 0);</script>
 
   @media (max-width: 900px) {
     .gutter, .tabs .tab:not(.on) { display: none; } main { padding-left: 0; }
-    #hero, #books { grid-template-columns: 1fr; }
+    #hero, #books { grid-template-columns: minmax(0, 1fr); }
+    #books .win { min-width: 0; max-width: 100%; }
     .hero-r { position: absolute; inset: 44px 0 26px; opacity: .45; }
     .reveal { grid-template-columns: 1fr; }
     .book { height: 40vh; } #figBird { left: 0; }
@@ -257,7 +258,7 @@ scrollTo(0, 0);</script>
   .wx-h { padding: 2px 16px 10px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
   .wx-find { display: flex; align-items: center; gap: 8px; margin: 0 12px 12px; padding: 0 10px; height: 32px; border: 1px solid var(--line); border-radius: 6px; color: var(--mute); transition: border-color .25s; }
   .wx-find:focus-within { border-color: var(--dim); }
-  .wx-find input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: 11.5px var(--mono); }
+  .wx-find input { flex: 1; min-width: 0; align-self: stretch; background: none; border: 0; outline: 0; color: var(--text); font: 11.5px var(--mono); }
   .wx-find input::placeholder { color: var(--mute); }
   .wx-tree button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 14px; cursor: pointer; color: var(--dim); white-space: nowrap; position: relative; }
   .wx-tree button:hover { color: var(--text); background: rgba(255,255,255,.035); }
@@ -292,7 +293,7 @@ scrollTo(0, 0);</script>
   .wx-t:hover .x, .wx-t[aria-selected="true"] .x { opacity: .7; }
   .wx-t .x:hover { background: rgba(255,255,255,.1); opacity: 1; }
   .wx-tabs.one .x { display: none; }
-  .wx-browser { width: min(calc(100% - 36px), max(440px, calc((100vh - 330px) * 1.6))); margin: 16px auto 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #050506; position: relative; }
+  .wx-browser { width: min(calc(100% - 36px), max(440px, calc((100vh - 330px) * 1.6))); margin: 16px auto 0; transition: width .5s cubic-bezier(.2,.8,.2,1); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #050506; position: relative; }
   .wx-bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--line); background: #111216; font: 11.5px var(--mono); }
   .wx-nav { color: var(--mute); letter-spacing: .3em; }
   .wx-url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 12px; border-radius: 99px; background: #08090b; border: 1px solid var(--line); color: var(--text); white-space: nowrap; overflow: hidden; }
@@ -305,7 +306,7 @@ scrollTo(0, 0);</script>
   .wx-view { all: unset; display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; transition: height .5s cubic-bezier(.2,.8,.2,1); cursor: zoom-in; overflow: hidden; }
   .wx-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .wx-view img.top { z-index: 2; }
-  @media (prefers-reduced-motion: reduce) { .wx-view { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .wx-view, .wx-browser { transition: none; } }
   .wx-view:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
   .wx-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: end; padding: 18px 20px 22px; }
   .wx-info .no { grid-column: 1 / -1; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
@@ -318,6 +319,7 @@ scrollTo(0, 0);</script>
   .wx-acts button.solid:hover { background: transparent; color: var(--text); }
   .wx-status { display: flex; gap: 22px; height: 26px; align-items: center; padding: 0 14px; border-top: 1px solid var(--line); background: #0d0e11; font: 10px var(--mono); letter-spacing: .06em; color: var(--mute); }
   .wx-status .wx-enc { margin-left: auto; }
+  @media (min-width: 901px) and (max-height: 780px) { .wx-tree button { height: 25px; } .wx-side { padding-top: 8px; } .wx-h { padding-bottom: 6px; } .wx-find { margin-bottom: 8px; } }
   @media (max-width: 1100px) { .wx-body { grid-template-columns: 230px minmax(0, 1fr); } .wx-hint { display: none; } }
   @media (max-width: 900px) {
     #work { margin-left: 0; width: 100%; padding-top: 14vh; }
@@ -387,6 +389,42 @@ scrollTo(0, 0);</script>
   /* no gutter below 900px, so the full-bleed sections stop reaching under it (they caused sideways scroll on phones) */
   @media (max-width: 900px) { #home, .rb-about, .rb-curve, .rb-talk, .rb-rail, .rb-works, #services { margin-left: 0; width: 100%; } }
   @media (max-width: 600px) { .topbar .socials { display: none; } }
+  /* phone menu: the section list as a file listing */
+  .menu-btn { display: none; align-items: center; gap: 10px; margin-left: auto; padding: 0 16px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--text); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; min-width: 44px; }
+  .menu-btn .mb-i { display: grid; gap: 5px; width: 18px; } .menu-btn .mb-i i { display: block; height: 1.5px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .menu-btn[aria-expanded="true"] .mb-i i:first-child { transform: translateY(3.25px) rotate(45deg); } .menu-btn[aria-expanded="true"] .mb-i i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .menu-btn:focus-visible { outline: 1px solid var(--dim); outline-offset: -4px; }
+  .msheet { position: fixed; inset: 44px 0 0; z-index: 79; background: rgba(10,11,13,.97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; padding: 22px 6vw calc(22px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+  .msheet[hidden] { display: none; }
+  .ms-h { display: flex; justify-content: space-between; font: 11px var(--mono); letter-spacing: .12em; color: var(--mute); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .ms-list { display: flex; flex-direction: column; }
+  .ms-list a { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--dim); text-decoration: none; }
+  .ms-list a .n { font: 11px var(--mono); color: var(--mute); }
+  .ms-list a b { font: 800 clamp(28px, 8.4vw, 44px)/1 "Inter", sans-serif; letter-spacing: -.03em; text-transform: uppercase; color: var(--text); }
+  .ms-list a .f { font: 11px var(--mono); color: var(--mute); }
+  .ms-list a.on b::after { content: " ●"; font-size: .3em; vertical-align: middle; color: var(--dim); }
+  .ms-list a:active b, .ms-list a:hover b { color: var(--dim); }
+  .ms-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; }
+  .ms-foot a { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 99px; color: var(--text); text-decoration: none; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  @media (max-width: 1100px) { .menu-btn { display: flex; } .topbar .socials { margin-left: 0; } }
+  @media (max-width: 1100px) and (min-width: 601px) { .topbar .socials a { width: 36px; height: 36px; } }
+  /* phones: nothing runs off the edge, nothing too small to read or tap */
+  @media (max-width: 600px) {
+    .h-type .l1, .h-type .l2 { font-size: min(80px, 16vw); }
+  }
+  @media (max-width: 900px) {
+    #stack .tile .no, #stack .tile .cd, .mchip .mi, .folders .fd .lbl, .folders .fd .ico .front, .cat h3 small, .wx-f .st, .wx-lock { font-size: 10px; }
+    .rb-about .card .legend span { font-size: 10.5px; }
+    .rb-rail .panel h2 { font-size: min(64px, 15vw); }
+    .rb-about .term, .rb-about .term div, .rb-about .term i, .rb-about .term span, .rb-about .peek .term .out { font-size: 11px; }
+    .rb-rail .miles span { font-size: 10.5px; }
+    .rb-rail .fd .lbl small { font-size: 10px; }
+    .chp, .pg, #work .kick, #stack .kick, .wx-h, .wx-info .no, .wx-info .meta, .wx-status span { font-size: 10.5px; }
+  }
+  @media (max-width: 1100px) { #contact a[href^="mailto"] { display: inline-block; padding: 12px 4px; } }
+  .rb-acc .body a { display: inline-block; padding: 10px 0; }
+
 </style>
 </head>
 <body>
@@ -397,7 +435,13 @@ scrollTo(0, 0);</script>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
   <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="socials"><a href="https://github.com/rehrabbi" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a><a href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">IN</a><a href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">IG</a></div>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-t">menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
 </header>
+<div class="msheet" id="menu" role="dialog" aria-modal="true" aria-label="Sections" hidden>
+  <div class="ms-h"><span>~/rabbyte</span><span class="ms-path">ls -1</span></div>
+  <nav class="ms-list" id="menuList" aria-label="Sections"></nav>
+  <div class="ms-foot" id="menuFoot"></div>
+</div>
 <div class="gutter" id="gutter"></div>
 <div class="progress"><i id="progFill"></i></div>
 <svg class="pick" id="pick" viewBox="0 0 28 32"><path d="M14 31C6 24 1 15 1 8 1 3 7 1 14 1s13 2 13 7c0 7-5 16-13 23Z" fill="#f2f2f0"/><path d="M9 9h10" stroke="#0a0b0d" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -532,10 +576,10 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.8.1"></script>
-<script src="stories.js?v=0.8.1"></script>
-<script src="cases.js?v=0.8.1"></script>
-<script src="stack-icons.js?v=0.8.1"></script>
+<script src="kit-mono.js?v=0.8.2"></script>
+<script src="stories.js?v=0.8.2"></script>
+<script src="cases.js?v=0.8.2"></script>
+<script src="stack-icons.js?v=0.8.2"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -684,8 +728,14 @@ const WORK = [
     const on = tabsEl.querySelector('[aria-selected="true"]'); if (on) tabsEl.scrollLeft = Math.max(0, on.offsetLeft - 40);
   }
   let front = $('wxA'), back = $('wxB');
-  const fit = img => { const ar = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 1.6; view.dataset.ar = ar; view.style.height = view.clientWidth / ar + 'px'; };
-  addEventListener('resize', () => { view.style.height = view.clientWidth / (+view.dataset.ar || 1.6) + 'px'; });
+  // the frame takes each page's own shape, and narrows for tall pages so the whole editor stays on screen
+  const browser = view.parentElement;
+  const size = ar => { view.dataset.ar = ar;
+    if (small()) { browser.style.width = ''; view.style.height = view.clientWidth / ar + 'px'; return; }
+    const w = Math.min(browser.parentElement.clientWidth - 36, Math.max(400, (innerHeight - 350) * ar));
+    browser.style.width = w + 'px'; view.style.height = (w - 2) / ar + 'px'; };
+  const fit = img => size(img.naturalWidth ? img.naturalWidth / img.naturalHeight : 1.6);
+  addEventListener('resize', () => size(+view.dataset.ar || 1.6));
   function open(id, animate = true) {
     if (id === cur) return; const w = byId[id], c = CASES.get(id); cur = id;
     if (!tabs.includes(id)) { tabs.push(id); if (tabs.length > 4) tabs.splice(tabs.findIndex(t => t !== id), 1); }
@@ -755,6 +805,31 @@ const WORK = [
     gsap.from('#wx', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#wx', start: 'top 92%', once: true } }); }
 })();
 RB.accordion(document.getElementById('acc'));
+/* ---------- PHONE MENU: the sections as a file listing ---------- */
+(function () {
+  const btn = document.getElementById('menuBtn'), sheet = document.getElementById('menu'), list = document.getElementById('menuList'), navLinks = [...document.querySelectorAll('#nav a')];
+  list.innerHTML = navLinks.map((a, i) => { const s = document.querySelector(a.getAttribute('href')); return `<a href="${a.getAttribute('href')}"><span class="n">${String(i).padStart(2, '0')}</span><b>${a.textContent}</b><span class="f">${s ? s.dataset.file || '' : ''}</span></a>`; }).join('');
+  document.getElementById('menuFoot').innerHTML = [...document.querySelectorAll('#contact .row a')].map(a => `<a href="${a.getAttribute('href')}"${/^https?:/.test(a.getAttribute('href')) || /\.pdf$/.test(a.getAttribute('href')) ? ' target="_blank" rel="noopener"' : ''}>${a.textContent}</a>`).join('');
+  const rows = [...list.children];
+  let open = false, last = null;
+  function set(v) {
+    if (v === open) return; open = v; btn.setAttribute('aria-expanded', v); btn.querySelector('.mb-t').textContent = v ? 'close' : 'menu';
+    document.documentElement.classList.toggle('menu-open', v);
+    if (v) { last = document.activeElement; sheet.hidden = false; if (lenis) lenis.stop();
+      const cur = navLinks.find(a => a.classList.contains('on')); rows.forEach(r => r.classList.toggle('on', !!cur && r.getAttribute('href') === cur.getAttribute('href')));
+      if (!reduce) gsap.fromTo([...rows, ...sheet.querySelectorAll('.ms-foot a')], { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .035, ease: 'power3.out' });
+      rows[0].focus({ preventScroll: true });
+    } else { sheet.hidden = true; if (lenis) lenis.start(); if (last && last !== document.body) last.focus({ preventScroll: true }); }
+  }
+  btn.addEventListener('click', () => set(!open));
+  list.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); set(false);
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    requestAnimationFrame(() => lenis ? (window.RB_JUMP = true, lenis.scrollTo(t, { offset: 0, duration: reduce ? 0 : 1.1, easing: x => 1 - Math.pow(1 - x, 3), force: true, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); });
+  addEventListener('keydown', e => { if (!open) return; if (e.key === 'Escape') { set(false); btn.focus(); }
+    if (e.key === 'Tab') { const f = [btn, ...sheet.querySelectorAll('a')], i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
+  matchMedia('(min-width: 1101px)').addEventListener('change', m => { if (m.matches) set(false); });
+})();
+
 RB.pillNav(document.getElementById('nav'), lenis);
 
 /* ---------- STACK: a periodic table of the tools I use, with a drifting strip above it ---------- */

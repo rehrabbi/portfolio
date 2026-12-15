@@ -218,7 +218,7 @@
     const blob = document.createElement('i'); blob.className = 'blob'; nav.prepend(blob);
     const links = [...nav.querySelectorAll('a')];
     const move = a => { blob.style.left = a.offsetLeft + 'px'; blob.style.width = a.offsetWidth + 'px'; };
-    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: 0 }) : t.scrollIntoView(); } }); });
+    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? (window.RB_JUMP = true, lenis.scrollTo(t, { offset: 0, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView(); } }); });
     nav.addEventListener('mouseleave', () => { const on = nav.querySelector('a.on') || links[0]; move(on); });
     links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; const host = t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
       ScrollTrigger.create({ trigger: host, start: 'top 50%', end: 'bottom 50%', onToggle: s => { if (s.isActive) { links.forEach(l => l.classList.remove('on')); a.classList.add('on'); move(a); } } }); });
@@ -316,7 +316,7 @@
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=180%', scrub: 1, pin: true }, onUpdate() {
         const now = this.time() >= 1.1; if (now === full) return; full = now;
         if (full) {
-          if (!seen && lenis) { seen = locked = true; lenis.stop(); document.documentElement.style.overflow = 'hidden'; }
+          if (!seen && lenis && !window.RB_JUMP) { seen = locked = true; lenis.stop(); document.documentElement.style.overflow = 'hidden'; } else seen = true;
           reveal.timeScale(1).play();
         } else reveal.timeScale(2.5).reverse();
       } })

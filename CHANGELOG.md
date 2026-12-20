@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-20
+
+### Added
+
+- A scan passes down the hero portrait every few seconds, lighting the characters it crosses and tearing their rows a little, like a screen being read. A tap or click anywhere in the hero sends a ring through the portrait, so it reacts on phones too
+- A reel above the work editor with all 15 projects on a gently curved strip. It drifts, can be dragged, shows each page in black and white until you point at it, and opens the project in the editor when picked. With reduced motion it is a plain row you can scroll
+- Corner brackets and a large project counter on the editor preview, which close in each time a new page loads
+- Slow sonar rings behind "Let's talk" in the contact section
+
+### Changed
+
+- The stack tiles now arrive as a loose swirl that winds into the grid, instead of flipping up row by row
+
 ## [0.8.2] - 2026-12-15
 
 ### Added

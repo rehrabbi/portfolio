@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+### Added
+
+- The 3D character in the work section. He sits at a laptop on top of the editor and types whenever a file is opened, with bits of code floating up around him. With reduced motion he is one still picture
+
+### Changed
+
+- The character now watches the pointer in every section he is in, up and down as well as left and right, wherever it is on the page. On touch screens he watches the finger while it is down
+- A click or tap on any empty spot in his section plays his animation, not only a click on him
+
 ## [0.11.0] - 2026-12-22
 
 ### Added

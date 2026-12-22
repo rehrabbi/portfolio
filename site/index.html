@@ -255,7 +255,11 @@ scrollTo(0, 0);</script>
   #work .kick b { font-weight: 400; color: var(--text); }
   #work .intro h2 { font: 800 clamp(44px, 5.4vw, 90px)/.9 "Inter", sans-serif; letter-spacing: -.035em; text-transform: uppercase; margin-top: 12px; }
   #work .intro p { margin: 18px auto 0; max-width: 60ch; font: 12px/1.8 var(--mono); color: var(--dim); }
-  .wx { max-width: 1320px; margin: 0 auto; width: calc(100% - 4vw - 46px - 3vw); margin-left: max(calc(46px + 3vw), calc((100% - 1320px) / 2)); border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); overflow: hidden; box-shadow: 0 60px 120px -60px rgba(0,0,0,.9); }
+  .wx-desk { max-width: 1320px; margin: 0 auto; width: calc(100% - 4vw - 46px - 3vw); margin-left: max(calc(46px + 3vw), calc((100% - 1320px) / 2)); }
+  /* he works on top of the editor, as if its edge were his desk */
+  #workGuy { display: block; height: clamp(190px, 30vh, 300px); aspect-ratio: 900 / 620; max-width: 100%; margin: 0 auto -1px; position: relative; }
+  #workGuy { cursor: pointer; }
+  .wx { border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); overflow: hidden; box-shadow: 0 60px 120px -60px rgba(0,0,0,.9); }
   .wx-top { display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #0d0e11; font: 10.5px var(--mono); color: var(--mute); }
   .wx-dots { display: flex; gap: 6px; } .wx-dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line-2); }
   .wx-title { flex: 1; text-align: center; letter-spacing: .08em; color: var(--dim); }
@@ -330,7 +334,8 @@ scrollTo(0, 0);</script>
   @media (max-width: 1100px) { .wx-body { grid-template-columns: 230px minmax(0, 1fr); } .wx-hint { display: none; } }
   @media (max-width: 900px) {
     #work { margin-left: 0; width: 100%; padding-top: 14vh; }
-    .wx { width: auto; margin: 0 4vw; }
+    .wx-desk { width: auto; margin: 0 4vw; }
+    #workGuy { height: clamp(170px, 24vh, 230px); }
     .wx-body { grid-template-columns: 1fr; }
     .wx-side { order: 2; border-right: 0; border-top: 1px solid var(--line); }
     .wx-browser { width: auto; margin: 12px 12px 0; }
@@ -397,7 +402,7 @@ scrollTo(0, 0);</script>
   @media (max-width: 900px) { #home, .rb-about, .rb-curve, .rb-talk, .rb-rail, .rb-works, #services { margin-left: 0; width: 100%; } }
   @media (max-width: 600px) { .topbar .socials { display: none; } }
   /* reel: every project on a gently curved strip that drifts; pick one to open it in the editor */
-  .reel { position: relative; height: 210px; margin: 0 0 7vh; perspective: 1100px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none;
+  .reel { position: relative; height: 210px; margin: 0 0 4vh; perspective: 1100px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
   .reel.drag { cursor: grabbing; }
   .reel-track { position: absolute; left: 0; top: 10px; height: 100%; transform-style: preserve-3d; }
@@ -411,7 +416,7 @@ scrollTo(0, 0);</script>
   .reel-c.on .ph { border-color: var(--text); }
   .reel-c.on .cap b { color: var(--text); }
   .reel-c:focus-visible .ph { outline: 2px solid var(--text); outline-offset: 3px; }
-  @media (max-width: 900px) { .reel { height: 160px; margin-bottom: 5vh; } .reel-c { width: 176px; } .reel-c .ph { height: 110px; } }
+  @media (max-width: 900px) { .reel { height: 160px; margin-bottom: 3vh; } .reel-c { width: 176px; } .reel-c .ph { height: 110px; } }
   @media (prefers-reduced-motion: reduce) { .reel { overflow-x: auto; cursor: auto; -webkit-mask-image: none; mask-image: none; } .reel-track { position: relative; display: flex; gap: 16px; padding: 0 6vw; } .reel-c { position: relative; flex: none; } }
   /* viewfinder over the preview: corner brackets close in on each new page, with a big counter */
   .wx-fr { position: absolute; inset: 12px; z-index: 4; pointer-events: none; mix-blend-mode: difference; }
@@ -571,6 +576,8 @@ scrollTo(0, 0);</script>
 <section id="work" data-file="work/">
   <div class="intro"><span class="kick">work/ · <b id="wxCount"></b> projects</span><h2>The work</h2><p>Every project is a file. Open one to load the real page. The folders are who it was for, and the three marked story tell the whole thing: the problem, the wall and the fix.</p></div>
   <div class="reel" id="reel" role="group" aria-label="All projects, drag or pick one to open it in the editor"><div class="reel-track" id="reelTrack"></div></div>
+  <div class="wx-desk" id="wxDesk">
+  <canvas id="workGuy" role="img" aria-label="The same 3D character typing on a laptop that sits on top of the editor"></canvas>
   <div class="wx" id="wx">
     <div class="wx-top"><span class="wx-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wx-title">rabbyte · work</span><span class="wx-hint">↑ ↓ to move · enter to open</span></div>
     <div class="wx-body">
@@ -591,6 +598,7 @@ scrollTo(0, 0);</script>
       </div>
     </div>
     <div class="wx-status"><span>⎇ main</span><span id="wxStat"></span><span class="wx-enc">Markdown · UTF-8</span></div>
+  </div>
   </div>
 </section>
 
@@ -656,7 +664,7 @@ scrollTo(0, 0);</script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
-<script src="guy.js?v=0.11.0"></script>
+<script src="guy.js?v=0.12.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -771,15 +779,15 @@ async function heroRender() {
 }
 if (!reduce) {
   if (!GUY.touch) {
-    addEventListener('pointermove', e => { heroGuy.lookAt(e.clientX); home.classList.toggle('on-guy', scrollY < innerHeight && heroGuy.reveal === 1 && !e.target.closest('a, button') && heroGuy.hit(e)); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => heroGuy.rest());
+    addEventListener('pointermove', e => { home.classList.toggle('on-guy', scrollY < innerHeight && heroGuy.reveal === 1 && !e.target.closest('a, button') && heroGuy.hit(e)); }, { passive: true });
   } else {
     // no cursor on a phone: he looks around as you scroll away, and glances to the side now and then while you read
-    addEventListener('scroll', () => { const p = scrollY / innerHeight; if (p < 1.1) heroGuy.to = GUY.FRONT + (p < .02 ? 0 : Math.sin(p * Math.PI * 1.6) * GUY.FRONT); }, { passive: true });
-    let side = 1; setInterval(() => { if (scrollY > innerHeight * .02 || document.hidden) return; heroGuy.to = GUY.FRONT + side * GUY.FRONT * .6; side = -side; setTimeout(() => { if (scrollY < innerHeight * .02) heroGuy.rest(); }, 1300); }, 5200);
+    addEventListener('scroll', () => { const p = scrollY / innerHeight; if (p < 1.1 && !GUY.held) heroGuy.to = GUY.FRONT + (p < .02 ? 0 : Math.sin(p * Math.PI * 1.6) * GUY.FRONT); }, { passive: true });
+    let side = 1; setInterval(() => { if (scrollY > innerHeight * .02 || document.hidden || GUY.held) return; heroGuy.to = GUY.FRONT + side * GUY.FRONT * .6; side = -side; setTimeout(() => { if (scrollY < innerHeight * .02 && !GUY.held) heroGuy.rest(); }, 1300); }, 5200);
   }
-  // a click opens a ring of code around the spot. On him, it also gets a wink
-  home.addEventListener('click', e => { if (e.target.closest('a, button') || heroGuy.reveal < 1) return; heroGuy.pulse(e); if (heroGuy.hit(e)) heroGuy.play(); });
+  GUY.follow(heroGuy);
+  // a click anywhere in the hero opens a ring of code around the spot and gets a wink
+  home.addEventListener('click', e => { if (e.target.closest('a, button') || heroGuy.reveal < 1) return; heroGuy.pulse(e); heroGuy.play(); });
 }
 const BOOT = [['$ ./rabbyte --init', ''], ['loading loops ......... ', 'ok'], ['compiling self portrait ', 'ok'], ['rendering in 3d ....... ', 'ok']];
 async function boot() {
@@ -817,11 +825,12 @@ else {
   const think = () => { if (!lit || !aboutGuy.play()) return; aboutKey.classList.add('up');
     // the key flares just as he looks up
     gsap.timeline({ delay: (aboutGuy.again ? GUY.BACK : 0) + 1.25 }).to(aboutKey, { scale: 1.16, filter: 'drop-shadow(0 0 46px rgba(255,255,255,.95))', duration: .22, ease: 'power2.out' }).to(aboutKey, { scale: 1, filter: 'drop-shadow(0 0 18px rgba(255,255,255,.35))', duration: .9, ease: 'power2.inOut' }); };
-  heroReady.then(() => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('idea').then(think); } }, { rootMargin: '150% 0px' }).observe(about));
+  heroReady.then(() => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('turn'); GUY.load('idea').then(think); } }, { rootMargin: '150% 0px' }).observe(about));
   about.addEventListener('rb:lit', () => { lit = true; think(); });
   about.addEventListener('rb:dark', () => { lit = false; aboutGuy.reset(); aboutKey.classList.remove('up'); });
   const over = e => { const k = aboutKey.getBoundingClientRect(); return lit && !e.target.closest('a, button') && (aboutGuy.hit(e) || (e.clientX > k.left - 12 && e.clientX < k.right + 12 && e.clientY > k.top - 12 && e.clientY < k.bottom + 12)); };
-  about.addEventListener('click', e => { if (over(e)) think(); });
+  GUY.follow(aboutGuy);
+  about.addEventListener('click', e => { if (!e.target.closest('a, button')) think(); });
   if (!GUY.touch) about.addEventListener('pointermove', e => about.classList.toggle('on-guy', over(e)), { passive: true });
 }
 
@@ -900,6 +909,7 @@ const WORK = [
       <div><h3>${c.title}</h3><p>${w.line}</p><div class="meta">${FOR[w.for][1]} · ${year(c)} · ${w.type.map(t => TYPE[t]).join(' · ')}<br>${c.stack}</div></div>
       <div class="wx-acts">${w.story ? '<button type="button" class="solid" data-go="story">Read the story →</button>' : ''}<button type="button" class="${w.story ? '' : 'solid'}" data-go="case">Open the case file</button></div>`;
     const src = 'land-' + id + '.jpg';
+    if (animate) $('work').dispatchEvent(new Event('rb:open'));
     if (tl) tl.kill();
     if (!animate || reduce) { front.src = src; front.classList.add('top'); back.classList.remove('top'); $('wxUrl').textContent = w.url; (front.decode ? front.decode() : Promise.resolve()).then(() => fit(front), () => {}); return; }
     const url = $('wxUrl'), o = { n: 0 };
@@ -976,8 +986,30 @@ const WORK = [
   open('inventory', false);
   // the first time the editor comes into view, it types the address and loads the page
   if (!reduce) { let first = true; ScrollTrigger.create({ trigger: '#wx', start: 'top 70%', once: true, onEnter: () => { if (!first) return; first = false; const id = cur; cur = null; open(id); } });
-    gsap.from('#wx', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#wx', start: 'top 92%', once: true } }); }
+    gsap.from('#wxDesk', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#wxDesk', start: 'top 92%', once: true } }); }
 })();
+/* he sits at a laptop on top of the editor, and types whenever a file is opened */
+const work = document.getElementById('work'), workCv = document.getElementById('workGuy');
+const BYTES = { list: [], next: 0,
+  busy(g, now) { if (g.typing() && now > this.next) { this.next = now + 70; const side = Math.random() < .5 ? -1 : 1; this.list.push({ t: now, x: 645 + side * (190 + Math.random() * 90), vx: side * (20 + Math.random() * 90), c: SOURCE[Math.random() * SOURCE.length | 0], s: 20 + Math.random() * 16 }); } this.list = this.list.filter(b => now - b.t < 1500); return this.list.length > 0 || this.was; },
+  draw(ctx, k, ox, oy, now) { this.was = this.list.length > 0; ctx.fillStyle = '#f2f2f0'; ctx.textBaseline = 'middle';
+    for (const b of this.list) { const a = (now - b.t) / 1500; ctx.globalAlpha = Math.min(1, a * 8) * (1 - a) * .85; ctx.font = `${b.s * k}px "JetBrains Mono", monospace`; ctx.fillText(b.c, ox + (b.x + b.vx * a) * k, oy + (585 - 330 * (1 - (1 - a) ** 2)) * k); } ctx.globalAlpha = 1; } };
+const KEYMARK = new Path2D('M18 46 V24 M18 31 C18 26 22 23 30 24');
+const workGuy = new GUY.Guy(workCv, { act: 'code', under: BYTES,
+  place: () => { const k = workCv.height / 620; return { k, ox: workCv.width / 2 - 645 * k, oy: workCv.height - 720 * k }; },
+  // the r key as the badge on the lid
+  lid: (ctx, k, ox, oy) => { const s = 1.05 * k; ctx.save(); ctx.translate(ox + 645 * k - 24 * s, oy + 647 * k - 33 * s); ctx.scale(s, s); ctx.fillStyle = '#f2f2f0'; ctx.beginPath(); ctx.roundRect(6, 4, 36, 52, 5); ctx.fill(); ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke(KEYMARK); ctx.fillStyle = '#55575b'; ctx.fillRect(6, 60, 36, 3.5); ctx.restore(); } });
+const workSize = () => { workCv.width = Math.round(workCv.offsetWidth * Math.min(2, devicePixelRatio)); workCv.height = Math.round(workCv.offsetHeight * Math.min(2, devicePixelRatio)); };
+workSize(); addEventListener('resize', workSize);
+runWhenVisible(work, () => workGuy.draw());
+if (reduce) { GUY.fetchStill('lid', 0).then(() => GUY.fetchStill('code', 0)).then(() => { workGuy.still = ['code', 0]; }); }
+else {
+  let asked = false; const type = () => { asked = !workGuy.play() && !workGuy.t0 && !workGuy.want; };
+  heroReady.then(() => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.fetchStill('lid', 0); GUY.load('turn'); GUY.load('code').then(() => { if (asked) type(); }); } }, { rootMargin: '150% 0px' }).observe(work));
+  GUY.follow(workGuy);
+  work.addEventListener('rb:open', type);
+  work.addEventListener('click', e => { if (!e.target.closest('a, button, input, label')) type(); });
+}
 RB.accordion(document.getElementById('acc'));
 /* ---------- PHONE MENU: the sections as a file listing ---------- */
 (function () {
@@ -1112,8 +1144,8 @@ runWhenVisible(talk, () => talkGuy.draw());
 if (!reduce) {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('turn'); GUY.load('wave').then(() => { if (talkGuy.here) talkGuy.play(); }); } }, { rootMargin: '250% 0px' }).observe(talk);
   new IntersectionObserver(es => { talkGuy.here = es[0].isIntersecting; if (talkGuy.here) setTimeout(() => { if (talkGuy.here) talkGuy.play(); }, 350); }, { threshold: .6 }).observe(talkCv);
-  if (!GUY.touch) { addEventListener('pointermove', e => talkGuy.lookAt(e.clientX), { passive: true }); document.documentElement.addEventListener('pointerleave', () => talkGuy.rest()); }
-  talkCv.addEventListener('click', () => talkGuy.play());
+  GUY.follow(talkGuy);
+  talk.addEventListener('click', e => { if (!e.target.closest('a, button, input, textarea')) talkGuy.play(); });
   talk.querySelector('.pill.solid').addEventListener('pointerenter', () => talkGuy.play());
 }
 

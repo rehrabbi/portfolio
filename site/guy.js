@@ -1,12 +1,14 @@
 /* The 3D character. Every pose is a still in guy/, cut out on a transparent background, and a canvas shows the right one.
-   turn: 49 stills from looking left to looking right, 24 faces the front. wink and wave start and end on that same front pose. */
+   turn: 49 stills from looking left to looking right, 24 faces the front. wink and wave start and end on that same front pose.
+   idea starts there too, but ends looking up and stays there. */
 (() => {
   const FRONT = 24;
-  // x, y, w, h: where each still sits inside the 1280 x 720 picture all three clips share
+  // x, y, w, h: where each still sits inside the 1280 x 720 picture all the clips share
   const CLIPS = {
     turn: { n: 49, x: 392, y: 100, w: 494, h: 620 },
     wink: { n: 26, x: 374, y: 104, w: 500, h: 616 },
     wave: { n: 60, x: 386, y: 104, w: 631, h: 616 },
+    idea: { n: 33, x: 404, y: 102, w: 469, h: 618 },
   };
   const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +16,7 @@
   const saver = !!(navigator.connection && navigator.connection.saveData);
   const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
 
-  const stills = { turn: [], wink: [], wave: [] }, asked = {};
+  const stills = { turn: [], wink: [], wave: [], idea: [] }, asked = {};
   const fetchStill = async (clip, i) => { const im = new Image(); im.src = src(clip, i); try { await im.decode(); stills[clip][i] = im; } catch (e) { /* the nearest loaded still stands in */ } };
   // front first, then outwards, so the head can already move a little while the rest arrives. Touch screens take every other turn still
   function load(clip) {
@@ -26,10 +28,14 @@
   const nearest = (clip, i) => { const s = stills[clip]; for (let d = 0; d < CLIPS[clip].n; d++) { if (s[i - d]) return s[i - d]; if (s[i + d]) return s[i + d]; } };
   const ready = clip => stills[clip].filter(Boolean).length === CLIPS[clip].n;
 
+  // the idea stills are close together where his head moves fast and far apart where it hardly moves, so each one keeps its frame number (24 a second)
+  const IDEA = [1, 3, 5, 7, 9, 11, 13, 15, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 45, 49, 54, 60], END = IDEA.length - 1;
+  const BACK = .5;   // seconds to look back down before thinking again
   // seconds into an action → which still
   const ACTS = {
     wink: t => t < .9 ? t / .9 * 25 : t < 1.2 ? 25 : t < 1.85 ? 25 - (t - 1.2) / .65 * 25 : -1,
     wave: t => t < 4.4 ? t / 4.4 * 59 : -1,
+    idea: (t, again) => { if (again) { if (t < BACK) return END * (1 - t / BACK); t -= BACK; } let i = END; while (i && IDEA[i] > t * 24 + 1) i--; return i; },
   };
 
   class Guy {
@@ -38,7 +44,14 @@
       Object.assign(this, { cv: canvas, ctx: canvas.getContext('2d'), act, place, code });
       this.cur = this.to = FRONT; this.want = false; this.t0 = 0; this.reveal = 1; this.scan = -1; this.ring = null; this.key = ''; this.last = 0; this.still = null;
     }
-    play() { if (reduce || this.want || this.t0 || !ready(this.act)) return; this.want = true; }
+    /* true when the action really starts */
+    play() {
+      if (reduce || this.want || !ready(this.act)) return false;
+      if (!this.t0) { this.again = false; return this.want = true; }
+      if (this.act !== 'idea' || performance.now() - this.t0 < 3200) return false;
+      this.again = true; this.t0 = performance.now(); return true;
+    }
+    reset() { this.want = false; this.t0 = 0; this.cur = FRONT; }
     lookAt(clientX) { const r = this.cv.getBoundingClientRect(), mid = r.left + r.width / 2; this.to = FRONT + clamp(-1, 1, (clientX - mid) / (innerWidth * .4)) * FRONT; }
     rest() { this.to = FRONT; }
     // is this point on him, and not just inside the canvas?
@@ -51,7 +64,7 @@
       this.cur += (goal - this.cur) * (1 - Math.exp(-dt / (busy ? 65 : 110)));
       if (this.want && Math.abs(this.cur - FRONT) < .6) { this.want = false; this.t0 = now; }
       let clip = 'turn', i = Math.round(this.cur);
-      if (this.t0) { const a = ACTS[this.act]((now - this.t0) / 1000); if (a < 0) { this.t0 = 0; this.cur = FRONT; i = FRONT; } else { clip = this.act; i = Math.round(a); } }
+      if (this.t0) { const a = ACTS[this.act]((now - this.t0) / 1000, this.again); if (a < 0) { this.t0 = 0; this.cur = FRONT; i = FRONT; } else { clip = this.act; i = Math.round(a); } }
       if (this.still) [clip, i] = this.still;
       if (this.ring && now - this.ring.t0 > 1100) this.ring = null;
       const scanning = this.code && this.scan > -.1 && this.scan < 1.1, live = scanning || (this.code && this.ring) || this.reveal < 1;
@@ -82,5 +95,5 @@
       ctx.globalAlpha = 1; if (scanning) this.line(g, g.y + row * g.ch + g.ch / 2);
     }
   }
-  window.GUY = { Guy, load, fetchStill, src, FRONT, CLIPS, reduce, touch };
+  window.GUY = { Guy, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
 })();

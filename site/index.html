@@ -429,6 +429,34 @@ scrollTo(0, 0);</script>
   @keyframes sonar { 0% { transform: scale(.08); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
   .rb-talk > *:not(.sonar):not(footer) { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .sonar i { animation: none; opacity: 1; } .sonar i:nth-child(1) { transform: scale(.3); } .sonar i:nth-child(2) { transform: scale(.55); } .sonar i:nth-child(3) { transform: scale(.8); } .sonar i:nth-child(4) { transform: scale(1); opacity: .5; } }
+  /* about: he stands in the light under the key. On wide screens the legend sits beside the key, on phones under it */
+  .rb-about .card .meta { padding-top: max(6vh, 56px); }
+  .rb-about .card .rbwrap { top: 22%; translate: -50% -50%; width: clamp(52px, 9.6vh, 104px); }
+  .rb-about .card .rbwrap.up svg { animation: keyfloat 4.4s ease-in-out infinite; }
+  @keyframes keyfloat { 50% { transform: translateY(-7px); } }
+  #aboutGuy { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 61vh; aspect-ratio: 520 / 620; z-index: 3; opacity: 0; }
+  .rb-about.on-guy .card { cursor: pointer; }
+  .rb-about .card .legend { left: 65%; top: 22%; translate: 0 -50%; flex-direction: column; gap: 12px; }
+  .rb-about .card .legend div { display: flex; align-items: center; gap: 12px; text-align: left; }
+  .rb-about .card .legend::before { content: ""; position: absolute; right: calc(100% + 16px); top: 50%; width: calc(15vw - 9vh - 16px); height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45)); }
+  .rb-about .card .legend span { color: #b8b5ae; }
+  .rb-about .meta .bio { max-width: min(560px, calc(45vw - 15vh)); }
+  .rb-about .card .legend b { width: 16px; font-size: 16px; line-height: 1; text-align: center; }
+  @media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
+    .rb-about .card .legend::before { content: none; }
+    .rb-about .meta .bio { max-width: 560px; }
+    .rb-about .meta .bot { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .rb-about .card .rbwrap { top: 17%; }
+    .rb-about .card .legend { left: 50%; top: 27%; translate: -50% 0; flex-direction: row; justify-content: center; gap: 3vw; width: min(88vw, 520px); }
+    .rb-about .card .legend div { flex: 1; }
+    .rb-about .card .legend span { color: #d6d3cc; }
+    .rb-about .card .legend div { flex-direction: column; gap: 6px; text-align: center; }
+    .rb-about .card .beam { width: 96%; }
+    #aboutGuy { bottom: 29.5vh; height: 32vh; -webkit-mask-image: linear-gradient(#000 82%, transparent 99%); mask-image: linear-gradient(#000 82%, transparent 99%); }
+  }
+  @media (max-width: 640px) { .rb-about .meta .top span { max-width: 38%; } .rb-about .meta .top span + span { text-align: right; } }
+  @media (max-height: 480px) and (orientation: landscape) { .rb-about .meta .top { visibility: hidden; } .rb-about .meta .bio { max-width: calc(45vw - 27vh); font-size: 11px; line-height: 1.6; } }
+  @media (prefers-reduced-motion: reduce) { .rb-about .card .rbwrap.up svg { animation: none; } }
   /* contact: he waves from behind the headline. The canvas fades out below the chest, where the letters take over */
   #talkGuy { height: clamp(210px, 40vh, 440px); aspect-ratio: 756 / 620; max-width: 88vw; margin-bottom: calc(-34px - clamp(40px, 7.5vh, 84px)); cursor: pointer; -webkit-mask-image: linear-gradient(#000 78%, transparent 97%); mask-image: linear-gradient(#000 78%, transparent 97%); }
   .rb-talk .sonar { top: 38%; }
@@ -505,6 +533,7 @@ scrollTo(0, 0);</script>
   <div class="card">
     <div class="beam"></div>
     <div class="rbwrap"><svg class="cmark big" viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg></div>
+    <canvas class="guy" id="aboutGuy" role="img" aria-label="The same 3D character standing in a spotlight, looking up at the r key above his head"></canvas>
     <div class="legend"><div><b>▮</b><span>the cursor, still writing</span></div><div><b>r</b><span>rabbi, my name</span></div><div><b>_</b><span>the line, one byte at a time</span></div></div>
     <div class="title"><span class="glitch" data-text="ABOUT">ABOUT</span><br><span class="glitch" data-text="ME">ME</span></div>
     <div class="peek" aria-hidden="true"><div class="mini"></div><div class="term"></div></div>
@@ -623,11 +652,11 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.9.0"></script>
+<script src="kit-mono.js?v=0.11.0"></script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
-<script src="guy.js?v=0.10.0"></script>
+<script src="guy.js?v=0.11.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -776,6 +805,25 @@ const heroScan = () => gsap.timeline({ repeat: -1, repeatDelay: 7 }).fromTo(hero
 
 /* ---------- ABOUT: reel style expanding card ---------- */
 RB.expandCard(document.getElementById('about'), { mark: true, lenis, figSrc: 'fig-profile.png', palette: c => c.lum > .55 ? '#ffffff' : c.lum > .26 ? '#f2f2f0' : '#7d8590', text: SOURCE });
+/* he is stuck for a moment, then looks up at the key and gets it: the problem, the wall and the idea */
+const about = document.getElementById('about'), aboutCv = document.getElementById('aboutGuy'), aboutKey = about.querySelector('.rbwrap');
+const aboutGuy = new GUY.Guy(aboutCv, { act: 'idea', place: () => { const k = aboutCv.width / 520; return { k, ox: -380 * k, oy: -100 * k }; } });
+const aboutSize = () => { aboutCv.width = Math.round(aboutCv.offsetWidth * Math.min(2, devicePixelRatio)); aboutCv.height = Math.round(aboutCv.offsetHeight * Math.min(2, devicePixelRatio)); };
+aboutSize(); addEventListener('resize', aboutSize);
+runWhenVisible(about, () => aboutGuy.draw());
+if (reduce) { GUY.fetchStill('idea', 32).then(() => { aboutGuy.still = ['idea', 32]; }); }
+else {
+  let lit = false;
+  const think = () => { if (!lit || !aboutGuy.play()) return; aboutKey.classList.add('up');
+    // the key flares just as he looks up
+    gsap.timeline({ delay: (aboutGuy.again ? GUY.BACK : 0) + 1.25 }).to(aboutKey, { scale: 1.16, filter: 'drop-shadow(0 0 46px rgba(255,255,255,.95))', duration: .22, ease: 'power2.out' }).to(aboutKey, { scale: 1, filter: 'drop-shadow(0 0 18px rgba(255,255,255,.35))', duration: .9, ease: 'power2.inOut' }); };
+  heroReady.then(() => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('idea').then(think); } }, { rootMargin: '150% 0px' }).observe(about));
+  about.addEventListener('rb:lit', () => { lit = true; think(); });
+  about.addEventListener('rb:dark', () => { lit = false; aboutGuy.reset(); aboutKey.classList.remove('up'); });
+  const over = e => { const k = aboutKey.getBoundingClientRect(); return lit && !e.target.closest('a, button') && (aboutGuy.hit(e) || (e.clientX > k.left - 12 && e.clientX < k.right + 12 && e.clientY > k.top - 12 && e.clientY < k.bottom + 12)); };
+  about.addEventListener('click', e => { if (over(e)) think(); });
+  if (!GUY.touch) about.addEventListener('pointermove', e => about.classList.toggle('on-guy', over(e)), { passive: true });
+}
 
 /* ---------- EXPERIENCE (build A) ---------- */
 RB.kineticRail(document.getElementById('experience'));

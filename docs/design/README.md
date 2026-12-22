@@ -28,7 +28,8 @@ The site ends on the owner's own line, "a sparrow rests because the sky has alwa
 - **Type** Instrument Serif for headlines and statements, JetBrains Mono for interface and code.
 - **Colour** pure black and white (`#0a0a0a` and `#f2f2f0`) with greys, trialled in build C mono. Orange is retired. Accent candidates kept for comparison in [logo/colours.html](logo/colours.html).
 - **Logo** a terminal block cursor with a lowercase r cut out of it, sitting on a grey underline: the cursor is still writing, the r is Rabbi, the line is built one byte at a time. It is both the mark and the favicon. `{rb}` was the first choice and is kept in the explorations. Bird marks were rejected. Explorations are in [logo/](logo).
-- **Portrait** the owner's photo, cut out locally and redrawn from code characters that compile into place as the visitor scrolls.
+- **Portrait** the owner's photo, cut out locally and redrawn from code characters that compile into place as the visitor scrolls. Used in the about section.
+- **Character** a 3D cartoon of the owner in the hero and contact sections. Three short clips (head turn, wink, wave) are cut out and exported as greyscale stills in `site/guy`, and `site/guy.js` picks the still to show. All clips share one 1280 x 720 frame, so the body stays in place when he moves from one to another.
 
 ## Motion principles
 

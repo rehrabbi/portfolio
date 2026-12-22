@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-22
+
+### Added
+
+- The 3D character in the experience section, full body for the first time. He walks along the timeline as the chapters slide past, turns round when you scroll back, and faces you when you stop. A click makes him hop and wink. With reduced motion he stands still
+- A ground line under the chapters that moves with them. The folders stand on it, and on phones he walks on top of the folders
+
+### Fixed
+
+- Short phones and phones held sideways: the last lines of each chapter no longer slide under the folders
+
 ## [0.12.0] - 2026-12-22
 
 ### Added

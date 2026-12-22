@@ -2,6 +2,7 @@
    turn: 49 stills from looking left to looking right, 24 faces the front. wink and wave start and end on that same front pose.
    idea starts there too, but ends looking up, and he comes back down once the pointer moves.
    code: he looks down, types and looks back up. lid is the laptop, one still drawn over every pose he has at the desk.
+   walk: he turns from the front into a step (0 to 24), then one walk cycle that loops (25 to 52). legs goes under the other stills so they can stand.
    Up and down has no stills of its own: draw() slides his features inside his head instead. */
 (() => {
   const FRONT = 24;
@@ -13,6 +14,8 @@
     idea: { n: 33, x: 404, y: 102, w: 469, h: 618 },
     code: { n: 50, x: 398, y: 102, w: 486, h: 498 },
     lid: { n: 1, x: 434, y: 571, w: 422, h: 149 },
+    walk: { n: 53, x: 391.9, y: 96.4, w: 490.5, h: 771.6 },
+    legs: { n: 1, x: 545.9, y: 712.6, w: 201.4, h: 139.2 },
   };
   const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,11 +25,12 @@
 
   const stills = Object.fromEntries(Object.keys(CLIPS).map(c => [c, []])), asked = {};
   const fetchStill = async (clip, i) => { const im = new Image(); im.src = src(clip, i); try { await im.decode(); stills[clip][i] = im; } catch (e) { /* the nearest loaded still stands in */ } };
-  // front first, then outwards, so the head can already move a little while the rest arrives. Touch screens take every other turn still
+  // front first, then outwards, so the head can already move a little while the rest arrives. Touch screens take every other turn and walk still
   function load(clip) {
     if (asked[clip]) return asked[clip]; if (reduce || saver) return Promise.resolve();
     let ids = [...Array(CLIPS[clip].n).keys()];
-    if (clip === 'turn') { ids.sort((a, b) => Math.abs(a - FRONT) - Math.abs(b - FRONT)); if (touch) ids = ids.filter(i => i % 2 === 0); }
+    if (clip === 'turn') { ids.sort((a, b) => Math.abs(a - FRONT) - Math.abs(b - FRONT)); }
+    if (touch && (clip === 'turn' || clip === 'walk')) ids = ids.filter(i => i % 2 === 0);
     return asked[clip] = Promise.all(ids.map(i => fetchStill(clip, i)));
   }
   const nearest = (clip, i) => { const s = stills[clip]; for (let d = 0; d < CLIPS[clip].n; d++) { if (s[i - d]) return s[i - d]; if (s[i + d]) return s[i + d]; } };
@@ -126,6 +130,40 @@
       ctx.globalAlpha = 1; if (scanning) this.line(g, g.y + row * g.ch + g.ch / 2);
     }
   }
+  /* He walks while the ground moves: ground() gives its position in CSS pixels. Stopped, he faces the front and is a Guy like the others */
+  const TURNED = 24, LOOP = CLIPS.walk.n - TURNED - 1, FADE = 110;
+  class Walker extends Guy {
+    constructor(canvas, { act, place, ground }) {
+      super(canvas, { act, place, under: { busy: () => false, draw: (ctx, k, ox, oy) => { const im = stills.legs[0], c = CLIPS.legs; if (im) ctx.drawImage(im, ox + c.x * k, oy + c.y * k, c.w * k, c.h * k); } } });
+      Object.assign(this, { ground, on: false, side: 1, u: 0, p: 0, v: 0, gx: null, tick: 0, cut: 0, prev: document.createElement('canvas') });
+    }
+    async ready() { await Promise.all([load('walk'), fetchStill('legs', 0)]); this.key = ''; this.on = !!(stills.legs[0] && nearest('walk', 0)); }
+    play() { return this.u ? false : super.play(); }
+    /* the next still does not follow from this one, so let this one fade out over it */
+    fade(now) { const { prev, cv } = this; prev.width = cv.width; prev.height = cv.height; if (cv.width && cv.height) prev.getContext('2d').drawImage(cv, 0, 0); this.cut = now; }
+    draw() {
+      const now = performance.now(), dt = Math.min(50, now - this.tick) || 16, x = this.ground(); this.tick = now;
+      const v = this.gx === null ? 0 : (this.gx - x) / dt * 1000; this.gx = x; this.v += (v - this.v) * (1 - Math.exp(-dt / 70));
+      const moving = this.on && !this.t0 && !this.want && Math.abs(this.v) > 110, dir = this.v < 0 ? -1 : 1, go = moving && dir === this.side;
+      if (!this.u) { if (moving) { if (!go) this.side = dir; this.fade(now); this.u = 1; this.p = 0; } }
+      else if (this.u < TURNED) { this.u += (go ? 1 : -1) * dt / 1000 * 56; if (this.u >= TURNED) this.u = TURNED; if (this.u < 1) { this.fade(now); this.u = 0; this.cur = FRONT; } }
+      else if (moving && !go) { this.fade(now); this.u = 14; this.p = 0; }   // turning round: no time to finish the step
+      else {
+        // one cycle covers about three quarters of his height. Stopping, he finishes the step first
+        this.p += (go ? clamp(.6, 1.9, Math.abs(this.v) / (this.cv.clientHeight * .75)) : 1.5) * dt / 1000 * LOOP;
+        if (this.p >= LOOP) { this.p -= LOOP; if (!go) { this.p = 0; this.u = TURNED - .5; } }
+      }
+      const fading = now - this.cut < FADE; if (fading || this.wasFading) this.key = ''; this.wasFading = fading;
+      if (!this.u) super.draw();
+      else {
+        const im = nearest('walk', this.u < TURNED ? Math.round(this.u) : TURNED + 1 + Math.floor(this.p)), { ctx, cv } = this, { k, ox, oy } = this.place(), c = CLIPS.walk; this.last = now; this.key = '';
+        ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingQuality = 'high'; ctx.save();
+        if (this.side < 0) { ctx.translate(2 * (ox + 640 * k), 0); ctx.scale(-1, 1); }
+        ctx.drawImage(im, ox + c.x * k, oy + c.y * k, c.w * k, c.h * k); ctx.restore();
+      }
+      if (fading) { this.ctx.globalAlpha = 1 - (now - this.cut) / FADE; this.ctx.drawImage(this.prev, 0, 0); this.ctx.globalAlpha = 1; }
+    }
+  }
   /* every one of him watches the pointer, wherever it is on the page. On a touch screen he watches the finger while it is down */
   const all = [];
   function follow(...guys) {
@@ -135,5 +173,5 @@
     const finger = e => { GUY.held = true; clearTimeout(follow.t); look(e.touches[0].clientX, e.touches[0].clientY); }, up = () => { follow.t = setTimeout(() => { GUY.held = false; rest(); }, 700); };
     for (const n of ['touchstart', 'touchmove']) addEventListener(n, finger, { passive: true }); for (const n of ['touchend', 'touchcancel']) addEventListener(n, up, { passive: true });
   }
-  window.GUY = { follow, held: false, Guy, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
+  window.GUY = { follow, held: false, Guy, Walker, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
 })();

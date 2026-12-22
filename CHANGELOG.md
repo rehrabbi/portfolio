@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-22
+
+### Added
+
+- A 3D character of me in the hero. He compiles from code characters like the old portrait, then renders in 3D from the top down. His head follows the cursor, and he winks when clicked. On a phone he looks around as you scroll and winks on a tap
+- The same character waves from behind "Let's talk" when you reach the contact section, and again when you point at the contact button or tap him
+- With reduced motion both are still pictures, and none of the other poses are downloaded
+
+### Changed
+
+- The hero scan and the click ring now open the 3D picture and show the code underneath
+- On phones and upright tablets the hero text sits above the character instead of on top of him, and the contact headline is centred
+- The hero loads a 19 KB still in place of the 624 KB photo. The other poses load after it
+
 ## [0.9.0] - 2026-12-20
 
 ### Added

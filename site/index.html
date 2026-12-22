@@ -220,7 +220,9 @@ scrollTo(0, 0);</script>
   .h-type .l1, .h-type .l2 { display: block; font-weight: 900; letter-spacing: -.045em; line-height: .84; font-size: clamp(80px, 13.5vw, 250px); text-transform: uppercase; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
   .h-type .l1 span, .h-type .l2 span { display: inline-block; }
   .h-type .l2 span { background: linear-gradient(180deg, #8e8b85 0%, rgba(142,139,133,.05) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  #heroFig { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; width: min(44vw, 640px); height: 72vh; z-index: 2; }
+  .h-fig { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(60vw, 860px); height: max(46vh, calc(87vh - 1.42 * clamp(80px, 13.5vw, 250px))); z-index: 2; pointer-events: none; transform-origin: 50% 100%; }
+  #heroFig, #heroGuy { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #home.on-guy { cursor: pointer; }
   .h-left { position: absolute; left: calc(46px + 4vw); bottom: 9vh; z-index: 3; font-family: var(--mono); }
   .h-left .boot { font-size: 11px; line-height: 1.9; color: var(--dim); min-height: 0; }
   .h-left .alias { margin-top: 10px; font-size: 13px; color: var(--dim); display: flex; gap: 8px; align-items: center; }
@@ -230,12 +232,17 @@ scrollTo(0, 0);</script>
   .h-right ul { list-style: none; margin-top: 22px; font: 11px/2.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: right; }
   .h-right li { transition: color .3s, letter-spacing .4s; cursor: default; }
   .h-right li:hover { color: var(--amp); letter-spacing: .26em; }
-  @media (max-width: 640px) {
-    .h-right { right: auto; left: 6vw; bottom: auto; top: max(44vh, 330px); max-width: 88vw; }
+  @media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
+    .h-right { right: auto; left: 6vw; bottom: auto; top: calc(13vh + 27vw + 18px); max-width: 88vw; }
     .h-right ul { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; text-align: left; }
-    .h-left { left: 6vw; }
-    .h-left .boot { display: none; }
+    .h-left { left: 6vw; right: 6vw; bottom: 5vh; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+    .h-left .round { pointer-events: auto; }
+    .h-left .boot, .h-left .alias { display: none; }
+    .h-left .est { width: 12ch; font-size: 10px; letter-spacing: .08em; line-height: 1.8; text-align: right; }
+    /* he stands under the text, so the two never cross */
+    .h-fig { width: 100vw; height: min(122vw, calc(87vh - 27vw - 140px)); }
   }
+  @media (max-height: 480px) and (orientation: landscape) { .h-left .boot, .h-right ul { display: none; } }
   .rb-rail, .rb-works, #services { margin-left: -46px; width: calc(100% + 46px); }
   .light { background: #eeebe5; color: #141414; --amp: #0a0a0a; }
   .light .sec-head { position: absolute; left: calc(46px + 5vw); top: 12vh; z-index: 3; }
@@ -422,6 +429,10 @@ scrollTo(0, 0);</script>
   @keyframes sonar { 0% { transform: scale(.08); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
   .rb-talk > *:not(.sonar):not(footer) { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .sonar i { animation: none; opacity: 1; } .sonar i:nth-child(1) { transform: scale(.3); } .sonar i:nth-child(2) { transform: scale(.55); } .sonar i:nth-child(3) { transform: scale(.8); } .sonar i:nth-child(4) { transform: scale(1); opacity: .5; } }
+  /* contact: he waves from behind the headline. The canvas fades out below the chest, where the letters take over */
+  #talkGuy { height: clamp(210px, 40vh, 440px); aspect-ratio: 756 / 620; max-width: 88vw; margin-bottom: calc(-34px - clamp(40px, 7.5vh, 84px)); cursor: pointer; -webkit-mask-image: linear-gradient(#000 78%, transparent 97%); mask-image: linear-gradient(#000 78%, transparent 97%); }
+  .rb-talk .sonar { top: 38%; }
+  @media (max-width: 640px) { .rb-talk h2 { text-align: center; } #talkGuy { height: clamp(200px, 34vh, 320px); } }
   /* phone menu: the section list as a file listing */
   .menu-btn { display: none; align-items: center; gap: 10px; margin-left: auto; padding: 0 16px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--text); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; min-width: 44px; }
   .menu-btn .mb-i { display: grid; gap: 5px; width: 18px; } .menu-btn .mb-i i { display: block; height: 1.5px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -483,7 +494,7 @@ scrollTo(0, 0);</script>
 <!-- ================= HERO (build A) ================= -->
 <section id="home" data-file="hero.tsx">
   <div class="h-type"><span class="l1 rgb-v"><span>Jireh Rabbi</span></span><span class="l2"><span>Bernardo</span></span></div>
-  <canvas id="heroFig"></canvas>
+  <div class="h-fig"><canvas id="heroFig" aria-hidden="true"></canvas><canvas id="heroGuy" role="img" aria-label="A 3D cartoon of Jireh Rabbi with side parted hair, round glasses and a dark overshirt"></canvas></div>
   <div class="h-left"><div class="boot" id="boot"></div><div class="alias"><span class="p">$</span><span class="typed" id="aliasTyped"></span><span class="caret"></span></div><div class="est">CS · PUP Manila · est. 2023</div><a class="round" href="#about" aria-label="Scroll to about">↘</a></div>
   <div class="h-right"><p>I build business systems, automations and the web, and I don't stop at the first wall.</p><ul><li>Automation</li><li>Business systems</li><li>Full stack</li><li>Security</li><li>Machine learning</li></ul></div>
 </section>
@@ -601,6 +612,7 @@ scrollTo(0, 0);</script>
 <section id="contact" class="rb-talk" data-file="contact.sh">
   <div class="sonar" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
   <span class="mono-s kicker">Next loop</span>
+  <canvas id="talkGuy" role="img" aria-label="The same 3D character waving hello"></canvas>
   <h2 class="glitch" data-text="Let's talk">Let's talk</h2>
   <div class="row"><a class="pill" href="https://github.com/rehrabbi" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill" href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener">Instagram ↗</a><a class="pill" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a class="pill solid" href="mailto:bernardojirehrabbi@gmail.com">Contact me</a></div>
   <p class="mail">or write to <a href="mailto:bernardojirehrabbi@gmail.com">bernardojirehrabbi@gmail.com</a></p>
@@ -615,6 +627,7 @@ scrollTo(0, 0);</script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
+<script src="guy.js?v=0.10.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -651,7 +664,7 @@ class CodeFigure {
     probe.width = pw; probe.height = ph; const pc = probe.getContext('2d'); pc.drawImage(src, 0, 0, pw, ph);
     const pd = pc.getImageData(0, 0, pw, ph).data; let x0 = pw, y0 = ph, x1 = 0, y1 = 0;
     for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) if (pd[(y * pw + x) * 4 + 3] > 100) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-    const sx = x0 / pw * src.width, sy = y0 / ph * src.height, sw = (x1 - x0 + 1) / pw * src.width, sh = (y1 - y0 + 1) / ph * src.height;
+    const sx = x0 / pw * src.width, sy = y0 / ph * src.height, sw = (x1 - x0 + 1) / pw * src.width, sh = (y1 - y0 + 1) / ph * src.height; this.crop = { sx, sy, sw, sh };
     const cols = this.cols, rows = Math.round(cols * (sh / sw) * this.aspect);
     const c = document.createElement('canvas'); c.width = cols; c.height = rows; const g = c.getContext('2d'); g.drawImage(src, sx, sy, sw, sh, 0, 0, cols, rows);
     const d = g.getImageData(0, 0, cols, rows).data; this.rows = rows; this.cells = []; let k = 0;
@@ -706,11 +719,40 @@ const SOURCE = 'while(stuck){rest();retry();}const rabbyte=rabbi+byte;if(!learni
 const personPalette = c => c.lum > .55 ? '#f2f2f0' : c.lum > .26 ? '#f2f2f0' : '#6a6a6a';
 const runWhenVisible = RB.runWhenVisible;
 
-/* ---------- HERO (build A): code portrait in front of the name ---------- */
-const heroFig = new CodeFigure(document.getElementById('heroFig'), { cols: 96, text: SOURCE, palette: personPalette });
-const heroImg = new Image(); heroImg.src = 'fig-profile.png';
-heroImg.onload = () => { heroFig.load(heroImg); runWhenVisible(document.getElementById('home'), () => heroFig.draw()); };
-const BOOT = [['$ ./rabbyte --init', ''], ['loading loops ......... ', 'ok'], ['compiling self portrait ', 'ok']];
+/* ---------- HERO: the character compiles from code, then renders in 3D from the top down ---------- */
+const home = document.getElementById('home'), heroCv = document.getElementById('heroFig'), heroGuyCv = document.getElementById('heroGuy');
+const heroFig = new CodeFigure(heroCv, { cols: 96, text: SOURCE, palette: personPalette });
+// he stands on the bottom edge, with room at the sides for the head to turn. offsetWidth, not the rect: the scroll effect scales him
+heroFig.layout = function () {
+  const W = this.cv.width = Math.round(heroCv.offsetWidth * devicePixelRatio), H = this.cv.height = Math.round(heroCv.offsetHeight * devicePixelRatio);
+  heroGuyCv.width = W; heroGuyCv.height = H; if (!this.rows) return;
+  this.ch = Math.min(H / this.rows, W * .86 / this.cols / this.aspect); this.cw = this.ch * this.aspect; this.offX = (W - this.cw * this.cols) / 2; this.offY = H - this.ch * this.rows; this.idle = false;
+};
+const heroGuy = new GUY.Guy(heroGuyCv, { act: 'wink',
+  code: { text: SOURCE, grid: () => ({ x: heroFig.offX, y: heroFig.offY, cw: heroFig.cw, ch: heroFig.ch, cols: heroFig.cols, rows: heroFig.rows }) },
+  place: () => { const k = heroFig.ch * heroFig.rows / heroFig.crop.sh, t = GUY.CLIPS.turn; return { k, ox: heroFig.offX - (t.x + heroFig.crop.sx) * k, oy: heroFig.offY - (t.y + heroFig.crop.sy) * k }; } });
+heroGuy.reveal = 0;
+const heroImg = new Image(); heroImg.src = GUY.src('turn', GUY.FRONT);
+const heroReady = GUY.fetchStill('turn', GUY.FRONT);
+heroImg.onload = () => { heroFig.load(heroImg); runWhenVisible(home, () => { if (heroGuy.reveal < 1) heroFig.draw(); if (heroGuy.reveal > 0) heroGuy.draw(); }); };
+async function heroRender() {
+  await heroReady; const done = () => { heroCv.style.visibility = 'hidden'; GUY.load('turn').then(() => GUY.load('wink')); };
+  if (reduce) { heroGuy.reveal = 1; done(); return; }
+  gsap.to(heroGuy, { reveal: 1, duration: 1.5, ease: 'power1.inOut', onUpdate: () => { heroCv.style.clipPath = `inset(${(heroFig.offY + heroGuy.reveal * heroFig.ch * heroFig.rows) / devicePixelRatio}px 0 0 0)`; }, onComplete: () => { done(); setTimeout(heroScan, 4500); } });
+}
+if (!reduce) {
+  if (!GUY.touch) {
+    addEventListener('pointermove', e => { heroGuy.lookAt(e.clientX); home.classList.toggle('on-guy', scrollY < innerHeight && heroGuy.reveal === 1 && !e.target.closest('a, button') && heroGuy.hit(e)); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => heroGuy.rest());
+  } else {
+    // no cursor on a phone: he looks around as you scroll away, and glances to the side now and then while you read
+    addEventListener('scroll', () => { const p = scrollY / innerHeight; if (p < 1.1) heroGuy.to = GUY.FRONT + (p < .02 ? 0 : Math.sin(p * Math.PI * 1.6) * GUY.FRONT); }, { passive: true });
+    let side = 1; setInterval(() => { if (scrollY > innerHeight * .02 || document.hidden) return; heroGuy.to = GUY.FRONT + side * GUY.FRONT * .6; side = -side; setTimeout(() => { if (scrollY < innerHeight * .02) heroGuy.rest(); }, 1300); }, 5200);
+  }
+  // a click opens a ring of code around the spot. On him, it also gets a wink
+  home.addEventListener('click', e => { if (e.target.closest('a, button') || heroGuy.reveal < 1) return; heroGuy.pulse(e); if (heroGuy.hit(e)) heroGuy.play(); });
+}
+const BOOT = [['$ ./rabbyte --init', ''], ['loading loops ......... ', 'ok'], ['compiling self portrait ', 'ok'], ['rendering in 3d ....... ', 'ok']];
 async function boot() {
   const el = document.getElementById('boot');
   for (const [txt, ok] of BOOT) { const line = document.createElement('div'); el.appendChild(line); for (const ch of txt) { line.textContent += ch; await new Promise(r => setTimeout(r, 12)); } if (ok) line.insertAdjacentHTML('beforeend', `<span class="okk">${ok}</span>`); }
@@ -723,14 +765,14 @@ function heroIntro() {
   gsap.timeline()
     .to('.h-type .l1 span', { yPercent: 0, duration: 1.1, ease: 'expo.out' })
     .to('.h-type .l2 span', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<.12')
-    .to(heroFig, { p: 1, duration: 2.4, ease: 'power2.out', onComplete: () => setTimeout(heroScan, 1200) }, '<')
+    .to(heroFig, { p: 1, duration: 2.4, ease: 'power2.out', onComplete: heroRender }, '<')
     .to('.h-left, .h-right', { opacity: 1, y: 0, stagger: .1, duration: .8, onStart: boot }, '-=1.6');
 }
 gsap.timeline({ scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
   .to('.h-type .l1', { yPercent: -40, ease: 'none' }, 0).to('.h-type .l2', { yPercent: -15, ease: 'none' }, 0)
-  .to('#heroFig', { scale: 1.12, yPercent: 6, ease: 'none' }, 0);
-// every few seconds a scan passes down the portrait, like a screen being read. It starts once the portrait has compiled
-const heroScan = () => { if (!reduce) gsap.timeline({ repeat: -1, repeatDelay: 5.5 }).fromTo(heroFig, { scan: -.12 }, { scan: 1.12, duration: 2.2, ease: 'power1.inOut' }).set(heroFig, { scan: -1 }); };
+  .to('.h-fig', { scale: 1.12, ease: 'none' }, 0);
+// every few seconds a scan passes down him and shows the code underneath, like a screen being read
+const heroScan = () => gsap.timeline({ repeat: -1, repeatDelay: 7 }).fromTo(heroGuy, { scan: -.1 }, { scan: 1.1, duration: 2.4, ease: 'power1.inOut' }).set(heroGuy, { scan: -1 });
 
 /* ---------- ABOUT: reel style expanding card ---------- */
 RB.expandCard(document.getElementById('about'), { mark: true, lenis, figSrc: 'fig-profile.png', palette: c => c.lum > .55 ? '#ffffff' : c.lum > .26 ? '#f2f2f0' : '#7d8590', text: SOURCE });
@@ -1011,6 +1053,21 @@ gsap.timeline({ scrollTrigger: { trigger: '#finale', start: 'top top', end: '+=3
   .to('#ft1', { opacity: 1, duration: .2 }, 0).to('#ft2', { opacity: 1, duration: .2 }, 1.2)
   .fromTo('.commit', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 1.4)
   .to('#commitOut', { opacity: 1, duration: .1 }, 2.5).to({}, { duration: .4 }, 2.6);
+
+/* ---------- CONTACT: he waves when you arrive ---------- */
+const talk = document.getElementById('contact'), talkCv = document.getElementById('talkGuy');
+const talkGuy = new GUY.Guy(talkCv, { act: 'wave', place: () => { const k = talkCv.width / 756; return { k, ox: -262 * k, oy: -100 * k }; } });
+const talkSize = () => { talkCv.width = Math.round(talkCv.offsetWidth * Math.min(2, devicePixelRatio)); talkCv.height = Math.round(talkCv.offsetHeight * Math.min(2, devicePixelRatio)); };
+talkSize(); addEventListener('resize', talkSize);
+if (reduce) { GUY.fetchStill('wave', 26).then(() => { talkGuy.still = ['wave', 26]; }); }
+runWhenVisible(talk, () => talkGuy.draw());
+if (!reduce) {
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('turn'); GUY.load('wave').then(() => { if (talkGuy.here) talkGuy.play(); }); } }, { rootMargin: '250% 0px' }).observe(talk);
+  new IntersectionObserver(es => { talkGuy.here = es[0].isIntersecting; if (talkGuy.here) setTimeout(() => { if (talkGuy.here) talkGuy.play(); }, 350); }, { threshold: .6 }).observe(talkCv);
+  if (!GUY.touch) { addEventListener('pointermove', e => talkGuy.lookAt(e.clientX), { passive: true }); document.documentElement.addEventListener('pointerleave', () => talkGuy.rest()); }
+  talkCv.addEventListener('click', () => talkGuy.play());
+  talk.querySelector('.pill.solid').addEventListener('pointerenter', () => talkGuy.play());
+}
 
 /* ---------- chrome: tab name, gutter ---------- */
 const tabName = document.getElementById('tabName');

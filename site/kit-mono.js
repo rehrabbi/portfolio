@@ -238,7 +238,7 @@
     gsap.set([beam, figCv], { opacity: 0 });
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=260%', scrub: 1, pin: true, onUpdate: s => fig.layout() } })
       .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
-      .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
+      .to(card, { '--open': 1, borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
       .to([beam, figCv], { opacity: 1, duration: .4 }, .7)
       .fromTo(figCv, { y: 40 }, { y: 0, duration: .6 }, .7)
@@ -327,7 +327,7 @@
         } else { reveal.timeScale(2.5).reverse(); section.dispatchEvent(new Event('rb:dark')); }
       } })
       .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
-      .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
+      .to(card, { '--open': 1, borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)
       .to(title, { scale: 1.8, opacity: 0, filter: 'blur(10px)', duration: .4 }, .4)
       .to(peek, { opacity: 0, y: -20, duration: .25 }, .35)
       .to({}, { duration: .9 }, 1.15);

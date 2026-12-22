@@ -3,6 +3,7 @@
    idea starts there too, but ends looking up, and he comes back down once the pointer moves.
    code: he looks down, types and looks back up. lid is the laptop, one still drawn over every pose he has at the desk.
    walk: he turns from the front into a step (0 to 24), then one walk cycle that loops (25 to 52). legs goes under the other stills so they can stand.
+   toss: he raises his palm (frames 9 to 40), throws (47 to 70) and lowers his arm again. The cube is not in the stills, the page draws it.
    Up and down has no stills of its own: draw() slides his features inside his head instead. */
 (() => {
   const FRONT = 24;
@@ -14,6 +15,7 @@
     idea: { n: 33, x: 404, y: 102, w: 469, h: 618 },
     code: { n: 50, x: 398, y: 102, w: 486, h: 498 },
     lid: { n: 1, x: 434, y: 571, w: 422, h: 149 },
+    toss: { n: 44, x: 394, y: 104, w: 486, h: 616 },
     walk: { n: 53, x: 391.9, y: 96.4, w: 490.5, h: 771.6 },
     legs: { n: 1, x: 545.9, y: 712.6, w: 201.4, h: 139.2 },
   };
@@ -39,6 +41,7 @@
   // the idea stills are close together where his head moves fast and far apart where it hardly moves, so each one keeps its frame number (24 a second)
   const IDEA = [1, 3, 5, 7, 9, 11, 13, 15, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 45, 49, 54, 60], END = IDEA.length - 1;
   const CODE = [3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 25, 29, 30, 31, 32, 34, 42, 43, 44, 45, 46, 48, 53, 55, 56, 57, 58, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 82, 86];
+  const TOSS = [9, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34, 37, 40, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70];
   const at = (list, f) => { let i = list.length - 1; while (i && list[i] > f) i--; return i; };
   const TYPES = [20, 58];   // the frames where his fingers are going
   const BACK = .5;   // seconds to look back down before thinking again
@@ -49,6 +52,7 @@
     wink: t => t < .9 ? t / .9 * 25 : t < 1.2 ? 25 : t < 1.85 ? 25 - (t - 1.2) / .65 * 25 : -1,
     wave: t => t < 4.4 ? t / 4.4 * 59 : -1,
     idea: (t, again) => { if (again) { if (t < BACK) return END * (1 - t / BACK); t -= BACK; } return at(IDEA, t * 24 + 1); },
+    toss: t => t < 1.1 ? at(TOSS, 9 + t * 30) : t < 2.9 ? at(TOSS, Math.min(70, 47 + (t - 1.1) * 24)) : t < 3.8 ? at(TOSS, 42 - (t - 2.9) * 36) : -1,
     code: t => t * 24 + 3 > 88 ? -1 : at(CODE, t * 24 + 3),
   };
 

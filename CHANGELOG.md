@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-22
+
+### Added
+
+- The 3D character in the books section. He stands behind the open book and turns its pages himself as you scroll, forwards and back. Click to turn the next page, or pick a file in the list to open its chapter. Between pages he follows the pointer. With reduced motion he stands still and the book simply opens at the right page
+- A last page under the book, so its right side is no longer empty at the end
+
+### Changed
+
+- On phones the file list in the books section makes room for him
+- The book's first page says "highlights in white", which is what they are
+
+### Fixed
+
+- Phones: the text on the book's pages no longer runs off the bottom
+
 ## [0.14.0] - 2026-12-22
 
 ### Added

@@ -4,6 +4,7 @@
    code: he looks down, types and looks back up. lid is the laptop, one still drawn over every pose he has at the desk.
    walk: he turns from the front into a step (0 to 24), then one walk cycle that loops (25 to 52). legs goes under the other stills so they can stand.
    toss: he raises his palm (frames 9 to 40), throws (47 to 70) and lowers his arm again. The cube is not in the stills, the page draws it.
+   page: he reaches out (frames 7 to 31), sweeps a page across (31 to 55) and lowers his arm (55 to 79). The book is not in the stills either.
    Up and down has no stills of its own: draw() slides his features inside his head instead. */
 (() => {
   const FRONT = 24;
@@ -16,6 +17,7 @@
     code: { n: 50, x: 398, y: 102, w: 486, h: 498 },
     lid: { n: 1, x: 434, y: 571, w: 422, h: 149 },
     toss: { n: 44, x: 394, y: 104, w: 486, h: 616 },
+    page: { n: 42, x: 354, y: 104, w: 544, h: 556 },
     walk: { n: 53, x: 391.9, y: 96.4, w: 490.5, h: 771.6 },
     legs: { n: 1, x: 545.9, y: 712.6, w: 201.4, h: 139.2 },
   };
@@ -42,6 +44,7 @@
   const IDEA = [1, 3, 5, 7, 9, 11, 13, 15, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 45, 49, 54, 60], END = IDEA.length - 1;
   const CODE = [3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 25, 29, 30, 31, 32, 34, 42, 43, 44, 45, 46, 48, 53, 55, 56, 57, 58, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 82, 86];
   const TOSS = [9, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34, 37, 40, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70];
+  const PAGE = [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 28, 30, 32, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 54, 57, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79];
   const at = (list, f) => { let i = list.length - 1; while (i && list[i] > f) i--; return i; };
   const TYPES = [20, 58];   // the frames where his fingers are going
   const BACK = .5;   // seconds to look back down before thinking again
@@ -60,7 +63,7 @@
     /* place() gives { k, ox, oy }: canvas pixels per source pixel, and where the corner of the shared picture lands */
     constructor(canvas, { act, place, code, lid, under }) {
       Object.assign(this, { cv: canvas, ctx: canvas.getContext('2d'), act, place, code, lid, under });
-      this.cur = this.to = FRONT; this.want = false; this.t0 = 0; this.reveal = 1; this.scan = -1; this.ring = null; this.key = ''; this.last = 0; this.still = null; this.tip = this.tipTo = 0; this.back = 0;
+      this.cur = this.to = FRONT; this.want = false; this.t0 = 0; this.reveal = 1; this.scan = -1; this.ring = null; this.key = ''; this.last = 0; this.still = null; this.tip = this.tipTo = 0; this.back = 0; this.hold = false;
     }
     frame() { return this.t0 ? (performance.now() - this.t0) / 1000 * 24 + 3 : 0; }
     typing() { const f = this.frame(); return this.act === 'code' && f > TYPES[0] && f <= TYPES[1]; }
@@ -88,7 +91,7 @@
     pulse(e) { if (reduce) return; const r = this.cv.getBoundingClientRect(), f = this.cv.width / r.width; this.ring = { x: (e.clientX - r.left) * f, y: (e.clientY - r.top) * f, t0: performance.now(), f }; }
     draw() {
       const now = performance.now(), dt = Math.min(50, now - this.last); this.last = now;
-      const busy = this.want || this.t0, goal = busy ? FRONT : this.to;
+      const busy = this.want || this.t0 || this.hold, goal = busy ? FRONT : this.to;
       this.cur += (goal - this.cur) * (1 - Math.exp(-dt / (busy ? 65 : 110)));
       this.tip += ((busy ? 0 : this.tipTo) - this.tip) * (1 - Math.exp(-dt / (busy ? 65 : 110))); if (Math.abs(this.tip) < .004) this.tip = 0;
       if (this.want && Math.abs(this.cur - FRONT) < .6) { this.want = false; this.t0 = now; }
@@ -177,5 +180,5 @@
     const finger = e => { GUY.held = true; clearTimeout(follow.t); look(e.touches[0].clientX, e.touches[0].clientY); }, up = () => { follow.t = setTimeout(() => { GUY.held = false; rest(); }, 700); };
     for (const n of ['touchstart', 'touchmove']) addEventListener(n, finger, { passive: true }); for (const n of ['touchend', 'touchcancel']) addEventListener(n, up, { passive: true });
   }
-  window.GUY = { follow, held: false, Guy, Walker, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
+  window.GUY = { follow, pageAt: f => at(PAGE, f), held: false, Guy, Walker, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
 })();

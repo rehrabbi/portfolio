@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-22
+
+### Added
+
+- Scrolling down from the hero flies into the character's glasses. The about section is already inside his lens, small at first, and the lens grows until it fills the screen. Scroll back up to fly out again. With reduced motion the page scrolls as it did before
+
+### Changed
+
+- Menu links land at the start of a section that holds still while you scroll, also when you come back to it from further down
+
 ## [0.15.0] - 2026-12-22
 
 ### Added

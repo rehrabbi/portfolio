@@ -141,12 +141,16 @@ scrollTo(0, 0);</script>
 
   /* ---------- BOOKS ---------- */
   #books { height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 4vw; padding: 44px 5vw 26px; }
+  #books { --him: clamp(170px, 34vh, 310px); cursor: pointer; }
   .books-l h2 { font-size: clamp(52px, 6vw, 100px); margin: 16px 0 22px; }
   .ls .body { padding: 12px 16px; font-size: 12px; line-height: 2; }
   .ls .row { display: grid; grid-template-columns: 90px 1fr 70px; gap: 12px; color: var(--dim); padding: 0 6px; border-radius: 3px; transition: background .2s, color .2s; cursor: default; }
-  .ls .row:hover { background: var(--amp-soft); color: var(--text); }
+  .ls .row.on, .ls .row:hover { background: var(--amp-soft); color: var(--text); }
   .ls .row b { color: var(--text); font-weight: 400; }
-  .book { position: relative; width: 100%; height: min(52vh, 440px); perspective: 2200px; }
+  .book { position: relative; width: 100%; height: min(48vh, 440px); margin-top: var(--him); perspective: 2200px; }
+  /* he stands behind the book, so the top edge of the pages cuts him off */
+  #bookGuy { position: absolute; z-index: -1; left: 50%; bottom: calc(100% - 1px); height: var(--him); aspect-ratio: 600 / 544; transform: translateX(-50%); pointer-events: none; }
+  .book .rightp { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; background: #14171b; border: 1px solid var(--line); box-shadow: inset 30px 0 40px -30px rgba(0,0,0,.8); }
   .book .leftp, .page { position: absolute; top: 0; width: 50%; height: 100%; }
   .book .leftp { left: 0; background: #121418; border: 1px solid var(--line); box-shadow: inset -30px 0 40px -30px rgba(0,0,0,.8); padding: 28px; }
   .page { left: 50%; transform-origin: left center; transform-style: preserve-3d; }
@@ -202,7 +206,19 @@ scrollTo(0, 0);</script>
     #books .win { min-width: 0; max-width: 100%; }
     .hero-r { position: absolute; inset: 44px 0 26px; opacity: .45; }
     .reveal { grid-template-columns: 1fr; }
-    .book { height: 40vh; } #figBird { left: 0; }
+    .book { height: 38vh; } #figBird { left: 0; }
+    /* he takes the place of the file list, which repeats the chapters */
+    #books { --him: clamp(150px, 25vh, 260px); align-content: center; gap: 2vh; } #books .ls { display: none; } .books-l h2 { margin-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    /* half a phone is a narrow page: smaller type, and no grey lines after the quote */
+    .book .leftp, .page .face { padding: 16px 14px; } .book .leftp h3 { font-size: 34px !important; } .book .leftp br { display: none; }
+    .face h3 { font-size: 21px; line-height: 1.15; margin: 6px 0 10px; } .face .hl { font-size: 16px; line-height: 1.25; } .face .hl ~ .lnb { display: none; } .face .mg { right: 14px; bottom: 12px; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    #books { --him: 34vh; grid-template-columns: 1fr 1.3fr; } #books .ls { display: none; } .books-l h2 { font-size: 40px; margin-bottom: 0; } .book { height: 46vh; }
+    .page .face { padding: 14px 18px; } .face h3 { font-size: 20px; margin: 4px 0 8px; } .face .hl { font-size: 15px; } .face .lnb { height: 4px; margin: 6px 0; } .face .hl ~ .lnb { display: none; } .face .mg { bottom: 10px; }
+    .book .leftp { padding: 14px 18px; } .book .leftp h3 { font-size: 32px !important; margin-top: 4px !important; } .book .leftp p { margin-top: 6px !important; line-height: 1.5 !important; }
   }
 
   /* build B additions */
@@ -676,7 +692,9 @@ scrollTo(0, 0);</script>
     </div>
   </div>
   <div class="book" id="book">
-    <div class="leftp"><span class="chp" style="font-size:10px;letter-spacing:.2em;color:var(--mute)">FROM THE SHELF OF</span><h3 class="h-serif" style="font-size:52px;margin-top:12px">rabbyte</h3><p style="margin-top:16px;font-size:12px;color:var(--dim);line-height:1.8">notes in the margins,<br>highlights in orange.</p></div>
+    <canvas id="bookGuy" role="img" aria-label="The 3D cartoon standing behind the book and turning its pages"></canvas>
+    <div class="rightp"></div>
+    <div class="leftp"><span class="chp" style="font-size:10px;letter-spacing:.2em;color:var(--mute)">FROM THE SHELF OF</span><h3 class="h-serif" style="font-size:52px;margin-top:12px">rabbyte</h3><p style="margin-top:16px;font-size:12px;color:var(--dim);line-height:1.8">notes in the margins, <br>highlights in white.</p></div>
   </div>
 </section>
 
@@ -708,7 +726,7 @@ scrollTo(0, 0);</script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
-<script src="guy.js?v=0.14.0"></script>
+<script src="guy.js?v=0.15.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -1215,8 +1233,37 @@ const LS = [['-rw-r--r--', 'on_starting.md', 'notes'], ['-rw-r--r--', 'on_rest.m
 document.getElementById('lsBody').innerHTML = LS.map(([perm, n, s]) => `<div class="row"><span>${perm}</span><b>${n}</b><span>${s}</span></div>`).join('');
 const bookTl = gsap.timeline({ scrollTrigger: { trigger: '#books', start: 'top top', end: '+=280%', scrub: 1, pin: true } });
 bookTl.from('#book', { rotateX: 26, y: 70, opacity: 0, duration: .6 }).from('#lsBody .row', { x: -16, opacity: 0, stagger: .08, duration: .2 }, 0);
-pageEls.forEach((el, i) => bookTl.to(el, { rotateY: -180, duration: 1, ease: 'power2.inOut' }, .8 + i).set(el, { zIndex: PAGES.length + i + 1 }, .8 + i + .5));
-bookTl.to({}, { duration: .4 });
+bookTl.to({}, { duration: 4.6 });
+// the scroll says how many pages should be turned, and he turns them one by one. pos is where the book is: 1.4 is page two, 40% of the way over
+const books = document.getElementById('books'), lsRows = [...document.querySelectorAll('#lsBody .row')], bookCv = document.getElementById('bookGuy');
+const bookGuy = new GUY.Guy(bookCv, { act: 'page', place: () => { const k = bookCv.width / 600; return { k, ox: -340 * k, oy: -96 * k }; } });
+const bookSize = () => { const d = Math.min(devicePixelRatio || 1, 2); bookCv.width = Math.round(bookCv.offsetWidth * d); bookCv.height = Math.round(bookCv.offsetHeight * d); bookGuy.key = ''; bookGuy.draw(); };
+bookSize(); addEventListener('resize', bookSize); heroReady.then(() => { bookGuy.key = ''; bookGuy.draw(); });
+if (reduce) bookGuy.still = ['turn', GUY.FRONT];
+const reading = { pos: 0, to: 0, aim: 0, busy: 0, last: 0 }, bookST = bookTl.scrollTrigger, TURN = 1.8;
+const setPages = () => { pageEls.forEach((el, i) => {
+    const p = clamp(0, 1, reading.pos - i), q = clamp(0, 1, (p - .3) / .48), a = q * q * (3 - 2 * q);   // the page leaves when his hand gets to it
+    el.style.transform = `rotateY(${-180 * a}deg)`; el.style.zIndex = a > .5 ? PAGES.length + i + 1 : PAGES.length - i; });
+  lsRows.forEach((r, i) => r.classList.toggle('on', i === Math.round(reading.pos))); };
+setPages();
+const pageFrame = p => p < .28 ? 7 + p / .28 * 24 : p < .72 ? 31 + (p - .28) / .44 * 24 : 55 + (p - .72) / .28 * 24;
+function readOn() {
+  const now = performance.now(), gap = now - reading.last, left = Math.abs(reading.to - reading.pos); reading.last = now;
+  if (left) {
+    if (reduce || gap > 600) reading.pos = reading.to;   // nobody was looking, so the book is simply open at the right page
+    else if (reading.pos % 1 || Math.abs(bookGuy.cur - GUY.FRONT) < .6) { const step = Math.min(gap, 50) / 1000 / TURN * Math.max(1, left * 1.15); reading.pos = left <= step ? reading.to : reading.pos + Math.sign(reading.to - reading.pos) * step; }
+    setPages();
+  }
+  if (!reduce) { const p = reading.pos % 1; bookGuy.hold = reading.pos !== reading.to || p > 0; bookGuy.still = p ? ['page', GUY.pageAt(pageFrame(p))] : null; }
+  bookGuy.draw();
+}
+RB.runWhenVisible(books, readOn);
+const syncBook = () => { reading.to = clamp(0, PAGES.length, Math.floor(bookST.progress * 5)); if (performance.now() > reading.busy) reading.aim = reading.to; };
+bookTl.eventCallback('onUpdate', syncBook); syncBook();
+const openAt = n => { reading.aim = n; reading.busy = performance.now() + 1100; const y = bookST.start + (bookST.end - bookST.start) * (n * .2 + .1); lenis ? lenis.scrollTo(y, { duration: .9, force: true }) : scrollTo(0, y); };
+// a click turns the next page, or opens the one you picked in the list. After the last one the book starts again
+books.addEventListener('click', e => { if (e.target.closest('a, button')) return; const r = lsRows.indexOf(e.target.closest('.row')); openAt(r >= 0 ? r : reading.aim < PAGES.length ? reading.aim + 1 : 0); });
+if (!reduce) { new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('turn'); GUY.load('page'); } }, { rootMargin: '150% 0px' }).observe(books); GUY.follow(bookGuy); }
 
 /* ---------- FINALE: the sparrow, in code ---------- */
 function sparrowCanvas() {

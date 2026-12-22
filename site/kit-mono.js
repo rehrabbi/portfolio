@@ -182,10 +182,11 @@
     // living sky: short streaks ride the same flow field, star halos turn and the cores breathe
     const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .7 + Math.random() * 1.5, lum: 190 + Math.random() * 65 | 0 });
     const flow = Array.from({ length: 340 }, () => spawn()), halos = stars.map(() => [0, 1, 2].map(k => ({ ring: .29 + k * .22, a: Math.random() * 6.3, v: (.008 + Math.random() * .012) * (k % 2 ? -1 : 1) })));
-    fx.lineCap = 'round'; let lastT = 0;
+    // on a phone the sky holds still while the hero flies into the lens, so the flight stays smooth
+    fx.lineCap = 'round'; let lastT = 0; const coarse = matchMedia('(pointer: coarse)').matches;
     function frame() {
       // slow drift reads the same at ~30fps, so every other display frame is skipped
-      const t = performance.now(); if (t - lastT < 30) return; lastT = t; fx.clearRect(0, 0, W, H * .86);
+      const t = performance.now(); if (t - lastT < 30 || (coarse && canvas.parentElement.id === 'lens')) return; lastT = t; fx.clearRect(0, 0, W, H * .86);
       for (const p of flow) {
         const [vx, vy] = field(p.x, p.y); p.x += vx * 4.4; p.y += vy * 4.4; p.pts.push(p.x, p.y); if (p.pts.length > 28) p.pts.splice(0, 2);
         if (++p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H * .84) { spawn(p); continue; }
@@ -214,11 +215,13 @@
   function glitchify(sel) { document.querySelectorAll(sel).forEach(el => el.dataset.text = el.textContent); }
 
   /* ---------- pill nav with a sliding highlight ---------- */
+  // a pinned section that has been scrolled past sits at the end of its spacer, so a jump goes to the spacer
+  const topOf = t => t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
   function pillNav(nav, lenis) {
     const blob = document.createElement('i'); blob.className = 'blob'; nav.prepend(blob);
     const links = [...nav.querySelectorAll('a')];
     const move = a => { blob.style.left = a.offsetLeft + 'px'; blob.style.width = a.offsetWidth + 'px'; };
-    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? (window.RB_JUMP = true, lenis.scrollTo(t, { offset: 0, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView(); } }); });
+    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? (window.RB_JUMP = true, lenis.scrollTo(topOf(t), { offset: 0, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView(); } }); });
     nav.addEventListener('mouseleave', () => { const on = nav.querySelector('a.on') || links[0]; move(on); });
     links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; const host = t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
       ScrollTrigger.create({ trigger: host, start: 'top 50%', end: 'bottom 50%', onToggle: s => { if (s.isActive) { links.forEach(l => l.classList.remove('on')); a.classList.add('on'); move(a); } } }); });
@@ -458,5 +461,5 @@
     }));
   }
 
-  window.RB = { CodeFigure, runWhenVisible, preloader, paintNight, velocitySplit, glitchify, pillNav, expandCard, kineticRail, curvedCarousel, worksRing, accordion, clamp };
+  window.RB = { topOf, CodeFigure, runWhenVisible, preloader, paintNight, velocitySplit, glitchify, pillNav, expandCard, kineticRail, curvedCarousel, worksRing, accordion, clamp };
 })();

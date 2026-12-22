@@ -239,6 +239,12 @@ scrollTo(0, 0);</script>
   .h-fig { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(60vw, 860px); height: max(46vh, calc(87vh - 1.42 * clamp(80px, 13.5vw, 250px))); z-index: 2; pointer-events: none; transform-origin: 50% 100%; }
   #heroFig, #heroGuy { position: absolute; inset: 0; width: 100%; height: 100%; }
   #home.on-guy { cursor: pointer; }
+  /* scrolling flies into his glasses. About waits right behind the hero. It sits one screen higher than usual, so the hero covers it until the lens fills the screen */
+  @media (prefers-reduced-motion: no-preference) { #home { z-index: 2; } #about { margin-top: -100vh; } .h-fig { transform-origin: 0 0; } }
+  /* in flight the picture, the rim and the scene are painted once and only scaled after that */
+  .flying .h-fig, .flying #rim, .flying #lens, .flying #lens .card { will-change: transform; }
+  #lens { position: absolute; left: 0; top: 0; margin: 0; width: 100%; height: 100%; z-index: 4; opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 0 0; }
+  #rim { position: absolute; left: 0; top: 0; z-index: 5; opacity: 0; pointer-events: none; transform-origin: 0 0; border-style: solid; border-color: #1d1e21; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 0 0 1px rgba(255,255,255,.1); }
   .h-left { position: absolute; left: calc(46px + 4vw); bottom: 9vh; z-index: 3; font-family: var(--mono); }
   .h-left .boot { font-size: 11px; line-height: 1.9; color: var(--dim); min-height: 0; }
   .h-left .alias { margin-top: 10px; font-size: 13px; color: var(--dim); display: flex; gap: 8px; align-items: center; }
@@ -585,6 +591,7 @@ scrollTo(0, 0);</script>
 <section id="home" data-file="hero.tsx">
   <div class="h-type"><span class="l1 rgb-v"><span>Jireh Rabbi</span></span><span class="l2"><span>Bernardo</span></span></div>
   <div class="h-fig"><canvas id="heroFig" aria-hidden="true"></canvas><canvas id="heroGuy" role="img" aria-label="A 3D cartoon of Jireh Rabbi with side parted hair, round glasses and a dark overshirt"></canvas></div>
+  <div class="rb-about" id="lens"></div><div id="rim" aria-hidden="true"></div>
   <div class="h-left"><div class="boot" id="boot"></div><div class="alias"><span class="p">$</span><span class="typed" id="aliasTyped"></span><span class="caret"></span></div><div class="est">CS · PUP Manila · est. 2023</div><a class="round" href="#about" aria-label="Scroll to about">↘</a></div>
   <div class="h-right"><p>I build business systems, automations and the web, and I don't stop at the first wall.</p><ul><li>Automation</li><li>Business systems</li><li>Full stack</li><li>Security</li><li>Machine learning</li></ul></div>
 </section>
@@ -722,7 +729,7 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.11.0"></script>
+<script src="kit-mono.js?v=0.16.0"></script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
@@ -843,8 +850,7 @@ if (!reduce) {
   if (!GUY.touch) {
     addEventListener('pointermove', e => { home.classList.toggle('on-guy', scrollY < innerHeight && heroGuy.reveal === 1 && !e.target.closest('a, button') && heroGuy.hit(e)); }, { passive: true });
   } else {
-    // no cursor on a phone: he looks around as you scroll away, and glances to the side now and then while you read
-    addEventListener('scroll', () => { const p = scrollY / innerHeight; if (p < 1.1 && !GUY.held) heroGuy.to = GUY.FRONT + (p < .02 ? 0 : Math.sin(p * Math.PI * 1.6) * GUY.FRONT); }, { passive: true });
+    // no cursor on a phone: he glances to the side now and then while you read
     let side = 1; setInterval(() => { if (scrollY > innerHeight * .02 || document.hidden || GUY.held) return; heroGuy.to = GUY.FRONT + side * GUY.FRONT * .6; side = -side; setTimeout(() => { if (scrollY < innerHeight * .02 && !GUY.held) heroGuy.rest(); }, 1300); }, 5200);
   }
   GUY.follow(heroGuy);
@@ -867,14 +873,52 @@ function heroIntro() {
     .to(heroFig, { p: 1, duration: 2.4, ease: 'power2.out', onComplete: heroRender }, '<')
     .to('.h-left, .h-right', { opacity: 1, y: 0, stagger: .1, duration: .8, onStart: boot }, '-=1.6');
 }
-gsap.timeline({ scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
+if (reduce) gsap.timeline({ scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
   .to('.h-type .l1', { yPercent: -40, ease: 'none' }, 0).to('.h-type .l2', { yPercent: -15, ease: 'none' }, 0)
   .to('.h-fig', { scale: 1.12, ease: 'none' }, 0);
 // every few seconds a scan passes down him and shows the code underneath, like a screen being read
-const heroScan = () => gsap.timeline({ repeat: -1, repeatDelay: 7 }).fromTo(heroGuy, { scan: -.1 }, { scan: 1.1, duration: 2.4, ease: 'power1.inOut' }).set(heroGuy, { scan: -1 });
+let heroLoop = null;
+const heroScan = () => heroLoop = gsap.timeline({ paused: heroGuy.hold, repeat: -1, repeatDelay: 7 }).fromTo(heroGuy, { scan: -.1 }, { scan: 1.1, duration: 2.4, ease: 'power1.inOut' }).set(heroGuy, { scan: -1 });
 
 /* ---------- ABOUT: reel style expanding card ---------- */
 RB.expandCard(document.getElementById('about'), { mark: true, lenis, figSrc: 'fig-profile.png', palette: c => c.lum > .55 ? '#ffffff' : c.lum > .26 ? '#f2f2f0' : '#7d8590', text: SOURCE });
+/* into his glasses: the hero holds still while the camera flies at his lens. The About scene really is inside it, moved there for the trip
+   and handed back the moment the lens is bigger than the screen */
+if (!reduce) {
+  const scene = document.getElementById('about'), lens = document.getElementById('lens'), rim = document.getElementById('rim'), fig = home.querySelector('.h-fig'), parts = [...scene.children], card = scene.querySelector('.card');
+  const LENS = { x: 741.7, y: 378.7, w: 137, h: 115 };   // the lens in the shared 1280 x 720 picture
+  const R = 10;   // the rim is laid out once at this size and only scaled after that, so the flight never lays the page out again
+  let g = null, q = 0, inside = false;
+  // the corners of his frames, as shares of the lens: rounder at the bottom than at the top
+  const CX = [.33, .33, .4, .4], CY = [.4, .4, .5, .5], round = (w, h, b = 0) => `${CX.map(c => c * w + b + 'px').join(' ')} / ${CY.map(c => c * h + b + 'px').join(' ')}`;
+  const move = v => { if (v === inside) return; inside = v; home.classList.toggle('flying', v); (v ? lens : scene).append(...parts); };
+  const measure = () => { g = null; if (!heroFig.rows) return; const { k, ox, oy } = heroGuy.place(), d = devicePixelRatio, W = home.offsetWidth, H = home.offsetHeight;
+    // offsetLeft leaves out the -50% that centres him
+    const fx = fig.offsetLeft - fig.offsetWidth / 2, fy = fig.offsetTop, w = LENS.w * k / d, h = LENS.h * k / d, x = fx + (ox + LENS.x * k) / d, y = fy + (oy + LENS.y * k) / d, S = 1.42 * Math.max(W / w, H / h);
+    const b = Math.max(1.5, .024 * w); Object.assign(rim.style, { width: `${(w + 2 * b) * R}px`, height: `${(h + 2 * b) * R}px`, borderWidth: `${b * R}px`, borderRadius: round(w * R, h * R, b * R) });
+    g = { W, H, fx, fy, w, h, x, y, S, b, px: (W / 2 - x * S) / (1 - S), py: (H / 2 - y * S) / (1 - S) }; };   // px, py: the point the camera flies at
+  const fly = () => {
+    if (!g) measure(); if (!g) return;
+    const { W, H, fx, fy, w, h, x, y, S, px, py } = g, cw = card.offsetWidth, ch = card.offsetHeight, e = clamp(0, 1, q / .92) ** 1.35, s = S ** e, cx = px + (x - px) * s, cy = py + (y - py) * s, lw = w * s, lh = h * s;
+    const away = q > .015; if (away !== heroGuy.hold) { heroGuy.hold = away; if (heroLoop) { if (away) { heroLoop.pause(); heroGuy.scan = -1; } else heroLoop.restart(); } }
+    home.style.visibility = q >= 1 ? 'hidden' : '';
+    fig.style.transform = `translate(${(px - fx) * (1 - s)}px, ${(py - fy) * (1 - s)}px) scale(${s})`;
+    // the scene starts small enough to be seen whole in the lens, stays in the middle of it, and grows a little faster than it
+    const z = Math.min(1, (H > W ? 1.2 : 1.5) * Math.max(lw / W, lh / H)), stay = 1 - z ** 3, at = (c, l, full) => clamp(Math.min(full, c + l / 2) - full * z, Math.max(0, c - l / 2), full / 2 + (c - full / 2) * stay - full * z / 2), sx = at(cx, lw, W), sy = at(cy, lh, H), show = clamp(0, 1, (q - .1) / .22);
+    gsap.set(lens, { x: sx, y: sy, scale: z, autoAlpha: show });
+    // the card always fits in the lens, and stays inside it until the lens is big enough for the scene to settle in its own place
+    const c = Math.min(1, .84 * lh / (z * ch), .84 * lw / (z * cw)), keep = (mid, l, size, scr) => { const off = scr - mid, m = Math.max(0, .46 * l - size * z * c / 2); return (clamp(-m, m, off) - off) / z; };
+    card.style.scale = c < 1 ? c : ''; card.style.translate = q < 1 ? `${keep(cx, lw, cw, sx + W * z / 2)}px ${keep(cy, lh, ch, sy + H * z / 2)}px` : '';
+    lens.style.clipPath = q > .93 ? 'none' : `inset(${(cy - lh / 2 - sy) / z}px ${W - (cx + lw / 2 - sx) / z}px ${H - (cy + lh / 2 - sy) / z}px ${(cx - lw / 2 - sx) / z}px round ${round(lw / z, lh / z)})`;
+    rim.style.transform = `translate(${cx - lw / 2 - g.b * s}px, ${cy - lh / 2 - g.b * s}px) scale(${s / R})`; rim.style.opacity = q > .93 ? 0 : clamp(0, 1, (q - .22) / .2);
+  };
+  gsap.timeline({ scrollTrigger: { trigger: home, start: 'top top', end: '+=130%', pin: true, scrub: true, refreshPriority: 1, onUpdate: t => { q = t.progress; move(q > .002 && q < 1); fly(); }, onRefresh: t => { q = t.progress; measure(); move(q > .002 && q < 1); fly(); } } })
+    .to('.h-type .l1', { yPercent: -60, opacity: 0, ease: 'none', duration: .4 }, 0).to('.h-type .l2', { yPercent: -30, opacity: 0, ease: 'none', duration: .4 }, 0)
+    .fromTo('.h-left > *, .h-right > *', { opacity: 1, y: 0 }, { opacity: 0, y: 24, ease: 'none', duration: .2, immediateRender: false }, 0).to({}, { duration: .6 }, .4);
+  // scrolling back up fast from deep in About: the card is still shrinking after the scroll has stopped
+  new ResizeObserver(() => { if (inside) fly(); }).observe(card);
+  heroImg.addEventListener('load', () => { measure(); fly(); });
+}
 /* he is stuck for a moment, then looks up at the key and gets it: the problem, the wall and the idea */
 const about = document.getElementById('about'), aboutCv = document.getElementById('aboutGuy'), aboutKey = about.querySelector('.rbwrap');
 const aboutGuy = new GUY.Guy(aboutCv, { act: 'idea', place: () => { const k = aboutCv.width / 520; return { k, ox: -380 * k, oy: -100 * k }; } });
@@ -1108,7 +1152,7 @@ RB.accordion(document.getElementById('acc'));
   btn.addEventListener('click', () => set(!open));
   list.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); set(false);
     const t = document.querySelector(a.getAttribute('href')); if (!t) return;
-    requestAnimationFrame(() => lenis ? (window.RB_JUMP = true, lenis.scrollTo(t, { offset: 0, duration: reduce ? 0 : 1.1, easing: x => 1 - Math.pow(1 - x, 3), force: true, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); });
+    requestAnimationFrame(() => lenis ? (window.RB_JUMP = true, lenis.scrollTo(RB.topOf(t), { offset: 0, duration: reduce ? 0 : 1.1, easing: x => 1 - Math.pow(1 - x, 3), force: true, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); });
   addEventListener('keydown', e => { if (!open) return; if (e.key === 'Escape') { set(false); btn.focus(); }
     if (e.key === 'Tab') { const f = [btn, ...sheet.querySelectorAll('a')], i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
   matchMedia('(min-width: 1101px)').addEventListener('change', m => { if (m.matches) set(false); });

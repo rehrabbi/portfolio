@@ -9,7 +9,7 @@
 
 Personal portfolio website of Jireh Rabbi R. Bernardo (rabbyte), Computer Science student at the Polytechnic University of the Philippines and developer working across security, full stack web, data systems and machine learning.
 
-The site is a scroll told story. Each project is a loop of a real problem, the wall that stopped progress, the moment of stepping away, and the breakthrough. The look borrows from a code editor, and the owner appears as a 3D character who compiles from code characters, follows the cursor and waves goodbye at the end.
+The site is a scroll told story. Each project is a loop of a real problem, the wall that stopped progress, the moment of stepping away, and the breakthrough. The look borrows from a code editor, and the owner appears as a 3D character who compiles from code characters, follows the cursor, gets an idea and waves goodbye at the end.
 
 > **Status** Preview. The chosen design, pure black and white with the block cursor logo, is live on Vercel as a static site while real copy and screenshots replace the sample content. It is hidden from search engines until launch. See [docs/design](docs/design) for the direction and [CHANGELOG.md](CHANGELOG.md) for progress.
 

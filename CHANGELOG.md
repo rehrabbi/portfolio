@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-22
+
+### Added
+
+- The 3D character in the about section. He steps into the spotlight under the r key, puzzles over it, then looks up and smiles as the key flares. Clicking or tapping him or the key plays it again. With reduced motion he is one still picture
+
+### Changed
+
+- The r key now lands above him, with its legend beside it on wide screens and under it on phones
+
+### Fixed
+
+- The top line of the about section no longer hides under the menu bar on small phones and short windows
+
 ## [0.10.0] - 2026-12-22
 
 ### Added

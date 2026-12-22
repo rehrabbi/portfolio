@@ -245,7 +245,7 @@
   }
 
   function expandMark(section, lenis) {
-    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek');
+    const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek'), guy = card.querySelector('.guy');
     paintNight(section.querySelector('canvas.night'));
     if (peek) peekTerminal(peek.querySelector('.term'));
     // the dash starts just past the path's start, so the round caps don't show as dots before the stroke draws
@@ -312,13 +312,16 @@
       .to(legend, { opacity: 1, duration: .5 }, s + 1)
       .from(legend.children, { y: 16, stagger: .15, duration: .55 }, s + 1)
       .to(meta, { opacity: 1, duration: .7 }, s + 1.7);
+    // the character steps into the light under the key, then the page is told to start his action
+    if (guy) reveal.fromTo(guy, { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: .9, ease: 'power3.out' }, s - .15)
+      .call(() => { if (!reveal.reversed()) section.dispatchEvent(new Event('rb:lit')); }, null, s + .8);
     let full = false, seen = false;
     gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=180%', scrub: 1, pin: true }, onUpdate() {
         const now = this.time() >= 1.1; if (now === full) return; full = now;
         if (full) {
           if (!seen && lenis && !window.RB_JUMP) { seen = locked = true; lenis.stop(); document.documentElement.style.overflow = 'hidden'; } else seen = true;
           reveal.timeScale(1).play();
-        } else reveal.timeScale(2.5).reverse();
+        } else { reveal.timeScale(2.5).reverse(); section.dispatchEvent(new Event('rb:dark')); }
       } })
       .fromTo(section.querySelectorAll('canvas.night'), { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0)
       .to(card, { width: '100vw', height: '100vh', borderRadius: 0, duration: .9, ease: 'power2.inOut' }, .25)

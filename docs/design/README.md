@@ -29,7 +29,7 @@ The site ends on the owner's own line, "a sparrow rests because the sky has alwa
 - **Colour** pure black and white (`#0a0a0a` and `#f2f2f0`) with greys, trialled in build C mono. Orange is retired. Accent candidates kept for comparison in [logo/colours.html](logo/colours.html).
 - **Logo** a terminal block cursor with a lowercase r cut out of it, sitting on a grey underline: the cursor is still writing, the r is Rabbi, the line is built one byte at a time. It is both the mark and the favicon. `{rb}` was the first choice and is kept in the explorations. Bird marks were rejected. Explorations are in [logo/](logo).
 - **Portrait** the character's front pose, redrawn from code characters that compile into place when the page opens.
-- **Character** a 3D cartoon of the owner in the hero, about and contact sections. Four short clips (head turn, wink, wave, idea) are cut out and exported as greyscale stills in `site/guy`, and `site/guy.js` picks the still to show. All clips share one 1280 x 720 frame, so the body stays in place when he moves from one to another.
+- **Character** a 3D cartoon of the owner in the hero, about, work and contact sections. Five short clips (head turn, wink, wave, idea, typing) are cut out and exported as greyscale stills in `site/guy`, and `site/guy.js` picks the still to show. All clips share one 1280 x 720 frame, so the body stays in place when he moves from one to another. Looking up and down has no clip: the script slides his features inside his head. The laptop is one still drawn over every pose.
 
 ## Motion principles
 

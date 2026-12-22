@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-22
+
+### Added
+
+- The 3D character in the stack section. He stands behind the moving strip, raises his palm and throws a cube that bursts into the tools table. Each face of the cube is one category with its real icons. Click, and the tools on screen fly up into his hand and he throws them again. With reduced motion he stands still and the table is simply there
+
 ## [0.13.0] - 2026-12-22
 
 ### Added

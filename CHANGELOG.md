@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-28
+
+### Added
+
+- A robots.txt and a sitemap, so search engines can find the page
+- Structured data that says who the site is about, with links to GitHub, LinkedIn and Instagram
+
+### Changed
+
+- Search engines may now list the site. It was kept out of search while the copy was sample text, and that copy is long gone
+- The page title and description say what I do, not only my name
+- The name in the hero is the main heading of the page. It looks the same
+
 ## [0.16.1] - 2026-12-23
 
 ### Fixed

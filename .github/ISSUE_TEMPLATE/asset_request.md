@@ -25,4 +25,4 @@ assignees: ''
 
 **Source**
 
-<!-- Generated, photographed, or drawn. Keep prompts and settings with the asset for reproducibility. -->
+<!-- Where it comes from, and its license if it isn't my own work. -->

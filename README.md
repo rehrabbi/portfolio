@@ -1,17 +1,14 @@
 # rabbyte · Portfolio
 
-![Status](https://img.shields.io/badge/status-preview-f2f2f0?labelColor=0a0a0a)
-![Visibility](https://img.shields.io/badge/visibility-private-0a0b0d)
-![Hosting](https://img.shields.io/badge/hosting-Vercel-000000?logo=vercel&logoColor=white)
-![Motion](https://img.shields.io/badge/motion-GSAP%20%2B%20Lenis-0a0a0a)
-![Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
-![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
+[![Checks](https://github.com/rehrabbi/portfolio/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/rehrabbi/portfolio/actions/workflows/checks.yml)
+[![Release](https://img.shields.io/github/v/release/rehrabbi/portfolio)](https://github.com/rehrabbi/portfolio/releases)
+[![Live site](https://img.shields.io/badge/live-rabbyte--dev.vercel.app-0a0a0a)](https://rabbyte-dev.vercel.app)
+
+[![The portfolio's opening screen](site/og-image.jpg)](https://rabbyte-dev.vercel.app)
 
 Personal portfolio website of Jireh Rabbi R. Bernardo (rabbyte), Computer Science student at the Polytechnic University of the Philippines and developer working across security, full stack web, data systems and machine learning.
 
 The site is a scroll told story. Each project is a loop of a real problem, the wall that stopped progress, the moment of stepping away, and the breakthrough. The look borrows from a code editor, and the owner appears as a 3D character who compiles from code characters, follows the cursor, gets an idea, walks along the timeline and waves goodbye at the end.
-
-> **Status** Preview. The chosen design, pure black and white with the block cursor logo, is live on Vercel as a static site while real copy and screenshots replace the sample content. It is hidden from search engines until launch. See [docs/design](docs/design) for the direction and [CHANGELOG.md](CHANGELOG.md) for progress.
 
 **Contents** [Goals](#goals) · [Story](#story) · [Design](#design) · [Technology](#technology) · [Repository layout](#repository-layout) · [Branches and deployment](#branches-and-deployment) · [Running locally](#running-locally) · [License](#license)
 
@@ -42,7 +39,6 @@ Full breakdown in [docs/design/README.md](docs/design/README.md).
 | Type | Instrument Serif and JetBrains Mono |
 | Colour | Pure black and white, `#0a0a0a` and `#f2f2f0` |
 | Logo | A terminal block cursor with a lowercase r cut out of it |
-| Prototypes | [design/prototypes](design/prototypes), every iteration from first sketch to the chosen build |
 
 ## Technology
 
@@ -53,15 +49,16 @@ The live site is a static page in [`site/`](site), plain HTML and CSS with GSAP 
 ```
 .
 ├── .github/              Issue and pull request templates
-├── design/
-│   └── prototypes/       Throwaway scroll prototypes, v1 to v5
 ├── docs/
 │   ├── decisions/        Architecture decision records
-│   └── design/           Story, look, motion and art direction notes
+│   └── design/           Story, look and motion notes
+├── scripts/              The site file check that runs on every pull request
 ├── site/                 The live static site served by Vercel
 ├── vercel.json           Vercel output folder and headers
 ├── CHANGELOG.md          Notable changes per release
 ├── CONTRIBUTING.md       Branching, commit and review workflow
+├── LICENSE
+├── SECURITY.md           How to report a problem
 └── README.md
 ```
 
@@ -81,8 +78,12 @@ Full workflow in [CONTRIBUTING.md](CONTRIBUTING.md). The reasoning is in [ADR 00
 python3 -m http.server 8080 --directory site
 ```
 
-Then visit `http://localhost:8080`. The prototypes are served the same way from `design/prototypes`.
+Then visit `http://localhost:8080`. To check that every script parses and every file the site uses exists:
+
+```bash
+node scripts/check-site.mjs
+```
 
 ## License
 
-Copyright © 2026 Jireh Rabbi R. Bernardo. All rights reserved. The source code, writing, photographs and artwork in this repository may not be copied, reused or redistributed without written permission.
+The repository is public to read and review. Copyright © 2026 Jireh Rabbi R. Bernardo. All rights reserved. The source code, writing, photographs and artwork in this repository may not be copied, reused or redistributed without written permission. See [LICENSE](LICENSE). To report a security problem, see [SECURITY.md](SECURITY.md).

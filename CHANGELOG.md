@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- A check on every pull request that each script parses and every file the site uses exists, and a scan for committed secrets
+- A license file, a security policy and monthly updates for the workflow actions
+
+### Changed
+
+- The repository is public. The README and design notes describe the site as it is now
+
 ## [0.16.2] - 2026-12-28
 
 ### Added

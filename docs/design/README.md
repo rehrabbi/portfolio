@@ -1,6 +1,6 @@
 # Design
 
-Working notes for the portfolio's story, look and motion. This file records what has been decided so far and what is still open. It will become the full design specification once the open questions are settled.
+Working notes for the portfolio's story, look and motion. This file records what was decided and why it looks and moves the way it does.
 
 ## The story
 
@@ -39,22 +39,4 @@ The site ends on the owner's own line, "a sparrow rests because the sky has alwa
 - Small details move too. Buttons pull toward the cursor, links draw their underline, tags decode like a terminal, rows and pieces lift on hover.
 - Everything must still read with reduced motion turned on.
 
-## Art direction history
-
-Four styles were sampled on the same scene before the dark editor direction was chosen.
-
-| Cinematic | Collage | Surreal render | Duotone |
-|---|---|---|---|
-| ![Cinematic](art-direction/a-cinematic.jpg) | ![Collage](art-direction/b-collage.jpg) | ![Render](art-direction/c-render.jpg) | ![Duotone](art-direction/d-duotone.jpg) |
-
-Portrait treatments tested on the owner's profile photo.
-
-![Portrait treatments](art-direction/cutout-test.jpg)
-
-## Open questions
-
-- Which projects make the final cut, and in what order.
-- Real material for each wall (screenshots, error output, commit history) and company approval for APC Inventory.
-- More source photos so the code portrait can appear in the gym, guitar, chess and reading scenes.
-- Framework for the production build.
-- The ending's final form and the contact details to show.
+Four styles were sampled on the same scene before the dark editor direction was chosen: cinematic, collage, surreal render and duotone. The reasons are in [ADR 0002](../decisions/0002-dark-editor-direction.md).

@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.18.1] - 2027-01-02
+
+### Fixed
+
+- His head now follows the pointer smoothly in every direction. The code that blends between the head pictures failed to start, so he snapped from one picture to the next. Looking up and looking down now also take the same time
+- He stands in the middle of the light in the about section at every window size. On some sizes he moved 230 pixels to the right as soon as the mouse moved
+
 ## [0.18.0] - 2027-01-02
 
 ### Added

@@ -255,12 +255,12 @@
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
     const blk = wrap.querySelector('.blk');
     gsap.set(beam, { opacity: 0 });
-    // the mark arrives as a key: the keyboard types rabbyte, R lights up, the rest fall away and R flies to centre stage
+    // the mark arrives as a key: a keyboard appears, only R is pressed, it lights up, the rest fall away and R flies to centre stage
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let kb = null, fly = null, rKey = null, others = [];
     if (!still) {
       kb = document.createElement('div'); kb.className = 'kb'; kb.setAttribute('aria-hidden', 'true');
-      kb.innerHTML = '<div class="kb-out"><b></b></div>' + ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
+      kb.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
       fly = document.createElement('div'); fly.className = 'kb-fly'; fly.setAttribute('aria-hidden', 'true'); fly.textContent = 'r';
       card.insertBefore(kb, wrap); card.insertBefore(fly, wrap);
       rKey = kb.querySelector('[data-k="r"]'); others = [...kb.querySelectorAll('i')].filter(k => k !== rKey);
@@ -271,45 +271,35 @@
     let locked = false;
     const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
     const reveal = gsap.timeline({ paused: true, onComplete: unlock });
-    // r a b b y t e, one key at a time, with the word appearing above the keys
-    const typed = gsap.timeline();
-    if (kb) {
-      const W = 'rabbyte', out = kb.querySelector('.kb-out b'), gap = .22, pos = { n: 0 };
-      [...W].forEach((c, i) => {
-        const k = kb.querySelector(`[data-k="${c}"]`), at0 = .22 + i * gap;
-        typed.to(k, { scale: .86, y: 3, backgroundColor: '#3a3d44', color: '#ffffff', duration: .07, ease: 'power2.in' }, at0)
-          .to(k, { scale: 1, y: 0, backgroundColor: '#121316', color: '#8b9099', duration: .14, ease: 'power2.out' }, at0 + .07);
-      });
-      typed.fromTo(pos, { n: 0 }, { n: W.length, duration: W.length * gap, ease: 'none', onUpdate: () => { out.textContent = W.slice(0, Math.floor(pos.n + 1e-6)); } }, 0);
-    }
     let o = 0;
+    const PRESS = .95, GO = PRESS + .8;   // seconds: R goes down, R takes off
     if (kb) {
       const box = () => { const r = rel(blk), k = rel(rKey); return { r, k }; };
       let B = null; const at = () => (B = B || box());
       reveal.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: .3 }, 0)
         .fromTo(kb.querySelectorAll('i'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
-        .add(typed, .58)
-        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, 2.32)
-        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, 2.32)
-        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, 2.75)
-        .to(kb.querySelector('.kb-out'), { opacity: 0, y: -14, duration: .35, ease: 'power2.in' }, 2.75)
-        .set(rKey, { opacity: 0 }, 2.85)
+        // one press, held for a moment, and R lights up as it comes back
+        .to(rKey, { scale: .82, y: 5, backgroundColor: '#3a3d44', color: '#ffffff', duration: .12, ease: 'power2.in' }, PRESS)
+        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, PRESS + .24)
+        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, PRESS + .24)
+        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, GO - .1)
+        .set(rKey, { opacity: 0 }, GO)
         .fromTo(fly, { opacity: 1, left: () => at().k.x, top: () => at().k.y, width: () => at().k.w, height: () => at().k.h, borderRadius: 10, fontSize: () => at().k.h * .42 },
-          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, 2.85)
-        .set(blk, { scaleY: 1 }, 3.85)
-        .set(wrap, { opacity: 1 }, 3.85)
-        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, 3.87)
-        .set(fly, { opacity: 0 }, 4.2);
+          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, GO)
+        .set(blk, { scaleY: 1 }, GO + 1)
+        .set(wrap, { opacity: 1 }, GO + 1)
+        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, GO + 1.02)
+        .set(fly, { opacity: 0 }, GO + 1.35);
       // remeasure on the next play if the window changed size while the scene was closed
       addEventListener('resize', () => { if (reveal.progress() === 0) { B = null; reveal.invalidate(); } });
-      o = 3.55;
+      o = GO + .7;
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, o);
     } else {
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, 0)
         .to(wrap, { opacity: 1, duration: .2 }, .35)
         .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35);
     }
-    const s = kb ? 3.95 : .9;
+    const s = kb ? GO + 1.1 : .9;
     reveal.to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, s)
       .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, s + .6)
       .to(legend, { opacity: 1, duration: .5 }, s + 1)

@@ -93,9 +93,9 @@ scrollTo(0, 0);</script>
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Crect x='6' y='4' width='36' height='52' rx='5' fill='%23e9cfc2'/%3E%3Cpath d='M18 46 V24 M18 31 C18 26 22 23 30 24' fill='none' stroke='%2338354f' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='36' height='3.5' rx='1.75' fill='%23b79bb8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="sky.css?v=0.17.0">
-<link rel="stylesheet" href="kit-mono.css?v=0.17.0">
-<link rel="stylesheet" href="cases.css?v=0.17.0">
+<link rel="stylesheet" href="sky.css?v=0.18.0">
+<link rel="stylesheet" href="kit-mono.css?v=0.18.0">
+<link rel="stylesheet" href="cases.css?v=0.18.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -213,7 +213,7 @@ scrollTo(0, 0);</script>
 
   /* ---------- FINALE ---------- */
   #finale { height: 100vh; overflow: hidden; margin-left: -46px; width: calc(100% + 46px); }
-  #figBird { position: absolute; inset: 44px 0 26px 92px; width: calc(100% - 92px); height: calc(100% - 70px); }
+  #figBird, #finBird { position: absolute; inset: 44px 0 26px 92px; width: calc(100% - 92px); height: calc(100% - 70px); }
   .fin-top { position: absolute; left: calc(46px + 6vw); top: 14vh; z-index: 3; font-family: var(--serif); font-size: clamp(30px, 3.2vw, 52px); line-height: 1.08; max-width: 18ch; }
   .fin-top span { display: block; opacity: 0; }
   .commit { position: absolute; left: calc(46px + 6vw); bottom: 12vh; z-index: 3; width: min(640px, 80vw); }
@@ -251,7 +251,7 @@ scrollTo(0, 0);</script>
     #books .win { min-width: 0; max-width: 100%; }
     .hero-r { position: absolute; inset: 44px 0 26px; opacity: .45; }
     .reveal { grid-template-columns: 1fr; }
-    .book { height: 38vh; } #figBird { left: 0; width: 100%; } #books, #finale { margin-left: 0; width: 100%; } #books { padding-left: 5vw; } .fin-top, .commit { left: 6vw; }
+    .book { height: 38vh; } #figBird, #finBird { left: 0; width: 100%; } #books, #finale { margin-left: 0; width: 100%; } #books { padding-left: 5vw; } .fin-top, .commit { left: 6vw; }
     /* he takes the place of the file list, which repeats the chapters */
     #books { --him: clamp(150px, 25vh, 260px); align-content: center; gap: 2vh; } #books .ls { display: none; } .books-l h2 { margin-bottom: 0; }
   }
@@ -620,12 +620,13 @@ scrollTo(0, 0);</script>
   <div class="brand"><svg class="cmark " viewBox="0 0 48 64" fill="none"><rect class="blk" x="6" y="4" width="36" height="52" rx="5" fill="currentColor"/><path class="r" d="M18 46 V24 M18 31 C18 26 22 23 30 24" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><rect class="under" x="6" y="60" width="36" height="3.5" rx="1.75" fill="#8c8c8c"/></svg><span class="word"><span>rabbyte<br>jireh rabbi</span></span></div>
   <div class="tabs"><div class="tab on"><i class="ext"></i><span class="name" id="tabName">hero.tsx</span></div></div>
   <nav class="rb-nav in-bar" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-  <div class="socials"><a href="https://github.com/rehrabbi" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a><a href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">IN</a><a href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">IG</a></div>
+  <div class="socials"><button type="button" class="paw" data-pets hidden aria-pressed="false" aria-label="Keep the cat and the sparrow still" title="Keep the cat and the sparrow still"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="13" rx="4.2" ry="3.5"/><ellipse cx="4.4" cy="9" rx="1.7" ry="2.2"/><ellipse cx="8" cy="5.4" rx="1.7" ry="2.3"/><ellipse cx="12" cy="5.4" rx="1.7" ry="2.3"/><ellipse cx="15.6" cy="9" rx="1.7" ry="2.2"/></svg></button><a href="https://github.com/rehrabbi" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a><a href="https://www.linkedin.com/in/jireh-rabbi-bernardo-a87456296/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">IN</a><a href="https://www.instagram.com/rabbyte.py/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">IG</a></div>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-t">menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 <div class="msheet" id="menu" role="dialog" aria-modal="true" aria-label="Sections" hidden>
   <div class="ms-h"><span>~/rabbyte</span><span class="ms-path">ls -1</span></div>
   <nav class="ms-list" id="menuList" aria-label="Sections"></nav>
+  <button type="button" class="ms-paw" data-pets hidden aria-pressed="false" aria-label="Keep the cat and the sparrow still"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="13" rx="4.2" ry="3.5"/><ellipse cx="4.4" cy="9" rx="1.7" ry="2.2"/><ellipse cx="8" cy="5.4" rx="1.7" ry="2.3"/><ellipse cx="12" cy="5.4" rx="1.7" ry="2.3"/><ellipse cx="15.6" cy="9" rx="1.7" ry="2.2"/></svg><span>cat and sparrow</span></button>
   <div class="ms-foot" id="menuFoot"></div>
 </div>
 <div class="gutter" id="gutter"></div>
@@ -753,7 +754,7 @@ scrollTo(0, 0);</script>
 
 <!-- ================= FINALE ================= -->
 <section id="finale" data-file="COMMIT_EDITMSG">
-  <canvas id="figBird"></canvas>
+  <canvas id="figBird"></canvas><canvas id="finBird" aria-hidden="true"></canvas>
   <div class="fin-top"><span id="ft1">Every line from every project.</span><span id="ft2" style="color:var(--amp);font-style:italic">It was one picture all along.</span></div>
   <div class="win commit"><div class="win-h"><span><b>zsh</b> · git commit</span><span>main</span></div>
     <div class="body"><span class="p">$</span> git commit -m "<span class="msg" id="commitMsg"></span>"<span class="caret"></span><div class="out" id="commitOut">[main 1a2b3c] 1 file changed, 0 regrets</div></div>
@@ -775,11 +776,12 @@ scrollTo(0, 0);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="kit-mono.js?v=0.17.0"></script>
+<script src="kit-mono.js?v=0.18.0"></script>
 <script src="stories.js?v=0.9.0"></script>
 <script src="cases.js?v=0.9.0"></script>
 <script src="stack-icons.js?v=0.9.0"></script>
-<script src="guy.js?v=0.17.0"></script>
+<script src="guy.js?v=0.18.0"></script>
+<script src="pets.js?v=0.18.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
@@ -824,7 +826,7 @@ class CodeFigure {
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
       const i = (y * cols + x) * 4; if (d[i + 3] < 110) continue;
       const lum = (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255;
-      this.cells.push({ x, y, lum, ch: this.text[k++ % this.text.length], d: Math.random() * .55, ox: Math.random(), oy: Math.random(), jit: Math.random() });
+      this.cells.push({ x, y, lum, rgb: [d[i], d[i + 1], d[i + 2]], ch: this.text[k++ % this.text.length], d: Math.random() * .55, ox: Math.random(), oy: Math.random(), jit: Math.random() });
     }
     this.layout(); return this;
   }
@@ -848,19 +850,22 @@ class CodeFigure {
     const scanRow = this.scan * this.rows, band = Math.max(2.5, this.rows * .045);
     const ring = this.rip ? ripAge * .55 * dpr : -1, ringW = 38 * dpr, ringF = this.rip ? 1 - ripAge / 1100 : 0;
     for (const c of this.cells) {
+      // line: only the rows below it are written yet, and the newest ones are still finding their letter
+      const fresh = this.line === undefined ? 1 : (c.y - this.line) / 7 - c.jit * .5; if (fresh <= 0) continue;
       const t = clamp(0, 1, (p - c.d) / .45), e = 1 - Math.pow(1 - t, 3);
       let tx = this.offX + c.x * cw, ty = this.offY + c.y * ch;
       const sx = (c.ox - .5) * W * 1.4 * this.spread + W / 2, sy = (c.oy - .5) * H * 1.4 * this.spread + H / 2;
       let x = sx + (tx - sx) * e, y = sy + (ty - sy) * e, glyph = c.ch;
       if (t < 1 && (this.frame + c.jit * 10 | 0) % 4 === 0) c.tmp = GLYPHS[Math.random() * GLYPHS.length | 0];
       if (t < 1) glyph = c.tmp || glyph;
+      if (fresh < 1) { if ((this.frame + c.jit * 10 | 0) % 3 === 0) c.tmp = GLYPHS[Math.random() * GLYPHS.length | 0]; glyph = c.tmp || glyph; x += Math.sin(c.jit * 40) * (1 - fresh) * ch * 1.5; y -= (1 - fresh) * ch * c.ox * 2.4; }
       const dx = x - mx, dy = y - my, dist = Math.hypot(dx, dy);
       if (dist < rad) { const f = (1 - dist / rad); x += dx / (dist || 1) * f * 26 * devicePixelRatio; y += dy / (dist || 1) * f * 26 * devicePixelRatio; if (Math.random() < .3) glyph = GLYPHS[Math.random() * GLYPHS.length | 0]; }
       let lit = 0;
       if (scanning && t >= 1) { const g = 1 - Math.abs(c.y - scanRow) / band; if (g > 0) { lit = g; x += Math.sin(c.y * 1.9 + this.frame * .35) * g * cw * 1.6; if (g > .6 && Math.random() < .25) glyph = GLYPHS[Math.random() * GLYPHS.length | 0]; } }
       if (ring > 0) { const rx = tx - this.rip.x, ry = ty - this.rip.y, rd = Math.hypot(rx, ry), g = 1 - Math.abs(rd - ring) / ringW;
         if (g > 0) { const f = g * ringF; x += rx / (rd || 1) * f * 18 * dpr; y += ry / (rd || 1) * f * 18 * dpr; lit = Math.max(lit, f); if (Math.random() < f * .5) glyph = GLYPHS[Math.random() * GLYPHS.length | 0]; } }
-      ctx.globalAlpha = Math.min(1, .18 + .82 * e + lit * .5); ctx.fillStyle = lit > .35 ? '#9a6048' : (c.col || (c.col = this.color(c))); ctx.fillText(glyph, x, y);
+      ctx.globalAlpha = Math.min(1, .18 + .82 * e + lit * .5) * Math.min(1, fresh * 1.6); ctx.fillStyle = lit > .35 ? '#9a6048' : (c.col || (c.col = this.color(c))); ctx.fillText(glyph, x, y);
     }
     ctx.globalAlpha = 1;
     // a hairline marks the scan, only as wide as the figure
@@ -915,6 +920,7 @@ async function boot() {
 gsap.set('.h-type .l1 span, .h-type .l2 span', { yPercent: 110 });
 gsap.set('.h-left, .h-right', { opacity: 0, y: 20 });
 function heroIntro() {
+  setTimeout(PETS.start, reduce ? 300 : 1800);
   gsap.timeline()
     .to('.h-type .l1 span', { yPercent: 0, duration: 1.1, ease: 'expo.out' })
     .to('.h-type .l2 span', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<.12')
@@ -1357,29 +1363,56 @@ const openAt = n => { reading.aim = n; reading.busy = performance.now() + 1100; 
 books.addEventListener('click', e => { if (e.target.closest('a, button')) return; const r = lsRows.indexOf(e.target.closest('.row')); openAt(r >= 0 ? r : reading.aim < PAGES.length ? reading.aim + 1 : 0); });
 if (!reduce) { new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); GUY.load('look'); GUY.load('page'); } }, { rootMargin: '150% 0px' }).observe(books); GUY.follow(bookGuy); }
 
-/* ---------- FINALE: the sparrow, in code ---------- */
-function sparrowCanvas() {
-  const c = document.createElement('canvas'); c.width = 440; c.height = 340; const g = c.getContext('2d'); g.scale(2, 2); g.fillStyle = '#fff';
-  g.beginPath(); g.ellipse(100, 92, 58, 34, -.32, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(150, 58, 25, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.moveTo(170, 50); g.lineTo(194, 60); g.lineTo(170, 66); g.fill();
-  g.beginPath(); g.moveTo(56, 100); g.lineTo(6, 128); g.lineTo(18, 140); g.lineTo(66, 114); g.fill();
-  g.fillRect(96, 120, 4, 26); g.fillRect(114, 118, 4, 28); g.fillRect(30, 146, 180, 5);
-  g.fillStyle = '#888'; g.beginPath(); g.ellipse(92, 84, 46, 20, -.5, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#000'; g.beginPath(); g.arc(156, 54, 3.5, 0, Math.PI * 2); g.fill();
-  return c;
+/* ---------- FINALE: the sparrow flies in, lands on a branch, and turns into the words ---------- */
+// the picture the words are made from: the last frame of the landing, on its branch. Feet stand at FEET
+const FEET = { x: 330, y: 372, w: 640, h: 430 }, LANDED = PETS.CLIPS.big.n - 1;
+function branch(g) {
+  g.lineCap = 'round'; g.strokeStyle = '#6a5468'; g.lineWidth = 13; g.beginPath(); g.moveTo(636, 388); g.quadraticCurveTo(420, 366, 24, 384); g.stroke();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(150, 378); g.quadraticCurveTo(112, 352, 74, 346); g.stroke();
+  g.fillStyle = '#6f8a76'; for (const [x, y, a] of [[66, 338, -.5], [92, 334, .7], [40, 372, -.2], [560, 364, -.5], [590, 396, .5]]) { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(0, 0, 21, 9, 0, 0, 7); g.fill(); g.restore(); }
 }
-const birdFig = new CodeFigure(document.getElementById('figBird'), { cols: 136, text: 'a sparrow rests because the sky has always been faithful ', palette: c => c.lum > .8 ? '#4b4668' : c.lum > .3 ? '#7a5577' : '#f3e5d6', spread: 1.1 });
-birdFig.load(sparrowCanvas());
-const _layout = birdFig.layout.bind(birdFig); birdFig.layout = function () { _layout(); this.ch *= .74; this.cw = this.ch * this.aspect; this.offX = this.cv.width * .6 - this.cw * this.cols / 2; this.offY = (this.cv.height - this.ch * this.rows) / 2 - this.cv.height * .04; };
-birdFig.layout();
-runWhenVisible(document.getElementById('finale'), () => birdFig.draw());
+const figBird = document.getElementById('figBird'), finBird = document.getElementById('finBird'), finale = document.getElementById('finale');
+// each letter keeps the colour of its feather, darkened until it reads on the evening sky
+const birdFig = new CodeFigure(figBird, { cols: 136, text: 'a sparrow rests because the sky has always been faithful ', palette: c => { const [r, g, b] = c.rgb, l = Math.max(.04, c.lum), k = Math.min(1, (.07 + .3 * l) / l); return `rgb(${r * k | 0} ${g * k | 0} ${b * k | 0})`; } });
+const _layout = birdFig.layout.bind(birdFig); birdFig.layout = function () { _layout(); this.ch *= .74; this.cw = this.ch * this.aspect; this.offX = this.cv.width * .6 - this.cw * this.cols / 2; this.offY = (this.cv.height - this.ch * this.rows) / 2 - this.cv.height * .04; finBird.width = figBird.width; finBird.height = figBird.height; };
+birdFig.p = 1; birdFig.line = reduce ? -12 : 999;
+// the words come from one small picture of the landed bird, so they never wait for the clips
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); PETS.load('bigfly'); PETS.load('big'); const im = new Image(); im.src = 'pets/perch.webp?v=1'; im.decode().then(() => { birdFig.load(im); birdFig.idle = false; }, () => {}); }, { rootMargin: '300% 0px' }).observe(finale);
+/* fin.s is how far the scene has played. The real sparrow is drawn with exactly the same size and place as its letters */
+const fin = { s: 0, from: null, t0: 0, last: -1 }, span = (a, b, v) => clamp(0, 1, (v - a) / (b - a)), FLY = .2, LAND = .33, WORDS = [.4, .6];
+function drawSparrow() {
+  const g = finBird.getContext('2d'), W = finBird.width, H = finBird.height, f = birdFig, s = fin.s; if (!f.crop || reduce) return; const turning = span(...WORDS, s);
+  const line = (1 - turning) * (f.rows + 13) - 12; if (line !== f.line) f.idle = false; f.line = line;
+  if (s >= WORDS[1] && fin.last >= WORDS[1]) return; fin.last = s;
+  const kx = f.cw * f.cols / f.crop.sw, ky = f.ch * f.rows / f.crop.sh, age = (performance.now() - fin.t0) / 1000, dip = fin.t0 && age < 2.4 ? Math.sin(age * 9) * Math.exp(-age * 2.6) * 11 : 0;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); if (s >= WORDS[1]) return; g.imageSmoothingQuality = 'high'; g.save(); g.translate(f.offX - f.crop.sx * kx, f.offY - f.crop.sy * ky); g.scale(kx, ky);
+  g.save(); g.globalAlpha = span(.04, .16, s); g.translate(0, dip); branch(g); g.restore();
+  const u = span(0, LAND, s), r = finBird.getBoundingClientRect(), d = finBird.width / r.width, from = fin.from;
+  if (from && PETS.has('bigfly')) {
+    // from where the small one was, up in a wide curve, and down on the branch. It grows as it comes closer
+    const e = u * u * (3 - 2 * u), v = 1 - e, fx = ((from.x - r.left) * d - f.offX) / kx + f.crop.sx, fy = ((from.y - r.top) * d - f.offY) / ky + f.crop.sy, k0 = from.k * .23 / .62 * d / kx;
+    const x = v * v * v * fx + 3 * v * v * e * (fx - 60) + 3 * v * e * e * (FEET.x - 300) + e * e * e * FEET.x, y = v * v * v * fy + 3 * v * v * e * Math.min(fy - 120, 60) + 3 * v * e * e * (FEET.y - 210) + e * e * e * FEET.y, k = k0 + (1 - k0) * Math.pow(e, 1.4);
+    g.translate(x, y + dip); g.scale(k, k); if (from.dir < 0 && u < .12) g.scale(-1, 1);
+    if (s < FLY) PETS.stamp(g, 'bigfly', (performance.now() / 1000 * 22) % 18 | 0, 1); else PETS.stamp(g, 'big', span(FLY, LAND, s) * LANDED, 1);
+  }
+  g.restore();
+  // a soft ring where it landed
+  if (fin.t0 && age < 1.5) { const x = f.offX + (FEET.x - f.crop.sx) * kx, y = f.offY + (FEET.y - f.crop.sy) * ky; g.strokeStyle = `rgba(255,250,240,${.7 * (1 - age / 1.5)})`; g.lineWidth = 2.5 * d; g.beginPath(); g.ellipse(x, y, age * 240 * d, age * 62 * d, 0, 0, 7); g.stroke(); }
+  // what has turned into letters is rubbed out from the feet up
+  if (turning > 0) { const y = f.offY + f.line * f.ch, m = f.ch * 4, gr = g.createLinearGradient(0, y - m, 0, y + m * .4); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr; g.fillRect(0, y - m, W, H); g.globalCompositeOperation = 'source-over'; }
+}
+runWhenVisible(finale, () => { drawSparrow(); birdFig.draw(); });
 const MSG = 'a sparrow rests because the sky has always been faithful', msgEl = document.getElementById('commitMsg');
 gsap.timeline({ scrollTrigger: { trigger: '#finale', start: 'top top', end: '+=300%', scrub: 1, pin: true,
-  onUpdate: s => { birdFig.p = clamp(0, 1, s.progress * 1.6); const a = clamp(0, 1, (s.progress - .58) / .3); msgEl.textContent = MSG.slice(0, Math.round(a * MSG.length)); } } })
-  .to('#ft1', { opacity: 1, duration: .2 }, 0).to('#ft2', { opacity: 1, duration: .2 }, 1.2)
-  .fromTo('.commit', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 1.4)
-  .to('#commitOut', { opacity: 1, duration: .1 }, 2.5).to({}, { duration: .4 }, 2.6);
+  onUpdate: st => { const s = st.progress, was = fin.s; fin.s = s;
+    if (!reduce) { if (s > .004 && !fin.from && PETS.has('big', 'bigfly')) fin.from = PETS.lend(s < .3); else if (s <= .004 && fin.from) { PETS.giveBack(s < was ? fin.from : null); fin.from = null; } }
+    if (s >= LAND && was < LAND) fin.t0 = performance.now(); else if (s < LAND - .02) fin.t0 = 0;
+    const a = clamp(0, 1, (s - .6) / .28); msgEl.textContent = MSG.slice(0, Math.round(a * MSG.length)); } } })
+  .to('#ft1', { opacity: 1, duration: .2 }, 0).to('#ft2', { opacity: 1, duration: .2 }, 1.55)
+  .fromTo('.commit', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 1.5)
+  .to('#commitOut', { opacity: 1, duration: .1 }, 2.65).to({}, { duration: .25 }, 2.75);
+// past the scene the small one comes back to the cat
+if (!reduce) RB.whereAmI(s => { if (s.id === 'finale') return; if (fin.from && (s.id === 'contact' || fin.s <= .004)) { PETS.giveBack(null); fin.from = null; } });
 
 /* ---------- CONTACT: he waves when you arrive ---------- */
 const talk = document.getElementById('contact'), talkCv = document.getElementById('talkGuy');
@@ -1418,7 +1451,7 @@ updGutter(); (lenis ? lenis.on('scroll', updGutter) : addEventListener('scroll',
 if (!reduce && !GUY.touch) {
   const DEPTH = [['#home', [['.h-type', -9, -5], ['#heroFig, #heroGuy', 16, 7]]], ['#about', [['canvas.night', -12, -7], ['#aboutGuy', 14, 4], ['.rbwrap', 7, 4]]], ['#experience', [['.ghost', 0, -9], ['.panel h2', 8, 5], ['#walkGuy', 12, 0]]],
     ['#work', [['.intro h2', -9, -5], ['#workGuy', 12, 0]]], ['#stack', [['.intro h2', -9, -5], ['#stackGuy', 14, 0]]], ['#services', [['.intro h2', -9, -5]]], ['#books', [['.books-l h2', -8, -5], ['#book', 9, 0]]],
-    ['#finale', [['#figBird', 13, 8]]], ['#contact', [['.sonar', -8, -6], ['h2', 9, 5], ['#talkGuy', 16, 0]]]];
+    ['#finale', [['#figBird, #finBird', 13, 8]]], ['#contact', [['.sonar', -8, -6], ['h2', 9, 5], ['#talkGuy', 16, 0]]]];
   const want = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
   addEventListener('pointermove', e => { want.x = e.clientX / innerWidth * 2 - 1; want.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { want.x = want.y = 0; });

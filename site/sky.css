@@ -48,3 +48,15 @@ html { --bg: #e6d8e2; }
 #stack .cat { --c: #75628f; } #stack .cat[data-cd="FE"] { --c: #3f6b80; } #stack .cat[data-cd="DB"] { --c: #56714f; } #stack .cat[data-cd="PF"] { --c: #9a6048; } #stack .cat[data-cd="ML"] { --c: #8a5670; } #stack .cat[data-cd="PR"] { --c: #565f93; }
 #stack .tile .ic { color: var(--c); }
 #books .ls .row.on { background: var(--mark); }
+
+/* ---------- the cat and the sparrow ---------- */
+.pet { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; will-change: transform; visibility: hidden; }
+.topbar .socials .paw { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--line-2); background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; transition: background .3s, border-color .3s, color .3s; }
+.topbar .socials .paw[hidden], .ms-paw[hidden] { display: none; }
+.paw svg, .ms-paw svg { width: 14px; height: 14px; fill: currentColor; }
+.topbar .socials .paw:hover { background: var(--amp); border-color: var(--amp); color: var(--bg); }
+.paw[aria-pressed="true"] svg, .ms-paw[aria-pressed="true"] svg { opacity: .35; }
+.ms-paw { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; margin-bottom: 14px; border-radius: 99px; border: 1px solid var(--line-2); background: none; color: var(--text); font: 500 12px var(--mono); cursor: pointer; }
+.ms-paw[aria-pressed="false"] span::after { content: ": moving"; }
+.ms-paw[aria-pressed="true"] span::after { content: ": still"; }
+@media (max-width: 1100px) and (min-width: 601px) { .topbar .socials .paw { width: 36px; height: 36px; } }

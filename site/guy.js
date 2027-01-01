@@ -111,7 +111,7 @@
   class Guy {
     /* place() gives { k, ox, oy }: canvas pixels per source pixel, and where the corner of the shared picture lands */
     constructor(canvas, { act, place, code, lid, under }) {
-      Object.assign(this, { cv: canvas, ctx: canvas.getContext('2d'), act, place, code, lid, under });
+      Object.assign(this, { cv: canvas, ctx: canvas.getContext('2d'), act, place, code, lid, under }); GUY.list.push(this);
       this.x = this.y = this.tx = this.ty = this.vx = this.vy = 0; this.want = false; this.t0 = 0; this.reveal = 1; this.scan = -1; this.ring = null; this.key = ''; this.last = 0; this.still = null; this.back = 0; this.hold = false; this.shown = 'look'; this.cut = 0; this.prev = document.createElement('canvas');
     }
     frame() { return this.t0 ? (performance.now() - this.t0) / 1000 * 24 + 3 : 0; }
@@ -235,5 +235,5 @@
     const finger = e => { GUY.held = true; clearTimeout(follow.t); look(e.touches[0].clientX, e.touches[0].clientY); }, up = () => { follow.t = setTimeout(() => { GUY.held = false; rest(); }, 700); };
     for (const n of ['touchstart', 'touchmove']) addEventListener(n, finger, { passive: true }); for (const n of ['touchend', 'touchcancel']) addEventListener(n, up, { passive: true });
   }
-  window.GUY = { follow, pageAt: f => at(PAGE, f), held: false, Guy, Walker, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
+  window.GUY = { list: [], follow, pageAt: f => at(PAGE, f), held: false, Guy, Walker, load, fetchStill, src, FRONT, CLIPS, BACK, reduce, touch };
 })();

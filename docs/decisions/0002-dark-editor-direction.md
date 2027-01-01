@@ -1,6 +1,6 @@
 # 0002 · Dark editor visual direction
 
-- **Status** Accepted
+- **Status** Partly replaced by [0003](0003-one-whole-day.md). The editor stays, the dark colours do not
 - **Date** 2026-10-24
 
 ## Context

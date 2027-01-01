@@ -1,0 +1,50 @@
+/* One whole day: the page starts before dawn and ends at night. Every colour on the site comes from here.
+   --ink and --shade are written as channels, so a rule can ask for any strength: rgb(var(--ink) / .2) */
+:root, section, .rb-pre, .case, .topbar, .gutter, .progress, .msheet {
+  --ink: 56 53 79; --shade: 86 72 110;
+  --text: #38354f; --dim: #565268; --mute: #625d76; --amp: #38354f; --amp-soft: rgb(var(--ink) / .08);
+  --bg: #f8f0ee; --panel: #fbf5f6; --panel-2: #f1e7ec; --well: #f5edf0; --line: #d9cad5; --line-2: #c6b5c4;
+  --kw: #75628f; --type: #3f6b80; --str: #56714f; --num: #9a6048; --ok: #4d6b47; --bad: #a04f4b; --mark: #f0cdb4;
+  --bar: rgb(255 252 252 / .62); --sheet: rgb(246 236 240 / .97);
+  --gl: multiply; --gl-a: #e0a89f; --gl-b: #9fbdd1;
+  --rb-bg: var(--bg); --rb-ink: var(--text); --rb-dim: var(--dim); --rb-line: var(--line); --rb-amp: var(--amp);
+}
+:root { --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace; color-scheme: light; }
+html { --bg: #e6d8e2; }
+
+/* the skies. Each one starts where the one above it ends */
+.rb-pre { background: linear-gradient(#cdc9e0, #e0d3e2 55%, #eddcdc); }
+#home { background: linear-gradient(#e6d8e2, #f0dcd5 55%, #f3e5d6); }
+#about, #lens { background: #e6d8e2; --card: linear-gradient(#dbe2ec, #ece3e9 52%, #f6e9dd); }
+#experience { background: linear-gradient(#e2e1ea, #d8e1ea 55%, #cfdee5); --line: #b9c8d3; --line-2: #a9bac7; --bg: #f2f5f8; }
+#work { background: linear-gradient(#cfdee5, #dfe9e8); --bg: #f4f8f7; --panel: #f4f8f7; --panel-2: #e3ecec; --well: #edf3f2; --line: #bccdd2; --line-2: #a8bcc3; }
+#stack { background: linear-gradient(#dfe9e8, #e6ebdd); --bg: #f4f7ee; --panel: #fbfcf6; }
+#services { background: linear-gradient(#e6ebdd, #e9e4d2); --bg: #f8f6ea; --panel: #fcfaf0; }
+#books { background: linear-gradient(#e9e4d2, #ecdcc0); --bg: #faf5e7; --panel: #fbf7ea; --panel-2: #f3ebd6; --well: #f7f0df; --line: #dccdac; --line-2: #e3d8bd; }
+#finale { background: linear-gradient(#ecdcc0, #e6d0c8 30%, #cbbcd3 68%, #9a92b6); --bg: #f6eff4; --panel: #f6f0f5; --panel-2: #e9dfea; --line: #cdbdd0; }
+#contact { background: linear-gradient(#6b678f, #454569 20%, #2e3450 52%, #4a4a6b); }
+
+/* night: light words on a dark sky, for the last section and for the bars while it is on screen */
+#contact, html.night .topbar, html.night .gutter, html.night .progress {
+  --ink: 239 232 239; --shade: 18 20 40;
+  --text: #efe8ef; --dim: #c5bfd2; --mute: #a6a0ba; --amp: #e9cfc2; --bg: #38354f; --panel: #3d4060; --panel-2: #464968; --line: #5b5d7e; --line-2: #6d6e8f;
+  --bar: rgb(58 60 90 / .78); --gl: screen; --gl-a: #b7808c; --gl-b: #6f8fb5;
+}
+.gutter, .progress { transition: background-color .6s, color .6s, border-color .6s; }
+.topbar { color: var(--text); }
+.gutter { color: var(--mute); }
+#contact .pill.solid { background: #e9cfc2; border-color: #e9cfc2; color: #38354f; }
+
+/* the r key mark takes the colour of its surroundings */
+.cmark .r { stroke: var(--bg); }
+.topbar .cmark .r { stroke: #f8f0ee; } html.night .topbar .cmark .r { stroke: #38354f; }
+.cmark .under { fill: #b08aa6; }
+
+/* one folder colour for each chapter */
+.rb-rail .fd { --fd: #c9c0dc; } .rb-rail .fd:nth-child(2) { --fd: #e6c5bd; } .rb-rail .fd:nth-child(3) { --fd: #ead6b4; } .rb-rail .fd:nth-child(4) { --fd: #c3d4bb; } .rb-rail .fd:nth-child(5) { --fd: #b9cfde; }
+
+/* one colour for each kind of project, and one for each row of tools */
+.t-system { color: var(--type) !important; } .t-web { color: var(--str) !important; } .t-ml { color: var(--kw) !important; } .t-sec { color: var(--num) !important; }
+#stack .cat { --c: #75628f; } #stack .cat[data-cd="FE"] { --c: #3f6b80; } #stack .cat[data-cd="DB"] { --c: #56714f; } #stack .cat[data-cd="PF"] { --c: #9a6048; } #stack .cat[data-cd="ML"] { --c: #8a5670; } #stack .cat[data-cd="PR"] { --c: #565f93; }
+#stack .tile .ic { color: var(--c); }
+#books .ls .row.on { background: var(--mark); }

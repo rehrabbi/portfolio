@@ -35,9 +35,9 @@ Full breakdown in [docs/design/README.md](docs/design/README.md).
 
 | | |
 |---|---|
-| Direction | Dark editor, recorded in [ADR 0002](docs/decisions/0002-dark-editor-direction.md) |
+| Direction | A code editor under one whole day of sky, recorded in [ADR 0003](docs/decisions/0003-one-whole-day.md) |
 | Type | Instrument Serif and JetBrains Mono |
-| Colour | Pure black and white, `#0a0a0a` and `#f2f2f0` |
+| Colour | Calm pastels from dawn to night, one sky per section. Every colour comes from [`site/sky.css`](site/sky.css) |
 | Logo | A terminal block cursor with a lowercase r cut out of it |
 
 ## Technology

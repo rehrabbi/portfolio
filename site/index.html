@@ -784,6 +784,8 @@ scrollTo(0, 0);</script>
 <script src="pets.js?v=0.18.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+// GSAP turns a CSS translate into pixels, and whether it sees that they were half the width depends on rounding. In percent these stay centred at every size
+gsap.set('#aboutGuy', { translate: 'none', xPercent: -50, x: 0 }); gsap.set('.rb-about .rbwrap, .sonar', { translate: 'none', xPercent: -50, yPercent: -50, x: 0, y: 0 });
 const R = gsap.utils.random, clamp = gsap.utils.clamp;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis = null;

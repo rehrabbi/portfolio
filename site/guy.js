@@ -21,11 +21,13 @@
     walk: { n: 53, x: 391.9, y: 96.4, w: 490.5, h: 771.6 },
     legs: { n: 1, x: 545.9, y: 712.6, w: 201.4, h: 139.2 },
   };
-  const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp?v=2`;
+  const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp?v=3`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
   const saver = !!(navigator.connection && navigator.connection.saveData);
   const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
+  // y to rows from the level one. The two rows that look up are nearly alike, so they share a shorter stretch and he moves at one speed
+  const UP = .72, tilt = y => y > -UP ? (y < 0 ? y / UP : y * 2) : -1 - (-y - UP) / (1 - UP);
 
   const stills = Object.fromEntries(Object.keys(CLIPS).map(c => [c, []])), asked = {};
   const fetchStill = async (clip, i) => { const im = new Image(); im.src = src(clip, i); try { await im.decode(); stills[clip][i] = im; } catch (e) { /* the nearest loaded still stands in */ } };
@@ -37,6 +39,7 @@
       const cx = 2 * n, cy = Math.min(2, Math.ceil(n / 2)), ids = [];
       for (let r = 2 - cy; r <= 2 + cy; r++) for (let c = MID - cx; c <= MID + cx; c += STEP) if (!stills.look[r * COLS + c]) ids.push(r * COLS + c);
       await Promise.all([Head.start(), ...ids.map(i => fetchStill('look', i))]); reach = n;
+      for (const i of ids) await Head.warm(i);
     }
   }
   function load(clip) {
@@ -52,13 +55,16 @@
   /* One small WebGL canvas shared by every scene. It draws his head between four stills: flow.png says how far each part of the picture
      travels to the still on its right and to the one below, so the four are bent to meet in the middle before they are mixed */
   const Head = (() => {
-    let gl = null, prog, flow, at = {}, asked = null, dead = false; const tex = new Map(), KEEP = touch ? 20 : 48, cv = document.createElement('canvas');
+    let gl = null, prog, flow, at = {}, asked = null, dead = false; const tex = new Map(), KEEP = touch ? 30 : COLS * ROWS, cv = document.createElement('canvas');
     const VS = 'attribute vec2 a; varying vec2 p; void main() { p = a; gl_Position = vec4(a.x * 2. - 1., 1. - a.y * 2., 0., 1.); }';
     const FS = `precision highp float; varying vec2 p; uniform sampler2D A, B, C, D, F; uniform vec2 t, cell, size; uniform float two;
       const vec2 G = vec2(48., 60.), N = vec2(${COLS}., ${ROWS * 2}.);
-      vec2 f(vec2 c) { return (texture2D(F, (c * G + clamp(p * G, .5, G - .5)) / (N * G)).rg * 255. - 128.) / 127. * 96. / size; }
+      vec2 f(vec2 c) { return (texture2D(F, (c * G + clamp(p * G, vec2(.5), G - .5)) / (N * G)).rg * 255. - 128.) / 127. * 96. / size; }
+      vec2 across(float r) { vec2 c = vec2(cell.x, r); return f(c) + two * f(c + vec2(1., 0.)); }
+      vec2 down(float c) { return f(vec2(c, cell.y + ${ROWS}.)); }
       void main() {
-        vec2 h = f(cell) + two * f(cell + vec2(1., 0.)), v = f(cell + vec2(0., ${ROWS}.));
+        // both movements are blended between the neighbours, so they match on the two sides of every still and no seam shows
+        vec2 h = mix(across(cell.y), across(cell.y + 1.), t.y), v = mix(down(cell.x), down(cell.x + 1. + two), t.x);
         vec4 a = texture2D(A, p - t.x * h - t.y * v), b = texture2D(B, p + (1. - t.x) * h - t.y * v), c = texture2D(C, p - t.x * h + (1. - t.y) * v), d = texture2D(D, p + (1. - t.x) * h + (1. - t.y) * v);
         vec2 m = smoothstep(.15, .85, t); gl_FragColor = mix(mix(a, b, m.x), mix(c, d, m.x), m.y);
       }`;
@@ -74,13 +80,18 @@
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); flow = texture(im); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); dead = false;
     }
     const get = i => { let x = tex.get(i); if (x) tex.delete(i); else { const im = stills.look[i]; if (!im) return null; x = texture(im); } tex.set(i, x); if (tex.size > KEEP) { const [old, o] = tex.entries().next().value; gl.deleteTexture(o); tex.delete(old); } return x; };
+    /* sends a still to the graphics card before he needs it, decoded off the main thread, so turning somewhere new never holds a frame up */
+    const warm = async i => { if (!window.createImageBitmap || !gl || dead || tex.has(i) || tex.size >= KEEP) return;
+      try { const b = await createImageBitmap(await (await fetch(src('look', i))).blob(), { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' }); if (!dead && !tex.has(i)) tex.set(i, texture(b)); b.close(); } catch (e) { /* get() uploads it later */ }
+      await new Promise(r => requestAnimationFrame(r)); };
     return {
-      start: () => asked = asked || (async () => { const im = new Image(); im.src = 'guy/flow.png?v=2'; try { await im.decode(); } catch (e) { dead = true; return; } build(im);
+      warm,
+      start: () => asked = asked || (async () => { const im = new Image(); im.src = 'guy/flow.png?v=3'; try { await im.decode(); } catch (e) { dead = true; return; } build(im);
         cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; }); cv.addEventListener('webglcontextrestored', () => { tex.clear(); build(im); }); })(),
       /* x and y run from -1 to 1. Gives the canvas to draw, or nothing while it can't */
       draw(x, y) {
         if (!gl || dead || !reach) return null; const cx = Math.min(MID, 2 * reach), cy = Math.min(2, Math.ceil(reach / 2));
-        const u = MID + clamp(-cx, cx, x * MID), v = 2 + clamp(-cy, cy, y * 2), c = Math.min(MID + cx - STEP, MID + Math.floor((u - MID) / STEP) * STEP), r = Math.min(2 + cy - 1, Math.floor(v)), i = r * COLS + c;
+        const u = MID + clamp(-cx, cx, x * MID), v = 2 + clamp(-cy, cy, tilt(y)), c = Math.min(MID + cx - STEP, MID + Math.floor((u - MID) / STEP) * STEP), r = Math.min(2 + cy - 1, Math.floor(v)), i = r * COLS + c;
         const four = [i, i + STEP, i + COLS, i + COLS + STEP].map(get); if (four.some(z => !z)) return null;
         four.forEach((z, n) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, z); }); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, flow);
         gl.uniform2f(at.t, (u - c) / STEP, v - r); gl.uniform2f(at.cell, c, r); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.activeTexture(gl.TEXTURE5);
@@ -156,10 +167,10 @@
       this.paint(now); if (this.wasFading) this.blend(now);
     }
     paint(now) {
-      const dt = Math.min(50, now - this.last); this.last = now;
+      const dt = Math.min(34, now - this.last); this.last = now;
       const busy = this.want || this.t0 || this.hold; this.move(dt, busy);
       if (this.want && this.centred) { this.want = false; this.t0 = now; }
-      let clip = 'look', i = clamp(0, ROWS - 1, Math.round(2 + this.y * 2)) * COLS + clamp(0, COLS - 1, Math.round(MID + this.x * MID));
+      let clip = 'look', i = clamp(0, ROWS - 1, Math.round(2 + tilt(this.y))) * COLS + clamp(0, COLS - 1, Math.round(MID + this.x * MID));
       if (this.back) { const a = END * (1 - (now - this.back) / 1000 / BACK); if (a <= 0) this.reset(); else { clip = 'idea'; i = Math.round(a); } }
       else if (this.t0) { const a = ACTS[this.act]((now - this.t0) / 1000, this.again); if (a < 0) { this.t0 = 0; this.front(); i = FRONT; } else { clip = this.act; i = Math.round(a); } }
       if (this.still) [clip, i] = this.still;

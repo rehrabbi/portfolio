@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.19.0] - 2027-01-02
+
+### Changed
+
+- The cat and the sparrow turn round as solid animals. You see them from the front halfway, the cat stepping on its paws and the sparrow beating its wings in the air. Before, the flat picture was squeezed and flipped
+- The sparrow also turns this way in the last scene, when it comes in from the other side
+
 ## [0.18.1] - 2027-01-02
 
 ### Fixed

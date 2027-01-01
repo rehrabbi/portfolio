@@ -120,9 +120,9 @@
       const g = el.querySelector('.gate'), btn = g.querySelector('.go'), keys = g.querySelectorAll('.caps i');
       // the name types itself: each key goes down and stays lit, then the row resets and types again
       const caps = gsap.timeline({ repeat: -1, repeatDelay: 1.1, delay: .9 });
-      keys.forEach((c, i) => caps.to(c, { y: 6, scale: .96, backgroundColor: '#f2f2f0', color: '#0a0a0a', borderColor: '#f2f2f0', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.2), 0 0 46px rgba(255,255,255,.35)', duration: .08, ease: 'power2.in' }, i * .24)
+      keys.forEach((c, i) => caps.to(c, { y: 6, scale: .96, backgroundColor: '#38354f', color: '#f6eeec', borderColor: '#38354f', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.2), 0 10px 30px rgba(86,72,110,.3)', duration: .08, ease: 'power2.in' }, i * .24)
         .to(c, { y: 2, scale: 1, duration: .22, ease: 'back.out(3)' }, i * .24 + .08));
-      caps.to(keys, { y: 0, backgroundColor: '#121316', color: '#f2f2f0', borderColor: 'rgba(255,255,255,.16)', boxShadow: 'inset 0 -8px 0 rgba(0,0,0,.65), 0 18px 40px rgba(0,0,0,.6)', duration: .35, stagger: .03, ease: 'power2.out' }, '+=1.4');
+      caps.to(keys, { y: 0, backgroundColor: '#fbf5f6', color: '#38354f', borderColor: 'rgba(56,53,79,.16)', boxShadow: 'inset 0 -8px 0 rgba(56,53,79,.12), 0 18px 40px rgba(86,72,110,.2)', duration: .35, stagger: .03, ease: 'power2.out' }, '+=1.4');
       const go = () => {
         if (!el.classList.contains('gated')) return;
         el.classList.remove('gated'); removeEventListener('keydown', key); caps.kill();
@@ -137,7 +137,7 @@
     return tl;
   }
 
-  /* ---------- generative night painting: swirling sky, stars, hills, a sparrow on a branch ---------- */
+  /* ---------- generative painting: a swirling early sky with soft suns, hills and a sparrow on a branch ---------- */
   function sparrowShape(g, x, y, s, fill) {
     g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = fill;
     g.beginPath(); g.ellipse(100, 92, 58, 34, -.32, 0, Math.PI * 2); g.fill();
@@ -153,7 +153,10 @@
     const W = 1800, H = 1000, layer = c => { c.width = W; c.height = H; return c.getContext('2d'); };
     const fxCv = document.createElement('canvas'), fgCv = document.createElement('canvas'); fxCv.className = fgCv.className = 'night'; canvas.after(fxCv, fgCv);
     let g = layer(canvas); const fx = layer(fxCv);
-    g.fillStyle = '#0d0d0e'; g.fillRect(0, 0, W, H);
+    const base = g.createLinearGradient(0, 0, 0, H); base.addColorStop(0, '#cfd6e6'); base.addColorStop(.45, '#e6d8e2'); base.addColorStop(.8, '#f5e4d6'); g.fillStyle = base; g.fillRect(0, 0, W, H);
+    // the sky from top to bottom: blue, lilac, rose, peach. Each stroke takes a colour from near its own height
+    const TINT = ['178,192,219', '193,203,224', '204,197,222', '221,201,218', '235,208,208', '243,216,201', '248,229,210'];
+    const tint = (y, r) => r > .86 ? '255,251,243' : TINT[clamp(0, TINT.length - 1, Math.round(y / (H * .82) * (TINT.length - 1) + (r / .86 - .5) * 2.6))];
     const stars = [{ x: 260, y: 170, r: 90 }, { x: 760, y: 120, r: 70 }, { x: 1180, y: 250, r: 120 }, { x: 1560, y: 140, r: 95 }, { x: 520, y: 360, r: 60 }, { x: 1400, y: 430, r: 55 }];
     const field = (x, y) => {
       let a = Math.sin(y / 120 + x / 400) * .6 + Math.cos(x / 260) * .3;
@@ -163,24 +166,27 @@
     };
     g.lineCap = 'round';
     for (let i = 0; i < 7000; i++) {
-      let x = rnd() * W, y = rnd() * H * .82; const L = 18 + rnd() * 30, lum = 120 + rnd() * 120;
-      g.strokeStyle = `rgba(${lum},${lum},${lum},${.25 + rnd() * .5})`; g.lineWidth = .6 + rnd() * 1.6; g.beginPath(); g.moveTo(x, y);
+      let x = rnd() * W, y = rnd() * H * .82; const L = 18 + rnd() * 30, col = tint(y, rnd());
+      g.strokeStyle = `rgba(${col},${.35 + rnd() * .5})`; g.lineWidth = .6 + rnd() * 1.6; g.beginPath(); g.moveTo(x, y);
       for (let k = 0; k < L; k++) { const [vx, vy] = field(x, y); x += vx * 3; y += vy * 3; g.lineTo(x, y); }
       g.stroke();
     }
-    for (const st of stars) for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(240,240,240,${.55 - k * .07})`; g.lineWidth = 2.2 - k * .2; g.beginPath(); g.arc(st.x, st.y, st.r * (.18 + k * .11), 0, Math.PI * 2); g.stroke(); }
+    for (const st of stars) for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(255,246,228,${.8 - k * .09})`; g.lineWidth = 2.2 - k * .2; g.beginPath(); g.arc(st.x, st.y, st.r * (.18 + k * .11), 0, Math.PI * 2); g.stroke(); }
     g = layer(fgCv);
-    g.fillStyle = '#070708'; g.beginPath(); g.moveTo(0, H);
+    g.fillStyle = '#c3bcd2'; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .755 + Math.sin(x / 260 + 2) * 30 + Math.sin(x / 90) * 8);
+    g.lineTo(W, H); g.fill();
+    g.fillStyle = '#a39fbd'; g.beginPath(); g.moveTo(0, H);
     for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .8 + Math.sin(x / 210) * 34 + Math.sin(x / 77) * 10);
     g.lineTo(W, H); g.fill();
     // rim light: the branch and sparrow are drawn as one silhouette, then stamped with a white glow so only the outer edge lights up
     const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const s2 = sil.getContext('2d');
-    s2.strokeStyle = '#070708'; s2.lineCap = 'round'; s2.lineWidth = 18; s2.beginPath(); s2.moveTo(W + 20, H * .62); s2.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); s2.stroke();
+    s2.strokeStyle = '#565172'; s2.lineCap = 'round'; s2.lineWidth = 18; s2.beginPath(); s2.moveTo(W + 20, H * .62); s2.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); s2.stroke();
     s2.lineWidth = 8; s2.beginPath(); s2.moveTo(W * .86, H * .623); s2.lineTo(W * .835, H * .555); s2.stroke();
-    sparrowShape(s2, W * .69, H * .5, .8, '#070708');
-    g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 24; g.drawImage(sil, 0, 0); g.drawImage(sil, 0, 0); g.shadowBlur = 0;
+    sparrowShape(s2, W * .69, H * .5, .8, '#565172');
+    g.shadowColor = 'rgba(255,250,238,.95)'; g.shadowBlur = 20; g.drawImage(sil, 0, 0); g.drawImage(sil, 0, 0); g.shadowBlur = 0;
     // living sky: short streaks ride the same flow field, star halos turn and the cores breathe
-    const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .7 + Math.random() * 1.5, lum: 190 + Math.random() * 65 | 0 });
+    const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .8 + Math.random() * 1.6, col: Math.random() < .6 ? '255,252,246' : '168,160,200' });
     const flow = Array.from({ length: 340 }, () => spawn()), halos = stars.map(() => [0, 1, 2].map(k => ({ ring: .29 + k * .22, a: Math.random() * 6.3, v: (.008 + Math.random() * .012) * (k % 2 ? -1 : 1) })));
     // on a phone the sky holds still while the hero flies into the lens, so the flight stays smooth
     fx.lineCap = 'round'; let lastT = 0; const coarse = matchMedia('(pointer: coarse)').matches;
@@ -190,14 +196,14 @@
       for (const p of flow) {
         const [vx, vy] = field(p.x, p.y); p.x += vx * 4.4; p.y += vy * 4.4; p.pts.push(p.x, p.y); if (p.pts.length > 28) p.pts.splice(0, 2);
         if (++p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H * .84) { spawn(p); continue; }
-        fx.strokeStyle = `rgba(${p.lum},${p.lum},${p.lum},${(Math.sin(Math.PI * p.age / p.life) * .6).toFixed(2)})`; fx.lineWidth = p.w;
+        fx.strokeStyle = `rgba(${p.col},${(Math.sin(Math.PI * p.age / p.life) * .6).toFixed(2)})`; fx.lineWidth = p.w;
         fx.beginPath(); fx.moveTo(p.pts[0], p.pts[1]); for (let i = 2; i < p.pts.length; i += 2) fx.lineTo(p.pts[i], p.pts[i + 1]); fx.stroke();
       }
       stars.forEach((st, i) => {
-        fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.lineWidth = 2;
+        fx.strokeStyle = 'rgba(255,252,242,.85)'; fx.lineWidth = 2;
         for (const h of halos[i]) { h.a += h.v; fx.beginPath(); fx.arc(st.x, st.y, st.r * h.ring, h.a, h.a + 1.1); fx.stroke(); }
         const glow = .8 + .2 * Math.sin(t / 700 + i * 1.7), gr = fx.createRadialGradient(st.x, st.y, 0, st.x, st.y, st.r * .34 * glow);
-        gr.addColorStop(0, `rgba(255,255,255,${(.95 * glow).toFixed(2)})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); fx.fillStyle = gr; fx.beginPath(); fx.arc(st.x, st.y, st.r * .34 * glow, 0, Math.PI * 2); fx.fill();
+        gr.addColorStop(0, `rgba(255,248,228,${(.95 * glow).toFixed(2)})`); gr.addColorStop(1, 'rgba(255,248,228,0)'); fx.fillStyle = gr; fx.beginPath(); fx.arc(st.x, st.y, st.r * .34 * glow, 0, Math.PI * 2); fx.fill();
       });
     }
     frame();
@@ -217,14 +223,19 @@
   /* ---------- pill nav with a sliding highlight ---------- */
   // a pinned section that has been scrolled past sits at the end of its spacer, so a jump goes to the spacer
   const topOf = t => t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
+  // tells its listeners which section fills most of the screen. Read from where the sections really sit: a pin spacer is out of the page while
+  // ScrollTrigger measures, so a trigger on one gets the wrong place. About waits behind the hero, so it only counts once the hero has let go
+  let seats = [], told = null; const listeners = [];
+  const seat = () => { seats = [...document.querySelectorAll('section[data-file]')].map(s => [s, topOf(s).getBoundingClientRect().top + scrollY - (s.id === 'about' ? 2 : innerHeight * .5)]); told = null; tell(); };
+  const tell = () => { let now = seats[0]; for (const s of seats) if (scrollY >= s[1]) now = s; if (now && now[0] !== told) { told = now[0]; listeners.forEach(f => f(told)); } };
+  function whereAmI(f) { if (!listeners.length) { ScrollTrigger.addEventListener('refresh', seat); addEventListener('scroll', tell, { passive: true }); } listeners.push(f); requestAnimationFrame(seat); }
   function pillNav(nav, lenis) {
     const blob = document.createElement('i'); blob.className = 'blob'; nav.prepend(blob);
     const links = [...nav.querySelectorAll('a')];
     const move = a => { blob.style.left = a.offsetLeft + 'px'; blob.style.width = a.offsetWidth + 'px'; };
-    links.forEach(a => { a.addEventListener('mouseenter', () => move(a)); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? (window.RB_JUMP = true, lenis.scrollTo(topOf(t), { offset: 0, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView(); } }); });
-    nav.addEventListener('mouseleave', () => { const on = nav.querySelector('a.on') || links[0]; move(on); });
-    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; const host = t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
-      ScrollTrigger.create({ trigger: host, start: 'top 50%', end: 'bottom 50%', onToggle: s => { if (s.isActive) { links.forEach(l => l.classList.remove('on')); a.classList.add('on'); move(a); } } }); });
+    links.forEach(a => { a.addEventListener('mouseenter', () => { blob.style.opacity = ''; move(a); }); a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis ? (window.RB_JUMP = true, lenis.scrollTo(topOf(t), { offset: 0, onComplete: () => { window.RB_JUMP = false; } })) : t.scrollIntoView(); } }); });
+    nav.addEventListener('mouseleave', () => { const on = nav.querySelector('a.on'); if (on) move(on); else blob.style.opacity = 0; });
+    whereAmI(sec => { const on = links.find(a => a.getAttribute('href') === '#' + sec.id); links.forEach(l => l.classList.toggle('on', l === on)); blob.style.opacity = on ? '' : 0; if (on) move(on); });
     requestAnimationFrame(() => move(links[0]));
   }
 
@@ -250,17 +261,17 @@
   function expandMark(section, lenis) {
     const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek'), guy = card.querySelector('.guy');
     paintNight(section.querySelector('canvas.night'));
-    if (peek) peekTerminal(peek.querySelector('.term'));
+    if (peek) { gsap.set(peek, { translate: 'none', xPercent: -50, yPercent: -50 }); peekTerminal(peek.querySelector('.term')); }
     // the dash starts just past the path's start, so the round caps don't show as dots before the stroke draws
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
     const blk = wrap.querySelector('.blk');
     gsap.set(beam, { opacity: 0 });
-    // the mark arrives as a key: the keyboard types rabbyte, R lights up, the rest fall away and R flies to centre stage
+    // the mark arrives as a key: a keyboard appears, only R is pressed, it lights up, the rest fall away and R flies to centre stage
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let kb = null, fly = null, rKey = null, others = [];
     if (!still) {
       kb = document.createElement('div'); kb.className = 'kb'; kb.setAttribute('aria-hidden', 'true');
-      kb.innerHTML = '<div class="kb-out"><b></b></div>' + ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
+      kb.innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="row">${[...r].map(c => `<i data-k="${c}">${c}</i>`).join('')}</div>`).join('') + '<div class="row"><i class="sp"></i></div>';
       fly = document.createElement('div'); fly.className = 'kb-fly'; fly.setAttribute('aria-hidden', 'true'); fly.textContent = 'r';
       card.insertBefore(kb, wrap); card.insertBefore(fly, wrap);
       rKey = kb.querySelector('[data-k="r"]'); others = [...kb.querySelectorAll('i')].filter(k => k !== rKey);
@@ -271,45 +282,35 @@
     let locked = false;
     const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
     const reveal = gsap.timeline({ paused: true, onComplete: unlock });
-    // r a b b y t e, one key at a time, with the word appearing above the keys
-    const typed = gsap.timeline();
-    if (kb) {
-      const W = 'rabbyte', out = kb.querySelector('.kb-out b'), gap = .22, pos = { n: 0 };
-      [...W].forEach((c, i) => {
-        const k = kb.querySelector(`[data-k="${c}"]`), at0 = .22 + i * gap;
-        typed.to(k, { scale: .86, y: 3, backgroundColor: '#3a3d44', color: '#ffffff', duration: .07, ease: 'power2.in' }, at0)
-          .to(k, { scale: 1, y: 0, backgroundColor: '#121316', color: '#8b9099', duration: .14, ease: 'power2.out' }, at0 + .07);
-      });
-      typed.fromTo(pos, { n: 0 }, { n: W.length, duration: W.length * gap, ease: 'none', onUpdate: () => { out.textContent = W.slice(0, Math.floor(pos.n + 1e-6)); } }, 0);
-    }
     let o = 0;
+    const PRESS = .95, GO = PRESS + .8;   // seconds: R goes down, R takes off
     if (kb) {
       const box = () => { const r = rel(blk), k = rel(rKey); return { r, k }; };
       let B = null; const at = () => (B = B || box());
       reveal.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: .3 }, 0)
         .fromTo(kb.querySelectorAll('i'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
-        .add(typed, .58)
-        .to(rKey, { backgroundColor: '#ffffff', color: '#0a0a0a', borderColor: 'rgba(255,255,255,.9)', boxShadow: '0 0 34px rgba(255,255,255,.55)', duration: .2 }, 2.32)
-        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, 2.32)
-        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, 2.75)
-        .to(kb.querySelector('.kb-out'), { opacity: 0, y: -14, duration: .35, ease: 'power2.in' }, 2.75)
-        .set(rKey, { opacity: 0 }, 2.85)
+        // one press, held for a moment, and R lights up as it comes back
+        .to(rKey, { scale: .82, y: 5, backgroundColor: '#d5c6df', color: '#38354f', duration: .12, ease: 'power2.in' }, PRESS)
+        .to(rKey, { backgroundColor: '#38354f', color: '#f8f1ec', borderColor: '#38354f', boxShadow: '0 0 34px rgba(226,160,120,.6)', duration: .2 }, PRESS + .24)
+        .to(rKey, { scale: 1, y: 0, duration: .4, ease: 'back.out(3)' }, PRESS + .24)
+        .to(others, { y: 'random(220, 560)', rotation: 'random(-40, 40)', scale: .7, opacity: 0, duration: .85, ease: 'power2.in', stagger: { each: .011, from: 'random' } }, GO - .1)
+        .set(rKey, { opacity: 0 }, GO)
         .fromTo(fly, { opacity: 1, left: () => at().k.x, top: () => at().k.y, width: () => at().k.w, height: () => at().k.h, borderRadius: 10, fontSize: () => at().k.h * .42 },
-          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, 2.85)
-        .set(blk, { scaleY: 1 }, 3.85)
-        .set(wrap, { opacity: 1 }, 3.85)
-        .to(fly, { color: 'rgba(10,10,10,0)', duration: .3 }, 3.87)
-        .set(fly, { opacity: 0 }, 4.2);
+          { left: () => at().r.x, top: () => at().r.y, width: () => at().r.w, height: () => at().r.h, borderRadius: () => at().r.w * 5 / 36, fontSize: () => at().r.h * .62, duration: 1.05, ease: 'expo.inOut', immediateRender: false }, GO)
+        .set(blk, { scaleY: 1 }, GO + 1)
+        .set(wrap, { opacity: 1 }, GO + 1)
+        .to(fly, { color: 'rgba(248,241,236,0)', duration: .3 }, GO + 1.02)
+        .set(fly, { opacity: 0 }, GO + 1.35);
       // remeasure on the next play if the window changed size while the scene was closed
       addEventListener('resize', () => { if (reveal.progress() === 0) { B = null; reveal.invalidate(); } });
-      o = 3.55;
+      o = GO + .7;
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, o);
     } else {
       reveal.to(beam, { opacity: 1, duration: .9, ease: 'power2.out' }, 0)
         .to(wrap, { opacity: 1, duration: .2 }, .35)
         .fromTo(blk, { scaleY: .04, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9, ease: 'expo.out' }, .35);
     }
-    const s = kb ? 3.95 : .9;
+    const s = kb ? GO + 1.1 : .9;
     reveal.to(paths, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, s)
       .fromTo(wrap.querySelector('.under'), { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: .6, ease: 'power3.out' }, s + .6)
       .to(legend, { opacity: 1, duration: .5 }, s + 1)
@@ -461,5 +462,5 @@
     }));
   }
 
-  window.RB = { topOf, CodeFigure, runWhenVisible, preloader, paintNight, velocitySplit, glitchify, pillNav, expandCard, kineticRail, curvedCarousel, worksRing, accordion, clamp };
+  window.RB = { topOf, CodeFigure, runWhenVisible, preloader, paintNight, velocitySplit, glitchify, whereAmI, pillNav, expandCard, kineticRail, curvedCarousel, worksRing, accordion, clamp };
 })();

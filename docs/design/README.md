@@ -1,6 +1,6 @@
 # Design
 
-Working notes for the portfolio's story, look and motion. This file records what has been decided so far and what is still open. It will become the full design specification once the open questions are settled.
+Working notes for the portfolio's story, look and motion. This file records what was decided and why it looks and moves the way it does.
 
 ## The story
 
@@ -24,9 +24,9 @@ The site ends on the owner's own line, "a sparrow rests because the sky has alwa
 
 ## Look
 
-- **Theme** dark and formal, with the chrome of a code editor (file tabs per section, a line number gutter, a status bar).
+- **Theme** calm and formal, with the chrome of a code editor (a file name per section, a line number gutter, a floating bar).
 - **Type** Instrument Serif for headlines and statements, JetBrains Mono for interface and code.
-- **Colour** pure black and white (`#0a0a0a` and `#f2f2f0`) with greys, trialled in build C mono. Orange is retired. Accent candidates kept for comparison in [logo/colours.html](logo/colours.html).
+- **Colour** one whole day. Home is dawn, About early morning, Experience and Work the clear part of the day, Stack and Services the afternoon, Books the golden hour, the sparrow dusk, and Contact night. The colours are pastel and never loud, and text is a deep plum instead of black. They all live in `site/sky.css`. The older black and white, and orange before it, are retired.
 - **Logo** a terminal block cursor with a lowercase r cut out of it, sitting on a grey underline: the cursor is still writing, the r is Rabbi, the line is built one byte at a time. It is both the mark and the favicon. `{rb}` was the first choice and is kept in the explorations. Bird marks were rejected. Explorations are in [logo/](logo).
 - **Portrait** the character's front pose, redrawn from code characters that compile into place when the page opens.
 - **Character** a 3D cartoon of the owner in the hero, about, experience, work, stack, books and contact sections. Eight short clips (head turn, wink, wave, idea, typing, walk, toss, page) are cut out and exported as greyscale stills in `site/guy`, and `site/guy.js` picks the still to show. All clips share one 1280 x 720 frame, so the body stays in place when he moves from one to another. Looking up and down has no clip: the script slides his features inside his head. The laptop is one still drawn over every pose. His legs are one still too, drawn under the head turn so he can stand. In experience his steps follow how fast the ground moves, and walking left is the same walk mirrored. In stack only the arm is a clip: the cube he throws is built on the page from the same icons as the tiles. In books the scroll sets how many pages should be turned and he turns them one at a time, so page and hand always run on the same clock.
@@ -39,22 +39,4 @@ The site ends on the owner's own line, "a sparrow rests because the sky has alwa
 - Small details move too. Buttons pull toward the cursor, links draw their underline, tags decode like a terminal, rows and pieces lift on hover.
 - Everything must still read with reduced motion turned on.
 
-## Art direction history
-
-Four styles were sampled on the same scene before the dark editor direction was chosen.
-
-| Cinematic | Collage | Surreal render | Duotone |
-|---|---|---|---|
-| ![Cinematic](art-direction/a-cinematic.jpg) | ![Collage](art-direction/b-collage.jpg) | ![Render](art-direction/c-render.jpg) | ![Duotone](art-direction/d-duotone.jpg) |
-
-Portrait treatments tested on the owner's profile photo.
-
-![Portrait treatments](art-direction/cutout-test.jpg)
-
-## Open questions
-
-- Which projects make the final cut, and in what order.
-- Real material for each wall (screenshots, error output, commit history) and company approval for APC Inventory.
-- More source photos so the code portrait can appear in the gym, guitar, chess and reading scenes.
-- Framework for the production build.
-- The ending's final form and the contact details to show.
+Four styles were sampled on the same scene before the dark editor direction was chosen: cinematic, collage, surreal render and duotone. The reasons are in [ADR 0002](../decisions/0002-dark-editor-direction.md). The move to colour is in [ADR 0003](../decisions/0003-one-whole-day.md).

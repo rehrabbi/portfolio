@@ -22,7 +22,7 @@ feature/*      ●─●    ●─●                        preview per pull re
 |---|---|---|
 | `feature/` | New sections, components, animations | `feature/hero-parallax` |
 | `fix/` | Something that behaves incorrectly | `fix/mobile-nav-overlap` |
-| `design/` | Prototypes, mockups and design notes | `design/prototypes` |
+| `design/` | Mockups and design notes | `design/logo-marks` |
 | `docs/` | Documentation only | `docs/case-study-sentinelops` |
 | `chore/` | Tooling, dependencies, configuration | `chore/setup-lint` |
 | `assets/` | Generated or edited artwork and media | `assets/hero-sequence-v2` |
@@ -70,7 +70,7 @@ Versions follow [Semantic Versioning](https://semver.org/). Before the first pub
 
 A change is ready when
 
-- it builds without warnings
+- `node scripts/check-site.mjs` passes, and so do the checks on the pull request
 - it works at 375 px, 768 px, and desktop widths
 - it respects `prefers-reduced-motion`
 - it keeps keyboard navigation and focus visible

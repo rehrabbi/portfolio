@@ -12,7 +12,7 @@
 
 ## How it was checked
 
-- [ ] Builds without warnings
+- [ ] `node scripts/check-site.mjs` passes
 - [ ] Looks right at 375 px, 768 px, and desktop widths
 - [ ] Works with `prefers-reduced-motion` turned on
 - [ ] Keyboard navigation and focus states still work

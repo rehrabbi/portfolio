@@ -138,15 +138,6 @@
   }
 
   /* ---------- generative painting: a swirling early sky with soft suns, hills and a sparrow on a branch ---------- */
-  function sparrowShape(g, x, y, s, fill) {
-    g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = fill;
-    g.beginPath(); g.ellipse(100, 92, 58, 34, -.32, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(150, 58, 25, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.moveTo(170, 50); g.lineTo(194, 60); g.lineTo(170, 66); g.fill();
-    g.beginPath(); g.moveTo(56, 100); g.lineTo(6, 128); g.lineTo(18, 140); g.lineTo(66, 114); g.fill();
-    g.fillRect(96, 120, 4, 26); g.fillRect(114, 118, 4, 28);
-    g.restore();
-  }
   function paintNight(canvas, { seed = 3 } = {}) {
     let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     // three stacked canvases: the painted sky (static), the moving streaks (redrawn each frame), the hills and sparrow (static)
@@ -183,7 +174,6 @@
     const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const s2 = sil.getContext('2d');
     s2.strokeStyle = '#565172'; s2.lineCap = 'round'; s2.lineWidth = 18; s2.beginPath(); s2.moveTo(W + 20, H * .62); s2.quadraticCurveTo(W * .82, H * .6, W * .66, H * .7); s2.stroke();
     s2.lineWidth = 8; s2.beginPath(); s2.moveTo(W * .86, H * .623); s2.lineTo(W * .835, H * .555); s2.stroke();
-    sparrowShape(s2, W * .69, H * .5, .8, '#565172');
     g.shadowColor = 'rgba(255,250,238,.95)'; g.shadowBlur = 20; g.drawImage(sil, 0, 0); g.drawImage(sil, 0, 0); g.shadowBlur = 0;
     // living sky: short streaks ride the same flow field, star halos turn and the cores breathe
     const spawn = (p = {}) => Object.assign(p, { x: Math.random() * W, y: Math.random() * H * .8, age: 0, life: 70 + Math.random() * 110, pts: [], w: .8 + Math.random() * 1.6, col: Math.random() < .6 ? '255,252,246' : '168,160,200' });

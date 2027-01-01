@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.18.0] - 2027-01-02
+
+### Added
+
+- A Siamese cat and a sparrow that live on the page. They nap, wash, play tag and climb on what each section has: the editor window, the book, a heading, a tile. They keep moving while you read, and they never sit on words or buttons
+- When you scroll, the sparrow flies ahead and the cat runs after it, in the direction you scroll. From the menu they run off and come back in at the new section
+- Click the cat to put it to sleep or wake it. The sparrow flies away from the pointer
+- A paw button in the bar, and in the menu on phones, keeps both of them still. They are always still with reduced motion, and they do not load when the browser asks to save data
+
+### Changed
+
+- The sparrow at the end is no longer a drawing. The small sparrow flies up, grows, lands on a branch and turns into the words from the feet up, and scrolling back turns it into a bird again
+
 ## [0.17.0] - 2027-01-01
 
 ### Added

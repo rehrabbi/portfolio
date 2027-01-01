@@ -12,6 +12,8 @@
     paw: { n: 55, cols: 8, w: 270, h: 236, ax: 144.8, ay: 231.2, fps: 18, s: 0.4 },
     jump: { n: 51, cols: 8, w: 262, h: 262, ax: 142.4, ay: 257.6, fps: 24, s: 0.4 },
     wake: { n: 45, cols: 8, w: 242, h: 233, ax: 124.8, ay: 227.2, fps: 14, s: 0.4 },
+    turn: { n: 21, cols: 6, w: 235, h: 233, ax: 110.4, ay: 225.6, fps: 24, s: 0.4 },
+    round: { n: 18, cols: 5, w: 220, h: 136, ax: 106.3, ay: 131.6, fps: 30, s: 0.23 },
     fly: { n: 18, cols: 5, w: 171, h: 146, ax: 86.0, ay: 133.9, fps: 30, s: 0.23 },
     peck: { n: 45, cols: 8, w: 160, h: 148, ax: 71.3, ay: 144.4, fps: 20, s: 0.23 },
     peer: { n: 54, cols: 8, w: 143, h: 136, ax: 69.9, ay: 132.5, fps: 15, s: 0.23 },
@@ -117,7 +119,7 @@
   function* wait(s) { for (let t = 0; t < s; t += DT / 1000) yield; }
   class Pet {
     constructor(name, left, up, below) {
-      Object.assign(this, { name, left, up, below, x: -400, y: 0, sx: 0, dir: 1, face: 1, tilt: 0, surf: null, clip: '', i: 0, seen: false, alpha: 0, shade: 1, busy: false, brain: null, wish: null, key: '', cut: 0 });
+      Object.assign(this, { name, left, up, below, x: -400, y: 0, sx: 0, dir: 1, face: 1, t: 0, ms: 0, spin: name === 'cat' ? 'turn' : 'round', tilt: 0, surf: null, clip: '', i: 0, seen: false, alpha: 0, shade: 1, busy: false, brain: null, wish: null, key: '', cut: 0, fade: 110 });
       this.cv = document.createElement('canvas'); this.cv.className = 'pet pet-' + name; this.cv.setAttribute('aria-hidden', 'true'); this.ctx = this.cv.getContext('2d'); this.old = document.createElement('canvas'); document.body.append(this.cv); this.fit();
     }
     fit() {
@@ -127,7 +129,19 @@
     }
     think(f) { this.wish = f; }
     sit(s, x) { this.surf = s; this.sx = x - s.x0(); this.x = x; this.y = s.y(); }
-    pose(clip, i) { if (clip !== this.clip && !joined(this.clip, this.i, clip, i)) { this.old.getContext('2d').clearRect(0, 0, this.old.width, this.old.height); this.old.getContext('2d').drawImage(this.cv, 0, 0); this.cut = now(); } this.clip = clip; this.i = i; }
+    // the last picture stays for a moment and fades into the next one
+    keep(ms = 110) { const o = this.old.getContext('2d'); o.clearRect(0, 0, this.old.width, this.old.height); o.drawImage(this.cv, 0, 0); this.cut = now(); this.fade = ms; }
+    pose(clip, i) { if (!this.t && clip !== this.clip && !joined(this.clip, this.i, clip, i)) this.keep(); this.clip = clip; this.i = i; }
+    /* turning round, in real pictures: dir is the side it wants to face, face the side it faced last, t how far round it is.
+       The sparrow waits until its wings are open. A change of mind halfway turns it back */
+    swing() {
+      const last = CLIPS[this.spin].n - 1, step = DT / (this.ms || 460) * last;
+      if (still || !this.seen) { this.face = this.dir; this.t = 0; return; }
+      if (this.dir === this.face) { if (this.t && !(this.t = Math.max(0, this.t - step))) this.keep(45); return; }
+      if (!sheets[this.spin]) { this.keep(); this.face = this.dir; return; }
+      if (!this.t) { if (this === bird && this.clip !== 'fly' && !(this.clip === 'land' && this.i < 9)) return; this.keep(45); }
+      this.t += step; if (this.t >= last) { this.keep(45); this.face = this.dir; this.t = 0; }
+    }
     /* play a clip from one picture to another, either way round */
     *act(clip, { from = 0, to = CLIPS[clip].n - 1, rate = 1 } = {}) {
       if (!sheets[clip]) { load(clip); return; } let i = from; const d = Math.sign(to - from) || 1; this.pose(clip, i);
@@ -141,14 +155,13 @@
     }
     draw() {
       const want = this.seen ? 1 : 0; this.alpha = still ? want : clamp(0, 1, this.alpha + Math.sign(want - this.alpha) * DT / 260); const st = this.cv.style; st.visibility = this.alpha > 0 ? 'visible' : 'hidden'; if (!this.alpha || !this.clip) return;
-      // turning round is a quick narrow moment, not a flip
-      this.face = still ? this.dir : clamp(-1, 1, this.face + Math.sign(this.dir - this.face) * DT / 70); const f = Math.abs(this.face) < .35 ? .35 * (this.face < 0 ? -1 : 1) : this.face;
-      st.opacity = this.alpha; st.transform = `translate3d(${(this.x - this.left * this.k).toFixed(2)}px, ${(this.y - this.up * this.k).toFixed(2)}px, 0) scaleX(${f.toFixed(2)}) rotate(${this.tilt.toFixed(3)}rad)`;
-      if (!sheets[this.clip]) return;   // still on its way: keep the last picture
-      const mix = still ? 0 : 1 - (now() - this.cut) / 110, key = `${this.clip}${Math.round(this.i)}|${this.shade.toFixed(1)}|${mix > 0 ? now() : 0}`; if (key === this.key) return; this.key = key;
+      this.swing(); const turning = this.t > 0, clip = turning ? this.spin : this.clip, far = this.t / (CLIPS[this.spin].n - 1), part = far - Math.sin(far * 2 * Math.PI) * .11, i = turning ? part * (CLIPS[this.spin].n - 1) : this.i;   // it starts and ends gently
+      st.opacity = this.alpha; st.transform = `translate3d(${(this.x - this.left * this.k).toFixed(2)}px, ${(this.y - this.up * this.k).toFixed(2)}px, 0) rotate(${(this.tilt * this.face * (turning ? 1 - 2 * part : 1)).toFixed(3)}rad)`;
+      if (!sheets[clip]) return;   // still on its way: keep the last picture
+      const mix = still ? 0 : 1 - (now() - this.cut) / this.fade, key = `${clip}${Math.round(i)}|${this.face}|${this.shade.toFixed(1)}|${mix > 0 ? now() : 0}`; if (key === this.key) return; this.key = key;
       const { ctx, cv, q } = this; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingQuality = 'high'; ctx.translate(this.left * q, this.up * q);
       if (this.shade > .02) { const w = (this.name === 'cat' ? 78 : 34) * q; ctx.save(); ctx.scale(1, .13); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(44,38,66,${.34 * this.shade})`); g.addColorStop(1, 'rgba(44,38,66,0)'); ctx.fillStyle = g; ctx.fillRect(-w, -w, w * 2, w * 2); ctx.restore(); }
-      stamp(ctx, this.clip, this.i, q); if (mix > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = mix; ctx.drawImage(this.old, 0, 0); ctx.globalAlpha = 1; }
+      ctx.scale(this.face, 1); stamp(ctx, clip, i, q); if (mix > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = mix; ctx.drawImage(this.old, 0, 0); ctx.globalAlpha = 1; }
     }
   }
   // pictures that already follow each other need no cross fade
@@ -158,7 +171,8 @@
 
   /* ---------- the cat ---------- */
   size();
-  const cat = new Pet('cat', 176, 264, 22), bird = new Pet('bird', 92, 150, 14);
+  const cat = new Pet('cat', 176, 264, 22), bird = new Pet('bird', 116, 150, 14);
+  function* turn(dir, ms = 460) { cat.dir = dir; cat.ms = ms; while (cat.seen && cat.face !== cat.dir) yield; }
   // get to sleep, sit or stand from whatever it is doing now
   function* pose(want, rate = 1.25) {
     const ORDER = ['sleep', 'sit', 'stand'], c = cat, last = CLIPS[c.clip] ? CLIPS[c.clip].n - 1 : 0; let at;
@@ -166,18 +180,18 @@
     else if (c.clip === 'rise') { const up = want === 'stand'; yield* c.act('rise', { from: c.i, to: up ? last : 0, rate }); at = up ? 2 : 1; }
     else if (['wash', 'look', 'paw'].includes(c.clip)) { if (c.i > 0 && c.i < last) yield* c.act(c.clip, { from: c.i, to: c.i > last * .6 ? last : 0, rate: rate * 2.4 }); at = 1; }
     else at = 2;
-    const go = ORDER.indexOf(want);
+    const go = ORDER.indexOf(want); if (at === 2 && go < 2 && c.face !== c.dir) yield* turn(c.dir, 380);
     while (at < go) { yield* at === 0 ? c.act('wake', { rate }) : c.act('rise', { rate }); at++; }
     while (at > go) { yield* at === 2 ? c.act('rise', { from: CLIPS.rise.n - 1, to: 0, rate }) : c.act('wake', { from: CLIPS.wake.n - 1, to: 0, rate }); at--; }
   }
   const PACE = { walk: 1.15, run: 3.9 };
   function gait(name, rate = 1) { const c = cat, n = CLIPS[name].n; c.pose(name, c.clip === name ? (c.i + DT / 1000 * CLIPS[name].fps * rate) % n : 0); }
   function* walkTo(x, name = 'walk', fast = 1) {   // x is measured from the left of what it stands on
-    const c = cat; if (Math.abs(x - c.sx) < 6) return; yield* pose('stand', name === 'run' ? 3 : 1.4); c.dir = x > c.sx ? 1 : -1; let v = 0;
+    const c = cat; if (Math.abs(x - c.sx) < 6) return; yield* pose('stand', name === 'run' ? 3 : 1.4); yield* turn(x > c.sx ? 1 : -1, name === 'run' ? 420 : 560); let v = 0;
     while ((x - c.sx) * c.dir > 1) { v += (PACE[name] * H * fast - v) * Math.min(1, DT / 110); gait(name, clamp(.5, 1.5, v / (PACE[name] * H))); c.sx += c.dir * Math.min(v * DT / 1000, (x - c.sx) * c.dir); yield; }
   }
   function* leap(s, x, quick) {
-    const c = cat; yield* pose('stand', quick ? 4 : 1.6); const aim = () => s.x0() + x; if (Math.abs(aim() - c.x) > 8) c.dir = aim() > c.x ? 1 : -1;
+    const c = cat; yield* pose('stand', quick ? 4 : 1.6); const aim = () => s.x0() + x; if (Math.abs(aim() - c.x) > 8) yield* turn(aim() > c.x ? 1 : -1, quick ? 300 : 460);
     if (!has('jump')) { load('jump'); c.sit(s, aim()); return; }
     c.busy = true; yield* c.act('jump', { from: quick ? 11 : 3, to: 20, rate: quick ? 2.6 : 1.8 });
     const x0 = c.x, y0 = c.y, d = Math.hypot(aim() - x0, s.y() - y0), T = clamp(.42, .95, .36 + d / 1400), arc = H * .3 + Math.abs(s.y() - y0) * .22; c.surf = null;
@@ -226,7 +240,7 @@
     const c = cat; c.asleep = false; if (!c.seen || !c.surf) { c.sit(FLOOR, heading > 0 ? -H : innerWidth + H); c.y = FLOOR.y(); c.pose('run', 0); c.dir = c.face = heading; c.seen = true; c.alpha = 1; }
     if (c.surf !== FLOOR) yield* leap(FLOOR, floorX(c.x + heading * H * 1.2), true); else yield* pose('stand', 3.4);
     let v = 0;
-    for (;;) { c.dir = heading; const to = floorX(lead()), d = to - c.sx, max = PACE.run * H * 1.25; v += (clamp(-max, max, d * 2.4) - v) * Math.min(1, DT / 160); c.sx += v * DT / 1000; const fast = Math.abs(flow) + Math.abs(v); gait(has('run') && fast > 240 ? 'run' : 'walk', fast > 240 ? clamp(.75, 1.35, fast / 1100) : clamp(.5, 1.2, fast / 140)); yield; }
+    for (;;) { c.dir = heading; c.ms = 400; const to = floorX(lead()), d = to - c.sx, max = PACE.run * H * (c.face === c.dir ? 1.25 : .5); v += (clamp(-max, max, d * 2.4) - v) * Math.min(1, DT / 160); c.sx += v * DT / 1000; const fast = Math.abs(flow) + Math.abs(v); gait(has('run') && fast > 240 ? 'run' : 'walk', fast > 240 ? clamp(.75, 1.35, fast / 1100) : clamp(.5, 1.2, fast / 140)); yield; }
   }
 
   /* ---------- the sparrow ---------- */
@@ -235,8 +249,8 @@
     const b = bird, aim = () => s.x0() + x, x0 = b.x, y0 = b.y, d = Math.hypot(aim() - x0, s.y() - y0), L = CLIPS.land.n - 1; b.surf = null; if (!has('fly', 'land')) { b.sit(s, aim()); b.pose('land', L); return; }
     if (Math.abs(aim() - x0) > 12) b.dir = aim() > x0 ? 1 : -1;
     // wings: folded to open, then whole beats, then the landing. The number of beats is chosen so that the pictures meet
-    const up = b.clip === 'fly' ? 0 : b.clip === 'land' ? b.i : L, t1 = up / 62, n0 = b.clip === 'fly' ? b.i : 15, down = L / 26, want = clamp(.1, 2.6, d / (H * 4.6) + .25) * 30;
-    let beats = ((14 - n0) % 18 + 18) % 18; while (beats + 9 < want) beats += 18; if (d < H * .9 && up) beats = 0;
+    b.ms = 460; const round = b.face !== b.dir, up = b.clip === 'fly' ? 0 : b.clip === 'land' ? b.i : L, t1 = up / 62, n0 = b.clip === 'fly' ? b.i : 15, down = L / 26, want = Math.max(round ? 14 : 0, clamp(.1, 2.6, d / (H * 4.6) + .25) * 30);   // enough time in the air to turn round
+    let beats = ((14 - n0) % 18 + 18) % 18; while (beats + 9 < want) beats += 18; if (d < H * .9 && up && !round) beats = 0;
     const T = t1 + beats / 30 + down, dx = aim() - x0, lift = clamp(H * .35, H * 1.5, d * .3);
     for (let t = 0; t < T; t += DT / 1000) {
       const u = t / T, e = u * u * (3 - 2 * u), v = 1 - e, X = aim(), Y = s.y(), px = b.x, py = b.y;
@@ -269,7 +283,7 @@
     b.surf = null; let vx = 0, vy = 0, i = b.clip === 'fly' ? b.i : 15, up = b.clip === 'land' ? b.i : b.clip === 'fly' ? 0 : CLIPS.land.n - 1, t = rnd(0, 9);
     for (;;) {
       const s = DT / 1000; t += s; if (up > 0) { up = Math.max(0, up - s * 64); b.pose('land', up); } else { i = (i + s * 30) % 18; b.pose('fly', i); }
-      b.shade = Math.max(0, b.shade - s * 6); b.dir = heading; const m = H * .5, r = him(), tx = clamp(edge() + m, innerWidth - m - 8, (r ? r.left + r.width / 2 - H * .9 * (heading < 0) : cat.seen ? cat.x : innerWidth / 2) + heading * H * (r ? .9 : 1.75) + Math.sin(t * 1.3) * H * .2), ty = Math.max(roof() + H * .7, (r ? r.top - H * .02 : FLOOR.y() - H * 1.35) + Math.sin(t * 2.3) * H * .16);
+      b.shade = Math.max(0, b.shade - s * 6); b.dir = heading; b.ms = 420; const m = H * .5, r = him(), tx = clamp(edge() + m, innerWidth - m - 8, (r ? r.left + r.width / 2 - H * .9 * (heading < 0) : cat.seen ? cat.x : innerWidth / 2) + heading * H * (r ? .9 : 1.75) + Math.sin(t * 1.3) * H * .2), ty = Math.max(roof() + H * .7, (r ? r.top - H * .02 : FLOOR.y() - H * 1.35) + Math.sin(t * 2.3) * H * .16);
       vx += ((tx - b.x) * 16 - vx * 6.6) * s; vy += ((ty - b.y) * 16 - vy * 6.6) * s; b.x += vx * s; b.y += vy * s; b.tilt += (clamp(-.28, .28, vy / 900) - b.tilt) * .1; yield;
     }
   }
@@ -323,7 +337,7 @@
     // the story opens with the cat asleep next to him. The sparrow comes in and wakes it
     const p = section && section.id === 'home' && scrollY < 40 && choose(cat, { near: innerWidth * .36 }); on = true; gsap.ticker.add(tick); arrived = section ? section.id : '';
     if (p) { cat.sit(p.s, p.x); cat.pose('wake', 0); cat.dir = cat.face = p.x < innerWidth / 2 ? 1 : -1; cat.seen = cat.asleep = true; }
-    const more = Promise.all(['rise', 'walk', 'run', 'peck', 'jump'].map(load)); more.then(() => ['look', 'peer', 'wash', 'paw', 'big', 'bigfly'].reduce((q, n) => q.then(() => load(n)), Promise.resolve()));
+    const more = Promise.all(['rise', 'walk', 'run', 'turn', 'round', 'peck', 'jump'].map(load)); more.then(() => ['look', 'peer', 'wash', 'paw', 'big', 'bigfly'].reduce((q, n) => q.then(() => load(n)), Promise.resolve()));
     if (paused) { await more; await Promise.all(['wash', 'peer'].map(load)); setStill(true); return; }
     await more; if (mode !== 'rest' || still) return;
     if (!p) { cat.think(() => catLife()); bird.think(() => birdLife()); return; }

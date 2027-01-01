@@ -21,7 +21,7 @@
     walk: { n: 53, x: 391.9, y: 96.4, w: 490.5, h: 771.6 },
     legs: { n: 1, x: 545.9, y: 712.6, w: 201.4, h: 139.2 },
   };
-  const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp`;
+  const src = (clip, i) => `guy/${clip}-${String(i).padStart(2, '0')}.webp?v=2`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
   const saver = !!(navigator.connection && navigator.connection.saveData);
@@ -75,7 +75,7 @@
     }
     const get = i => { let x = tex.get(i); if (x) tex.delete(i); else { const im = stills.look[i]; if (!im) return null; x = texture(im); } tex.set(i, x); if (tex.size > KEEP) { const [old, o] = tex.entries().next().value; gl.deleteTexture(o); tex.delete(old); } return x; };
     return {
-      start: () => asked = asked || (async () => { const im = new Image(); im.src = 'guy/flow.png'; try { await im.decode(); } catch (e) { dead = true; return; } build(im);
+      start: () => asked = asked || (async () => { const im = new Image(); im.src = 'guy/flow.png?v=2'; try { await im.decode(); } catch (e) { dead = true; return; } build(im);
         cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; }); cv.addEventListener('webglcontextrestored', () => { tex.clear(); build(im); }); })(),
       /* x and y run from -1 to 1. Gives the canvas to draw, or nothing while it can't */
       draw(x, y) {

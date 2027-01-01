@@ -6,14 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.17.0] - 2027-01-01
+
 ### Added
 
+- Colour. The page is now one whole day, from dawn on the first screen to night at the contact section, in calm pastels
+- A floating menu bar. It is clear at the top of the page, then shrinks into a rounded frosted bar when you scroll, and turns dark over the night section
+- The page leans a little with the pointer: the background least, headings more, the character the most. Text you read stays still. It is off on phones and with reduced motion
 - A check on every pull request that each script parses and every file the site uses exists, and a scan for committed secrets
 - A license file, a security policy and monthly updates for the workflow actions
 
 ### Changed
 
+- The character turns his whole head toward the pointer, in every direction, and moves smoothly between angles instead of jumping from picture to picture
+- The character is in colour and has no dark box around him
+- In the about section only the R key is pressed, and the R it leaves behind is bigger
 - The repository is public. The README and design notes describe the site as it is now
+
+### Fixed
+
+- The menu marks the section you are in for About, Experience, and every other section that holds still while you scroll
 
 ## [0.16.2] - 2026-12-28
 

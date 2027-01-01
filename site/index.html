@@ -1376,8 +1376,8 @@ const figBird = document.getElementById('figBird'), finBird = document.getElemen
 const birdFig = new CodeFigure(figBird, { cols: 136, text: 'a sparrow rests because the sky has always been faithful ', palette: c => { const [r, g, b] = c.rgb, l = Math.max(.04, c.lum), k = Math.min(1, (.07 + .3 * l) / l); return `rgb(${r * k | 0} ${g * k | 0} ${b * k | 0})`; } });
 const _layout = birdFig.layout.bind(birdFig); birdFig.layout = function () { _layout(); this.ch *= .74; this.cw = this.ch * this.aspect; this.offX = this.cv.width * .6 - this.cw * this.cols / 2; this.offY = (this.cv.height - this.ch * this.rows) / 2 - this.cv.height * .04; finBird.width = figBird.width; finBird.height = figBird.height; };
 birdFig.p = 1; birdFig.line = reduce ? -12 : 999;
-const birdReady = new Promise(go => new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); PETS.load('bigfly'); PETS.load('big').then(ok => { if (!ok) return;
-  const c = document.createElement('canvas'); c.width = FEET.w; c.height = FEET.h; const g = c.getContext('2d'); branch(g); g.translate(FEET.x, FEET.y); PETS.stamp(g, 'big', LANDED, 1); birdFig.load(c); birdFig.idle = false; go(); }); }, { rootMargin: '300% 0px' }).observe(finale));
+// the words come from one small picture of the landed bird, so they never wait for the clips
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); PETS.load('bigfly'); PETS.load('big'); const im = new Image(); im.src = 'pets/perch.webp?v=1'; im.decode().then(() => { birdFig.load(im); birdFig.idle = false; }, () => {}); }, { rootMargin: '300% 0px' }).observe(finale);
 /* fin.s is how far the scene has played. The real sparrow is drawn with exactly the same size and place as its letters */
 const fin = { s: 0, from: null, t0: 0, last: -1 }, span = (a, b, v) => clamp(0, 1, (v - a) / (b - a)), FLY = .2, LAND = .33, WORDS = [.4, .6];
 function drawSparrow() {

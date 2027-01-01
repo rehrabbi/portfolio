@@ -144,6 +144,7 @@
       // turning round is a quick narrow moment, not a flip
       this.face = still ? this.dir : clamp(-1, 1, this.face + Math.sign(this.dir - this.face) * DT / 70); const f = Math.abs(this.face) < .35 ? .35 * (this.face < 0 ? -1 : 1) : this.face;
       st.opacity = this.alpha; st.transform = `translate3d(${(this.x - this.left * this.k).toFixed(2)}px, ${(this.y - this.up * this.k).toFixed(2)}px, 0) scaleX(${f.toFixed(2)}) rotate(${this.tilt.toFixed(3)}rad)`;
+      if (!sheets[this.clip]) return;   // still on its way: keep the last picture
       const mix = still ? 0 : 1 - (now() - this.cut) / 110, key = `${this.clip}${Math.round(this.i)}|${this.shade.toFixed(1)}|${mix > 0 ? now() : 0}`; if (key === this.key) return; this.key = key;
       const { ctx, cv, q } = this; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingQuality = 'high'; ctx.translate(this.left * q, this.up * q);
       if (this.shade > .02) { const w = (this.name === 'cat' ? 78 : 34) * q; ctx.save(); ctx.scale(1, .13); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(44,38,66,${.34 * this.shade})`); g.addColorStop(1, 'rgba(44,38,66,0)'); ctx.fillStyle = g; ctx.fillRect(-w, -w, w * 2, w * 2); ctx.restore(); }

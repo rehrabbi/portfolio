@@ -72,7 +72,8 @@ html.night .gutter { background: rgb(44 43 72 / .86); }
 .wx-n small { opacity: 1; }
 .wx-info .meta { color: var(--dim); }
 #stack .filt button span, #stack .cat h3 small { opacity: 1; }
-#stack .cat h3 small { color: var(--dim); }
+#stack .cat h3 small { color: var(--text); background: rgb(252 253 248 / .9); width: fit-content; padding: 4px 7px; border-radius: 5px; }
+html:not(.night) .topbar .socials :is(a, .paw):not(:hover) { background: rgb(255 252 247 / .72); }
 .rb-acc .body p, .rb-acc .body .del { opacity: 1; }
 
 /* solid tiles, so the bench does not show through the words */
@@ -89,6 +90,7 @@ html.night #contact .pill:not(.solid) { background: rgb(44 43 72 / .62); }
 #walkGuy { background: radial-gradient(50% 50% at 50% 50%, rgb(52 42 50 / .42), rgb(52 42 50 / .16) 55%, transparent) 50% 100.6% / 62% 4.4% no-repeat; }
 @media (max-width: 640px) {
   .rb-rail .folders { gap: 10px; }
+  .rb-about .meta .top span { max-width: 32%; padding: 4px 6px; font-size: 11px; letter-spacing: .08em; }
   .rb-rail .fd .lbl { font-size: 9px; letter-spacing: 0; padding: 3px 4px; }
   .rb-rail .panel h2 { margin: 14px 0; }
   .rb-rail .panel p { font-size: 14px; line-height: 1.5; padding: 12px 14px; }

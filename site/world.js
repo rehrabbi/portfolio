@@ -11,6 +11,10 @@
   const FAR = { x: -16, y: -8 }, NEAR = { x: 46, y: 16 };
   const at = { x: 0, y: 0 };
 
+  // things move less on a small screen, so it needs fewer steps to find them
+  const STEPS = matchMedia('(max-width: 900px)').matches ? 12 : 28;
+  let soft = 1, slow = 0;   // a device that cannot keep up gets a softer picture
+
   /* one canvas that draws one place, or two while they fade */
   const VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
   const FRAG = `precision highp float;
@@ -19,8 +23,8 @@
     // walk from the nearest layer to the farthest and stop at the first thing that is really there
     vec3 look(sampler2D c, sampler2D d, vec4 fit, vec2 q, vec2 w){
       float k = 1., was = 1., wasOver = -1.; vec2 u = uv(q - near * w, fit);
-      for (int i = 0; i <= 28; i++) {
-        k = 1. - float(i) / 28.; u = uv(q - mix(far, near, k) * w, fit); float over = texture2D(d, u).r - k;
+      for (int i = 0; i <= ${STEPS}; i++) {
+        k = 1. - float(i) / ${STEPS}.; u = uv(q - mix(far, near, k) * w, fit); float over = texture2D(d, u).r - k;
         if (over >= 0.) { float m = clamp(wasOver / (wasOver - over), 0., 1.); u = uv(q - mix(far, near, mix(was, k, m)) * w, fit); break; }
         was = k; wasOver = over;
       }
@@ -40,7 +44,7 @@
       cv.addEventListener('webglcontextlost', () => { this.gl = null; cv.remove(); parent.classList.remove('has-deep'); });
       parent.prepend(cv); this.parent = parent; this.fit();
     }
-    fit() { const W = this.parent.clientWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2, 1920 / Math.max(W, 1)); this.W = W; this.H = H; this.d = Math.max(.75, d); this.cv.width = Math.round(W * this.d); this.cv.height = Math.round(H * this.d); this.last = ''; }
+    fit() { const W = this.parent.clientWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, W > 900 ? 2 : 1.4, 1920 / Math.max(W, 1)); this.W = W; this.H = H; this.d = Math.max(.75, d) * soft; this.cv.width = Math.round(W * this.d); this.cv.height = Math.round(H * this.d); this.last = ''; }
     want(id) {
       const name = id + (tall.matches ? '-s' : ''); if (!this.gl || this.tex.has(name)) return; const t = { ok: false }; this.tex.set(name, t);
       const get = f => fetch(`world/${f}.webp`).then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b));
@@ -73,6 +77,7 @@
   addEventListener('resize', () => { [deep, first].forEach(s => s && s.gl && s.fit()); }); tall.addEventListener('change', () => { if (first) first.want('home'); if (deep) fetchAll(); });
   let open = 0;   // the keyboard takes over from the still picture on the About card, so it starts level and then leans in
   const frame = (t, dt) => {
+    if (soft === 1 && scrollY > 0 && !document.hidden) { slow = Math.max(0, slow + (dt > 30 ? 1 : -.5)); if (slow > 45) { soft = .6; [deep, first].forEach(s => s && s.gl && s.fit()); } }
     const H = innerHeight, f = secs.map((s, i) => { if (!i) return 1; const p = Math.min(1, Math.max(0, (H * .9 - s.getBoundingClientRect().top) / (H * .55))); return p * p * (3 - 2 * p); });
     // there is no pointer on a phone, so there the scroll moves the camera from side to side
     const lean = window.RB_LEAN; if (lean) { at.x = lean.x; at.y = lean.y; } else if (!calm) at.x += (Math.sin(Math.max(0, scrollY - H * 1.3) / (H * 1.5)) - at.x) * (1 - Math.exp(-Math.min(dt || 16, 50) / 240));

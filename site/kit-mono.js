@@ -379,7 +379,11 @@
     };
     fold(0);
     // a chapter shows up once it has passed him and goes before the next one comes, so he never stands in front of words
-    const clear = () => { const x = +gsap.getProperty(track, 'x') || 0; panels.forEach((p, k) => { const off = k + x / innerWidth, o = off > 0 ? (.56 - off) / .2 : (.5 + off) / .3; p.style.opacity = clamp(0, 1, o).toFixed(3); }); };
+    const guy = section.querySelector('#walkGuy'); let free = [];
+    // how far from its place a chapter still is when its last word has passed him, as a share of the screen
+    const room = () => { const g = guy && guy.getBoundingClientRect(); free = panels.map(p => { const l = p.getBoundingClientRect().left, r = Math.max(...[...p.querySelectorAll('h2, p, .miles')].map(e => { const w = document.createRange(); w.selectNodeContents(e); return w.getBoundingClientRect().right - l; })); return g ? clamp(.1, .6, (g.left + g.width * .14 - r) / innerWidth) : .6; }); };
+    const clear = () => { const x = +gsap.getProperty(track, 'x') || 0; panels.forEach((p, k) => { const off = k + x / innerWidth, o = off > 0 ? (free[k] + .1 - off) / .12 : (.6 + off) / .3; p.style.opacity = clamp(0, 1, o).toFixed(3); }); };
+    room(); ScrollTrigger.addEventListener('refresh', () => { room(); clear(); });
     const tw = gsap.to(track, { x: () => -dist(), ease: 'none', onUpdate: clear, scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
       onUpdate: s => { fold(s.progress); const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
     clear();

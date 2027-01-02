@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-02
+
+### Added
+
+- Five flights between the places. As you scroll, the camera glides from one place into the next, and it runs backwards when you scroll back up:
+  - About to Experience: over the keyboard and down into the toy town
+  - Experience to Work: the town sinks behind the desk while the lamp, the papers and the mug slide in
+  - Stack to Services: the pegboard lifts like a curtain, the blocks tumble away, and the shop and the stall build themselves
+  - Books to the sparrow: up past the books and out of the window into the evening
+  - The sparrow to Contact: night falls over the same town and the room comes back around it
+- Each flight waits until its place is close before it downloads, the menu skips it, and with reduced motion the page stays as it was
+
+### Changed
+
+- The menu and the line numbers turn dark as night falls on the way to Contact, not after it
+- On a phone held sideways, the folder names in Experience no longer run into each other and the line under What I build is readable over the houses
+- Where two places still fade, the light over the old one leaves with it, so the picture no longer brightens for a moment at the end
+
 ## [0.21.1] - 2027-01-02
 
 ### Fixed

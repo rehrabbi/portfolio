@@ -612,7 +612,7 @@ scrollTo(0, 0);</script>
   .rb-acc .body a { display: inline-block; padding: 10px 0; }
 
 </style>
-<link rel="stylesheet" href="world.css?v=0.21.1">
+<link rel="stylesheet" href="world.css?v=0.22.0">
 </head>
 <body>
 <div class="grain"></div>
@@ -664,6 +664,9 @@ scrollTo(0, 0);</script>
     </div>
   </div>
 </section>
+
+<!-- room for the camera to fly from the keyboard down into the town, see Trip in world.js -->
+<div class="trip" aria-hidden="true"></div>
 
 <!-- ================= EXPERIENCE (build A) ================= -->
 <section id="experience" class="rb-rail" data-file="experience.log">
@@ -783,7 +786,7 @@ scrollTo(0, 0);</script>
 <script src="stack-icons.js?v=0.9.0"></script>
 <script src="guy.js?v=0.19.0"></script>
 <script src="pets.js?v=0.19.0"></script>
-<script src="world.js?v=0.21.0"></script>
+<script src="world.js?v=0.22.0"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 // GSAP turns a CSS translate into pixels, and whether it sees that they were half the width depends on rounding. In percent these stay centred at every size

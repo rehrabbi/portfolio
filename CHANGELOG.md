@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-02
+
+### Added
+
+- A flight between About and Experience. As you scroll, the camera glides over the keyboard, past the first toy houses and lands in the street of the next one, and it runs backwards when you scroll back up. It waits until the About card is close before it downloads, the menu skips it, and with reduced motion the page stays as it was
+
 ## [0.21.1] - 2027-01-02
 
 ### Fixed

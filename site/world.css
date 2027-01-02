@@ -17,6 +17,8 @@ body::before { display: none; }
 #world [data-at="books"] { --pic: url(world/books.webp); --veil: linear-gradient(90deg, rgb(250 241 222 / .8), rgb(250 241 222 / .55) 24%, rgb(250 241 222 / 0) 48%); }
 #world [data-at="finale"] { --pic: url(world/finale.webp); }
 #world [data-at="contact"] { --pic: url(world/contact.webp); }
+.trip { height: 70vh; }
+@media (prefers-reduced-motion: reduce) { .trip { display: none; } }
 #home { background: none; isolation: isolate; }
 #home::before { content: ""; position: absolute; z-index: -2; inset: -5.5% -3.5% -1.5%; background: url(world/home.webp) 50% 100% / cover no-repeat; }
 #home > .deep { z-index: -1; }

@@ -251,7 +251,7 @@
   function expandMark(section, lenis) {
     const card = section.querySelector('.card'), title = card.querySelector('.title'), meta = card.querySelector('.meta'), beam = card.querySelector('.beam'), wrap = card.querySelector('.rbwrap'), legend = card.querySelector('.legend'), peek = card.querySelector('.peek'), guy = card.querySelector('.guy');
     paintNight(section.querySelector('canvas.night'));
-    if (peek) { gsap.set(peek, { translate: 'none', xPercent: -50, yPercent: -50 }); peekTerminal(peek.querySelector('.term')); }
+    if (peek) { gsap.set(peek, { translate: 'none', xPercent: -50, x: 0, y: 0 }); peekTerminal(peek.querySelector('.term')); }
     // the dash starts just past the path's start, so the round caps don't show as dots before the stroke draws
     const paths = [...wrap.querySelectorAll('path')]; paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l + 12}`; p.style.strokeDashoffset = l + 6; });
     const blk = wrap.querySelector('.blk');

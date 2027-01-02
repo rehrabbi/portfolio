@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.21.1] - 2027-01-02
+
+### Fixed
+
+- The small About card, before it grows to fill the screen. The chess board and the terminal had slid out of it to the left, and its words lay on a close-up of the keyboard. The card now shows the whole scene, with the title on the sky and the board and terminal on paper below it, at every size from a small phone to a wide screen
+- The painted sky behind that card is no longer squeezed on phones and tablets
+- On phones, the Contact me button has the same room around its words as the others, and the Inquire arrow stays on one line
+
 ## [0.21.0] - 2027-01-02
 
 ### Added

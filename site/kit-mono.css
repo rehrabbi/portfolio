@@ -45,9 +45,10 @@
 /* ---------- expanding card over a painting ---------- */
 .rb-about { height: 100vh; overflow: hidden; position: relative; display: grid; place-items: center; }
 .rb-about canvas.night { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-aspect-ratio: 5/4) { .rb-about canvas.night { object-fit: cover; object-position: 30% 50%; } }   /* on a tall screen the sky is cut at the sides, not squeezed */
 /* the scroll moves --open from 0 (a card) to 1 (the whole screen). Animating the width itself would freeze it in pixels, and it would no longer follow the window */
-.rb-about .card { --w: 30vw; --h: 52vh; --open: 0; position: relative; z-index: 2; width: calc(var(--w) + (100vw - var(--w)) * var(--open)); height: calc(var(--h) + (100vh - var(--h)) * var(--open)); border-radius: 18px; overflow: hidden; background: var(--card); box-shadow: 0 40px 110px rgb(var(--shade) / .3), inset 0 0 0 1px rgb(255 255 255 / .6); }
-.rb-about .card .title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 800 clamp(56px, 7vw, 120px)/.86 "Inter", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em; color: var(--text); z-index: 4; }
+.rb-about .card { --w: max(30vw, 400px); --h: 52vh; --open: 0; position: relative; z-index: 2; width: calc(var(--w) + (100vw - var(--w)) * var(--open)); height: calc(var(--h) + (100vh - var(--h)) * var(--open)); border-radius: 18px; overflow: hidden; background: var(--card); box-shadow: 0 40px 110px rgb(var(--shade) / .3), inset 0 0 0 1px rgb(255 255 255 / .6); }
+.rb-about .card .title { position: absolute; inset: 0; padding-top: calc(var(--h) * .06); transform-origin: 50% calc(var(--h) * .06 + .86em); text-align: center; font: 800 clamp(40px, min(7vw, 12vh), 120px)/.86 "Inter", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em; color: var(--text); z-index: 4; }
 .rb-about .card .beam { position: absolute; left: 50%; top: -10%; width: 64%; height: 110%; translate: -50% 0; background: linear-gradient(180deg, rgb(255 253 245), rgb(255 250 236 / .55) 75%, rgb(255 250 236 / 0)); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(22px); opacity: .9; }
 .rb-about .card canvas.fig { position: absolute; left: 50%; top: 55%; width: 40%; height: 56%; translate: -50% -50%; filter: drop-shadow(0 0 5px rgb(var(--ink) / .55)); }
 .rb-about .card .meta { position: absolute; inset: 0; z-index: 5; padding: 6vh 5vw; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; color: var(--rb-ink); font-family: "JetBrains Mono", monospace; }
@@ -57,8 +58,8 @@
 .rb-about .meta .bio b { display: block; color: var(--rb-amp); font-weight: 400; letter-spacing: .14em; font-size: 11px; margin-bottom: 8px; }
 .rb-about .meta .verse { position: absolute; left: 50%; top: 18%; translate: -50% 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(22px, 2vw, 32px); color: var(--text); text-align: center; width: 80%; text-shadow: 0 0 20px rgb(var(--shade) / .272); }
 .rb-about .btns { display: flex; gap: 10px; }
-.rb-about .card .peek { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; width: 88%; display: flex; align-items: center; gap: 1.4vw; font: clamp(9px, .82vw, 12px)/1.65 "JetBrains Mono", monospace; color: var(--dim); }
-.rb-about .card .peek .term { flex: 1; min-width: 0; min-height: 9.9em; white-space: nowrap; overflow: hidden; }
+.rb-about .card .peek { position: absolute; left: 50%; bottom: calc(var(--h) * .04); translate: -50% 0; z-index: 4; width: 92%; padding: 12px 14px; border-radius: 10px; display: flex; align-items: center; gap: 1.4vw; font: clamp(9px, .82vw, 12px)/1.65 "JetBrains Mono", monospace; color: var(--dim); }
+.rb-about .card .peek .term { flex: 1; min-width: 0; min-height: 11.55em; white-space: nowrap; overflow: hidden; }
 .rb-about .card .peek .term i { font-style: normal; color: var(--kw); }
 .rb-about .card .mini { position: relative; flex: none; width: clamp(78px, 7.6vw, 118px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr); box-shadow: 0 0 0 1px rgb(var(--ink) / .14), 0 0 30px rgb(var(--ink) / .06); font-size: clamp(9px, .9vw, 14px); }
 .rb-about .card .mini i { transition: background .9s; }
@@ -70,7 +71,7 @@
 .rb-about .card .peek .out:last-of-type { color: var(--text); }
 .rb-about .card .peek .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; margin-left: 2px; background: var(--text); animation: rb-cur 1s steps(1) infinite; }
 @keyframes rb-cur { 50% { opacity: 0; } }
-@media (max-width: 760px) { .rb-about .card { --w: 86vw; } .rb-about .card .title { font-size: 15vw; } .rb-about .card .peek { font-size: 2.4vw; gap: 3vw; } }
+@media (max-width: 760px) { .rb-about .card { --w: 86vw; } .rb-about .card .title { font-size: min(19vw, 12vh); } .rb-about .card .peek { width: 94%; padding: 10px; gap: 10px; } .rb-about .card .mini { width: 60px; font-size: 8px; } .rb-about .card .peek .out { padding-left: 0; } }
 
 /* ---------- kinetic rail ---------- */
 .rb-rail { height: 100vh; overflow: hidden; position: relative; }
@@ -135,7 +136,7 @@
 .rb-acc .body > div { overflow: hidden; }
 .rb-acc .body p { padding: 0 22px; font-size: 15px; line-height: 1.6; opacity: .85; max-width: 70ch; }
 .rb-acc .body .del { display: flex; justify-content: space-between; padding: 16px 22px 22px; font: 10.5px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .8; gap: 20px; }
-.rb-acc .body .del a { color: inherit; }
+.rb-acc .body .del a { color: inherit; flex: none; white-space: nowrap; }
 
 /* ---------- let's talk ---------- */
 .rb-talk { min-height: 100vh; color: var(--rb-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; position: relative; padding: 14vh 6vw 10vh; }
@@ -147,7 +148,7 @@
 
 @media (max-width: 860px) {
   .rb-nav { display: none; }
-  .rb-about .card { --w: 80vw; }
+  .rb-about .card { --w: 80vw; } .rb-about .card .title { font-size: min(15vw, 12vh); }
   .rb-curve .panel { width: 70vw; }
   .rb-works .card { width: 40vw; }
   .rb-works .label { display: none; }
@@ -156,6 +157,9 @@
   .rb-works .list div.on { display: block; }
   .rb-rail .miles { grid-template-columns: 1fr; }
 }
+@media (max-width: 760px) { .rb-about .card { --w: 88vw; } .rb-about .card .title { font-size: min(19vw, 12vh); } }
+/* a phone on its side: the words on the left, the board on the right */
+@media (max-height: 520px) { .rb-about .card { --w: max(80vw, 440px); --h: 58vh; } .rb-about .card .title { right: 52%; padding-top: calc(var(--h) * .5 - .86em); transform-origin: 50% calc(var(--h) * .5); font-size: min(9vw, 17vh); } .rb-about .card .peek { left: 73%; width: 50%; padding: 10px; gap: 12px; bottom: calc(var(--h) * .5 - 65px); } .rb-about .card .mini { width: 60px; font-size: 8px; } }
 
 .rb-curve.dark .stage { top: 31vh; height: 44vh; }
 .rb-curve.dark .cap { top: 80vh; }

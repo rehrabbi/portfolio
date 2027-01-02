@@ -38,7 +38,8 @@ body::before { display: none; }
 
 /* the About card is a window onto the keyboard. Once it fills the screen the real place behind it takes over */
 .rb-about .card { background: none; }
-.rb-about .card::before { content: ""; position: absolute; left: 50%; bottom: -1.5vh; width: 107vw; height: 107vh; transform: translateX(-50%); }
+.rb-about .card::before { content: ""; position: absolute; left: 50%; bottom: calc(-1.5vh * var(--open)); width: calc(124% - 24% * var(--open) + 7vw * var(--open)); height: calc(124% - 24% * var(--open) + 7vh * var(--open)); transform: translateX(-50%); }   /* the whole place is in the small card too */
+.rb-about .card .peek { background: rgb(255 252 247 / .92); box-shadow: 0 16px 30px -16px rgb(74 48 34 / .45); }
 .rb-about .card .beam { opacity: .6; }
 #about.through { background: none; }
 #about.through canvas.night, #about.through .card::before { visibility: hidden; }

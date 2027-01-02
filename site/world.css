@@ -64,6 +64,8 @@ body::before { display: none; }
 .rb-rail .panel .when, .rb-rail .panel .when b { color: var(--text); font-weight: 600; }
 .gutter { background: rgb(255 252 247 / .86); color: var(--dim); }
 html.night .gutter { background: rgb(44 43 72 / .86); }
+html:not(.night) .gutter div.cur { color: var(--kw); font-weight: 700; }
+#finale .commit .out { color: var(--text); }
 .rb-about .meta .top span { background: rgb(255 252 247 / .84); padding: 5px 9px; border-radius: 5px; }
 .reel-c .cap, .reel-c .cap b { color: var(--text); }
 .reel-c .cap { background: rgb(255 252 247 / .84); padding: 4px 8px; border-radius: 5px; }
@@ -103,3 +105,5 @@ html.night #contact .pill:not(.solid) { background: rgb(44 43 72 / .62); }
   .rb-rail .panel p { font-size: 13px; line-height: 1.42; padding: 10px 12px; }
   .rb-rail .panel .miles { gap: 5px; padding: 8px 96px 8px 12px; margin-top: 6px; }
 }
+/* no line numbers on small screens, so no room for them either */
+@media (max-width: 900px) { #services { padding-left: 6vw; } }

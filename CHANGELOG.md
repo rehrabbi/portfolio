@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - He no longer stands in front of the words in the experience section while a chapter slides past him
+- The services section is centred on phones and tablets
 
 ## [0.20.0] - 2027-01-02
 

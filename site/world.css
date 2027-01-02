@@ -1,0 +1,74 @@
+/* One desk, one toy town, one day. Every section is a place in it, and each place fades into the next */
+#world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#world i { position: absolute; inset: -14px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+#world i[data-at="about"] { inset: 0; }
+#world i.in { background: var(--veil, linear-gradient(transparent, transparent)), var(--pic) 50% 100% / cover no-repeat; }
+body::before { display: none; }
+
+#world [data-at="about"] { --pic: url(world/about.webp); }
+#world [data-at="experience"] { --pic: url(world/experience.webp); --veil: linear-gradient(rgb(232 239 244 / .2), rgb(232 239 244 / .2)); }
+#world [data-at="work"] { --pic: url(world/work.webp); --veil: linear-gradient(rgb(226 238 240 / .3), rgb(226 238 240 / .3)); }
+#world [data-at="stack"] { --pic: url(world/stack.webp); --veil: linear-gradient(rgb(236 242 228 / .5), rgb(236 242 228 / .5)); }
+#world [data-at="services"] { --pic: url(world/services.webp); }
+#world [data-at="books"] { --pic: url(world/books.webp); --veil: linear-gradient(90deg, rgb(250 241 222 / .8), rgb(250 241 222 / .55) 24%, rgb(250 241 222 / 0) 48%); }
+#world [data-at="finale"] { --pic: url(world/finale.webp); }
+#world [data-at="contact"] { --pic: url(world/contact.webp); }
+#home { background: url(world/home.webp) 50% 100% / cover no-repeat; }
+.rb-about .card::before { background: url(world/about.webp) 50% 100% / cover no-repeat; }
+@media (max-width: 640px) and (orientation: portrait) {
+  #world [data-at="about"] { --pic: url(world/about-s.webp); }
+  #world [data-at="experience"] { --pic: url(world/experience-s.webp); }
+  #world [data-at="work"] { --pic: url(world/work-s.webp); }
+  #world [data-at="stack"] { --pic: url(world/stack-s.webp); }
+  #world [data-at="services"] { --pic: url(world/services-s.webp); }
+  #world [data-at="books"] { --pic: url(world/books-s.webp); --veil: linear-gradient(transparent, transparent); }
+  #world [data-at="finale"] { --pic: url(world/finale-s.webp); }
+  #world [data-at="contact"] { --pic: url(world/contact-s.webp); }
+  #home { background-image: url(world/home-s.webp); }
+  .rb-about .card::before { background-image: url(world/about-s.webp); }
+}
+#experience, #work, #stack, #services, #books, #finale, #contact { background: none; }
+#contact { border-top: 0; }
+
+/* the About card is a window onto the keyboard. Once it fills the screen the real place behind it takes over */
+.rb-about .card { background: none; }
+.rb-about .card::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 100vh; transform: translateX(-50%); }
+.rb-about .card .beam { opacity: .6; }
+#about.through { background: none; }
+#about.through canvas.night, #about.through .card::before { visibility: hidden; }
+#about.through .card { box-shadow: none; }
+
+/* words that lie on the desk are written on paper */
+.h-left, .h-right, .rb-about .meta .bio, .rb-rail .panel p, .rb-rail .miles { --paper: rgb(255 252 247 / .84); }
+@media (min-width: 901px), (min-width: 641px) and (orientation: landscape) {
+  .h-left, .h-right { background: var(--paper); padding: 18px 20px; border-radius: 4px; box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 18px 34px -16px rgb(74 48 34 / .5), 0 2px 5px rgb(74 48 34 / .14); }
+  .h-left { rotate: -1.4deg; } .h-right { rotate: 1.2deg; }
+}
+.rb-about .meta .bio { background: var(--paper); padding: 16px 18px; border-radius: 4px; box-shadow: 0 16px 30px -16px rgb(74 48 34 / .45); }
+.rb-about .meta .pill:not(.solid) { background: rgb(255 252 247 / .84); }
+.rb-rail .panel p { max-width: 712px; background: var(--paper); padding: 16px 20px; border-radius: 10px; box-shadow: 0 18px 34px -20px rgb(56 53 79 / .4); }
+.rb-rail .panel .miles { margin-top: 10px; max-width: 712px; background: var(--paper); border-top: 0; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 34px -20px rgb(56 53 79 / .4); }
+#experience .track::before { display: none; }
+
+/* solid tiles, so the bench does not show through the words */
+#stack .tile { background: rgb(252 253 248 / .92); }
+#stack .mchip, #stack .filt button:not(.on) { background: rgb(252 253 248 / .86); }
+.rb-acc .item:not(.open) { background: rgb(255 250 241 / .78); }
+html.night #contact .mail, html.night #contact footer { color: #efe3e6; }
+
+html.night #contact .pill:not(.solid) { background: rgb(44 43 72 / .62); }
+
+/* his weight on the ground */
+#walkGuy { background: radial-gradient(50% 50% at 50% 50%, rgb(52 42 50 / .42), rgb(52 42 50 / .16) 55%, transparent) 50% 100.6% / 62% 4.4% no-repeat; }
+@media (max-width: 640px) {
+  .rb-rail .panel h2 { margin: 14px 0; }
+  .rb-rail .panel p { font-size: 14px; line-height: 1.5; padding: 12px 14px; }
+  .rb-rail .panel .miles { padding: 10px 96px 10px 14px; gap: 10px; margin-top: 8px; }
+  .rb-rail .panel .miles span { margin-bottom: 2px; }
+  .h-left .est { color: var(--text); }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  .rb-rail .panel h2 { font-size: 46px; margin: 8px 0 10px; }
+  .rb-rail .panel p { font-size: 13px; line-height: 1.42; padding: 10px 12px; }
+  .rb-rail .panel .miles { gap: 5px; padding: 8px 96px 8px 12px; margin-top: 6px; }
+}

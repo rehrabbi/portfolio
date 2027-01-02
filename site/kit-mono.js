@@ -378,8 +378,11 @@
       });
     };
     fold(0);
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
+    // a chapter shows up once it has passed him and goes before the next one comes, so he never stands in front of words
+    const clear = () => { const x = +gsap.getProperty(track, 'x') || 0; panels.forEach((p, k) => { const off = k + x / innerWidth, o = off > 0 ? (.56 - off) / .2 : (.5 + off) / .3; p.style.opacity = clamp(0, 1, o).toFixed(3); }); };
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', onUpdate: clear, scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
       onUpdate: s => { fold(s.progress); const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
+    clear();
     section.querySelectorAll('.ghost').forEach(g => { const sp = parseFloat(g.dataset.speed || .4); gsap.to(g, { x: () => -dist() * sp, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true } }); });
     const heads = section.querySelectorAll('h2'); const skew = gsap.quickTo(heads, 'skewX', { duration: .4, ease: 'power3.out' });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

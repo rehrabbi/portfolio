@@ -4,7 +4,7 @@
   --ink: 56 53 79; --shade: 86 72 110;
   --text: #38354f; --dim: #565268; --mute: #625d76; --amp: #38354f; --amp-soft: rgb(var(--ink) / .08);
   --bg: #f8f0ee; --panel: #fbf5f6; --panel-2: #f1e7ec; --well: #f5edf0; --line: #d9cad5; --line-2: #c6b5c4;
-  --kw: #75628f; --type: #3f6b80; --str: #56714f; --num: #9a6048; --ok: #4d6b47; --bad: #a04f4b; --mark: #f0cdb4;
+  --kw: #64517e; --type: #3f6b80; --str: #56714f; --num: #844c36; --ok: #4d6b47; --bad: #a04f4b; --mark: #f0cdb4;
   --bar: rgb(255 252 252 / .62); --sheet: rgb(246 236 240 / .97);
   --gl: multiply; --gl-a: #e0a89f; --gl-b: #9fbdd1;
   --rb-bg: var(--bg); --rb-ink: var(--text); --rb-dim: var(--dim); --rb-line: var(--line); --rb-amp: var(--amp);

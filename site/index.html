@@ -1461,7 +1461,7 @@ if (!reduce && !GUY.touch) {
   const DEPTH = [['#home', [['.h-type', -9, -5], ['#heroFig, #heroGuy', 16, 7]]], ['#about', [['canvas.night', -12, -7], ['#aboutGuy', 14, 4], ['.rbwrap', 7, 4]]], ['#experience', [['.ghost', 0, -9], ['.panel h2', 8, 5], ['#walkGuy', 12, 0]]],
     ['#work', [['.intro h2', -9, -5], ['#workGuy', 12, 0]]], ['#stack', [['.intro h2', -9, -5], ['#stackGuy', 14, 0]]], ['#services', [['.intro h2', -9, -5]]], ['#books', [['.books-l h2', -8, -5], ['#book', 9, 0]]],
     ['#finale', [['#figBird, #finBird', 13, 8]]], ['#contact', [['.sonar', -8, -6], ['h2', 9, 5], ['#talkGuy', 16, 0]]]];
-  const want = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
+  const want = { x: 0, y: 0 }, lean = window.RB_LEAN = { x: 0, y: 0 };   // world.js moves the places with it too
   addEventListener('pointermove', e => { want.x = e.clientX / innerWidth * 2 - 1; want.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { want.x = want.y = 0; });
   const layers = DEPTH.map(([id, list]) => { const sec = document.querySelector(id), o = { on: false, last: '', set: list.flatMap(([s, x, y]) => [...sec.querySelectorAll(s)].map(el => ({ x: x && gsap.quickSetter(el, 'x', 'px'), y: y && gsap.quickSetter(el, 'y', 'px'), dx: x, dy: y }))) };

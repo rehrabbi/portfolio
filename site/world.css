@@ -1,8 +1,12 @@
 /* One desk, one toy town, one day. Every section is a place in it, and each place fades into the next */
 #world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-#world i { position: absolute; inset: -14px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
-#world i[data-at="about"] { inset: 0; }
+/* a little bigger than the screen on every side, so the near things have room to move. world.js draws in the same box */
+#world i { position: absolute; inset: -5.5% -3.5% -1.5%; opacity: 0; visibility: hidden; will-change: opacity; }
 #world i.in { background: var(--veil, linear-gradient(transparent, transparent)), var(--pic) 50% 100% / cover no-repeat; }
+/* once the places are drawn with depth, only the light over each picture is left here */
+#world.has-deep i.in { background: var(--veil, none); }
+.deep { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; visibility: hidden; pointer-events: none; }
+.has-deep > .deep { visibility: inherit; }
 body::before { display: none; }
 
 #world [data-at="about"] { --pic: url(world/about.webp); }
@@ -13,7 +17,9 @@ body::before { display: none; }
 #world [data-at="books"] { --pic: url(world/books.webp); --veil: linear-gradient(90deg, rgb(250 241 222 / .8), rgb(250 241 222 / .55) 24%, rgb(250 241 222 / 0) 48%); }
 #world [data-at="finale"] { --pic: url(world/finale.webp); }
 #world [data-at="contact"] { --pic: url(world/contact.webp); }
-#home { background: url(world/home.webp) 50% 100% / cover no-repeat; }
+#home { background: none; isolation: isolate; }
+#home::before { content: ""; position: absolute; z-index: -2; inset: -5.5% -3.5% -1.5%; background: url(world/home.webp) 50% 100% / cover no-repeat; }
+#home > .deep { z-index: -1; }
 .rb-about .card::before { background: url(world/about.webp) 50% 100% / cover no-repeat; }
 @media (max-width: 640px) and (orientation: portrait) {
   #world [data-at="about"] { --pic: url(world/about-s.webp); }
@@ -24,7 +30,7 @@ body::before { display: none; }
   #world [data-at="books"] { --pic: url(world/books-s.webp); --veil: linear-gradient(transparent, transparent); }
   #world [data-at="finale"] { --pic: url(world/finale-s.webp); }
   #world [data-at="contact"] { --pic: url(world/contact-s.webp); }
-  #home { background-image: url(world/home-s.webp); }
+  #home::before { background-image: url(world/home-s.webp); }
   .rb-about .card::before { background-image: url(world/about-s.webp); }
 }
 #experience, #work, #stack, #services, #books, #finale, #contact { background: none; }
@@ -32,7 +38,7 @@ body::before { display: none; }
 
 /* the About card is a window onto the keyboard. Once it fills the screen the real place behind it takes over */
 .rb-about .card { background: none; }
-.rb-about .card::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 100vh; transform: translateX(-50%); }
+.rb-about .card::before { content: ""; position: absolute; left: 50%; bottom: -1.5vh; width: 107vw; height: 107vh; transform: translateX(-50%); }
 .rb-about .card .beam { opacity: .6; }
 #about.through { background: none; }
 #about.through canvas.night, #about.through .card::before { visibility: hidden; }
@@ -50,17 +56,40 @@ body::before { display: none; }
 .rb-rail .panel .miles { margin-top: 10px; max-width: 712px; background: var(--paper); border-top: 0; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 34px -20px rgb(56 53 79 / .4); }
 #experience .track::before { display: none; }
 
+/* small words that stand on the floor or run over the houses get their own bit of paper */
+.rb-rail .fd .lbl { padding: 5px 8px 6px; border-radius: 6px; background: rgb(255 252 247 / .9); color: var(--text); font-size: 10.5px; letter-spacing: .06em; box-shadow: 0 8px 16px -10px rgb(56 53 79 / .5); }
+.rb-rail .fd .lbl small { font-size: 10px; letter-spacing: .04em; opacity: 1; color: var(--dim); }
+.rb-rail .fd .ico .front { color: var(--text); }
+.rb-rail .folders { gap: 22px; }
+.rb-rail .panel .when, .rb-rail .panel .when b { color: var(--text); font-weight: 600; }
+.gutter { background: rgb(255 252 247 / .86); color: var(--dim); }
+html.night .gutter { background: rgb(44 43 72 / .86); }
+.rb-about .meta .top span { background: rgb(255 252 247 / .84); padding: 5px 9px; border-radius: 5px; }
+.reel-c .cap, .reel-c .cap b { color: var(--text); }
+.reel-c .cap { background: rgb(255 252 247 / .84); padding: 4px 8px; border-radius: 5px; }
+/* the number on the project picture used to take the opposite colour of whatever was under it, which is no colour at all on a grey one */
+.wx-n { mix-blend-mode: normal; background: rgb(56 53 79 / .9); color: #fffdf7; padding: 7px 12px 8px; border-radius: 9px; }
+.wx-n small { opacity: 1; }
+.wx-info .meta { color: var(--dim); }
+#stack .filt button span, #stack .cat h3 small { opacity: 1; }
+#stack .cat h3 small { color: var(--dim); }
+.rb-acc .body p, .rb-acc .body .del { opacity: 1; }
+
 /* solid tiles, so the bench does not show through the words */
 #stack .tile { background: rgb(252 253 248 / .92); }
-#stack .mchip, #stack .filt button:not(.on) { background: rgb(252 253 248 / .86); }
+#stack .mchip, #stack .filt button:not(.on) { background: rgb(252 253 248 / .94); }
 .rb-acc .item:not(.open) { background: rgb(255 250 241 / .78); }
-html.night #contact .mail, html.night #contact footer { color: #efe3e6; }
+#contact .mail, #contact footer { color: #f6edf0; background: rgb(34 33 58 / .78); border-radius: 8px; }
+#contact .mail { width: fit-content; max-width: 100%; padding: 8px 14px; }
+#contact footer { padding: 12px 16px; }
 
 html.night #contact .pill:not(.solid) { background: rgb(44 43 72 / .62); }
 
 /* his weight on the ground */
 #walkGuy { background: radial-gradient(50% 50% at 50% 50%, rgb(52 42 50 / .42), rgb(52 42 50 / .16) 55%, transparent) 50% 100.6% / 62% 4.4% no-repeat; }
 @media (max-width: 640px) {
+  .rb-rail .folders { gap: 10px; }
+  .rb-rail .fd .lbl { font-size: 9px; letter-spacing: 0; padding: 3px 4px; }
   .rb-rail .panel h2 { margin: 14px 0; }
   .rb-rail .panel p { font-size: 14px; line-height: 1.5; padding: 12px 14px; }
   .rb-rail .panel .miles { padding: 10px 96px 10px 14px; gap: 10px; margin-top: 8px; }

@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - The headings in the experience section straighten again when the scroll stops. After a jump from the menu they stayed slanted
+- The menu works while the key in the about section is still playing. For about five seconds a click did nothing, or the page stopped partway
 - The sparrow made of words shows up on slow connections too. Its small picture had to wait for three big ones, and the last scene could stay empty
 
 ## [0.19.0] - 2027-01-02

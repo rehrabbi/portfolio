@@ -271,6 +271,8 @@
     // The first time it plays, scrolling pauses until it finishes
     let locked = false;
     const unlock = () => { if (!locked) return; locked = false; document.documentElement.style.overflow = ''; lenis && lenis.start(); };
+    // somebody who picks a place in the menu should not have to wait for it
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href^="#"]')) unlock(); }, true);
     const reveal = gsap.timeline({ paused: true, onComplete: unlock });
     let o = 0;
     const PRESS = .95, GO = PRESS + .8;   // seconds: R goes down, R takes off

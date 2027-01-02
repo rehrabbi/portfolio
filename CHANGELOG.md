@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.21.0] - 2027-01-02
+
+### Added
+
+- The places have real depth. When the pointer moves, the desk and the mug move the most, the houses less, and the sky goes the other way. On phones the view drifts gently from side to side with the scroll
+
+### Changed
+
+- Small words that were hard to read stand on paper or are darker: the folder labels and dates in the experience section, the line numbers, the project names, the tool counts and codes, the services, the email and the last line of the page
+- The number on the project picture has its own background. It took the opposite colour of the picture before, which made it disappear on grey ones
+
+### Fixed
+
+- He no longer stands in front of the words in the experience section while a chapter slides past him
+- The services section is centred on phones and tablets
+
 ## [0.20.0] - 2027-01-02
 
 ### Added

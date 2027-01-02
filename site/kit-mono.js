@@ -378,8 +378,18 @@
       });
     };
     fold(0);
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
+    // a chapter shows up once it has passed him and goes before the next one comes, so he never stands in front of words
+    const guy = section.querySelector('#walkGuy'); let free = [];
+    // how far from its place a chapter still is when its last line has passed him, as a share of the screen. Lines above or below him do not count
+    const room = () => { const g = guy && guy.getBoundingClientRect(); free = panels.map(p => { const l = p.getBoundingClientRect().left; let gap = .6;
+      if (g) { const w = document.createTreeWalker(p, 4); let n; while ((n = w.nextNode())) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n);
+        for (const q of r.getClientRects()) if (q.bottom > g.top && q.top < g.bottom) gap = Math.min(gap, (g.left + g.width * .14 - q.right + l) / innerWidth); } }
+      return Math.max(.1, gap); }); };
+    const clear = () => { const x = +gsap.getProperty(track, 'x') || 0; panels.forEach((p, k) => { const off = k + x / innerWidth, o = off > 0 ? (free[k] + .03 - off) / .1 : (.6 + off) / .3; p.style.opacity = clamp(0, 1, o).toFixed(3); }); };
+    room(); ScrollTrigger.addEventListener('refresh', () => { room(); clear(); });
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', onUpdate: clear, scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
       onUpdate: s => { fold(s.progress); const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
+    clear();
     section.querySelectorAll('.ghost').forEach(g => { const sp = parseFloat(g.dataset.speed || .4); gsap.to(g, { x: () => -dist() * sp, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true } }); });
     const heads = section.querySelectorAll('h2'); const skew = gsap.quickTo(heads, 'skewX', { duration: .4, ease: 'power3.out' });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -110,3 +110,10 @@ html.night #contact .pill:not(.solid) { background: rgb(44 43 72 / .62); }
 }
 /* no line numbers on small screens, so no room for them either */
 @media (max-width: 900px) { #services { padding-left: 6vw; } }
+
+/* a phone held sideways: folder names keep apart, and the line under What I build gets a light panel over the houses */
+@media (max-height: 480px) and (orientation: landscape) {
+  .rb-rail .folders { gap: 34px; }
+  .rb-rail .fd .lbl { font-size: 10px; letter-spacing: 0; padding: 4px 5px; }
+  #services .intro p { width: fit-content; margin: 14px auto 0; padding: 7px 14px; border-radius: 8px; background: rgb(255 252 247 / .88); opacity: 1; }
+}

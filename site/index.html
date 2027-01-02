@@ -665,7 +665,7 @@ scrollTo(0, 0);</script>
   </div>
 </section>
 
-<!-- room for the camera to fly from the keyboard down into the town, see Trip in world.js -->
+<!-- room for the camera to fly, see FLIGHTS in world.js -->
 <div class="trip" aria-hidden="true"></div>
 
 <!-- ================= EXPERIENCE (build A) ================= -->
@@ -687,6 +687,9 @@ scrollTo(0, 0);</script>
   <canvas id="walkGuy" role="img" aria-label="The same 3D character walking along the timeline as you scroll"></canvas>
   <div class="folders"><button type="button" class="fd" data-i="0" aria-label="Go to Origin"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">00</span></span><span class="lbl">Origin<small>2023</small></span></button><button type="button" class="fd" data-i="1" aria-label="Go to Internship"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">01</span></span><span class="lbl">Internship<small>2026</small></span></button><button type="button" class="fd" data-i="2" aria-label="Go to Pivot Lab"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">02</span></span><span class="lbl">Pivot Lab<small>2026</small></span></button><button type="button" class="fd" data-i="3" aria-label="Go to University"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">03</span></span><span class="lbl">University<small>2023 to now</small></span></button><button type="button" class="fd" data-i="4" aria-label="Go to Building"><span class="ico"><span class="back"></span><span class="paper"><i></i><i></i><i></i></span><span class="front">04</span></span><span class="lbl">Building<small>always</small></span></button></div>
 </section>
+
+<!-- room for the camera to fly, see FLIGHTS in world.js -->
+<div class="trip" aria-hidden="true"></div>
 
 <!-- ================= WORK: an editor ================= -->
 <section id="work" data-file="work/">
@@ -728,6 +731,9 @@ scrollTo(0, 0);</script>
   <div id="cube" aria-hidden="true"></div>
 </section>
 
+<!-- room for the camera to fly, see FLIGHTS in world.js -->
+<div class="trip" aria-hidden="true"></div>
+
 <!-- ================= SERVICES (build A) ================= -->
 <section id="services" class="light" data-file="services.md">
   <div class="intro"><h2>What I build</h2><p>Systems that stay honest under pressure, interfaces that feel considered, and research that explains itself.</p></div>
@@ -756,6 +762,9 @@ scrollTo(0, 0);</script>
   </div>
 </section>
 
+<!-- room for the camera to fly, see FLIGHTS in world.js -->
+<div class="trip" aria-hidden="true"></div>
+
 <!-- ================= FINALE ================= -->
 <section id="finale" data-file="COMMIT_EDITMSG">
   <canvas id="figBird"></canvas><canvas id="finBird" aria-hidden="true"></canvas>
@@ -764,6 +773,9 @@ scrollTo(0, 0);</script>
     <div class="body"><span class="p">$</span> git commit -m "<span class="msg" id="commitMsg"></span>"<span class="caret"></span><div class="out" id="commitOut">[main 1a2b3c] 1 file changed, 0 regrets</div></div>
   </div>
 </section>
+
+<!-- room for the camera to fly, see FLIGHTS in world.js -->
+<div class="trip" aria-hidden="true"></div>
 
 <!-- ================= LET'S TALK (reel style) ================= -->
 <section id="contact" class="rb-talk" data-file="contact.sh">
@@ -1446,7 +1458,7 @@ const tabName = document.getElementById('tabName'), bar = document.querySelector
 const HERE = { home: '#c98f86', about: '#8f9cc4', experience: '#7d9ab0', work: '#5f8ea3', stack: '#7f9a78', services: '#a39a58', books: '#c49a5a', finale: '#9a80ac', contact: '#e9cfc2' };
 const solid = () => bar.classList.toggle('is-solid', scrollY > 60); solid(); addEventListener('scroll', solid, { passive: true });
 // the bars go light on dark once the night sky is behind them
-ScrollTrigger.create({ trigger: '#contact', start: 'top 30%', end: '+=99999', onToggle: s => document.documentElement.classList.toggle('night', s.isActive) });
+ScrollTrigger.create({ trigger: '#contact', start: reduce ? 'top 30%' : 'top 82%', end: '+=99999', onToggle: s => document.documentElement.classList.toggle('night', s.isActive) });
 RB.whereAmI(sec => { bar.style.setProperty('--here', HERE[sec.id] || '');
   if (tabName.textContent !== sec.dataset.file) { gsap.fromTo(tabName, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: .35 }); tabName.textContent = sec.dataset.file; } });
 gsap.to('#progFill', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });

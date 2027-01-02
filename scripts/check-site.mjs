@@ -30,6 +30,19 @@ for (const file of files.filter((f) => /\.(html|css|js)$/.test(f))) {
   }
 }
 
+// Every flight needs its clip in both shapes, and the count at the start of the file has to match what follows
+for (const [, name] of readFileSync(join(SITE, 'world.js'), 'utf8').matchAll(/new Trip\('([\w-]+)'/g)) {
+  for (const path of [`world/${name}.bin`, `world/${name}-s.bin`]) {
+    checked += 1
+    if (!existsSync(join(SITE, path))) { problems.push(`world.js needs ${path}, which does not exist`); continue }
+    const clip = readFileSync(join(SITE, path))
+    const n = clip.readUInt32LE(0)
+    let size = 4 + n * 4
+    for (let i = 0; i < n && size <= clip.length; i++) size += clip.readUInt32LE(4 + i * 4)
+    if (n === 0 || size !== clip.length) problems.push(`${path} is damaged`)
+  }
+}
+
 const html = readFileSync(join(SITE, 'index.html'), 'utf8')
 const work = html.match(/const WORK\s*=\s*\[([\s\S]*?)\n\s*\];?/)
 const ids = work ? [...work[1].matchAll(/\bid:\s*'([\w-]+)'/g)].map((m) => m[1]) : []

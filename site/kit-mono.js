@@ -380,7 +380,10 @@
       onUpdate: s => { fold(s.progress); const i = Math.round(s.progress * (panels.length - 1)); tabs.forEach((t, k) => t.classList.toggle('on', +t.dataset.i === i || (t.dataset.from && i >= +t.dataset.from && i <= +t.dataset.to))); if (bar) bar.style.transform = `scaleX(${s.progress})`; } } });
     section.querySelectorAll('.ghost').forEach(g => { const sp = parseFloat(g.dataset.speed || .4); gsap.to(g, { x: () => -dist() * sp, ease: 'none', scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true } }); });
     const heads = section.querySelectorAll('h2'); const skew = gsap.quickTo(heads, 'skewX', { duration: .4, ease: 'power3.out' });
-    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, onUpdate: s => skew(clamp(-14, 14, s.getVelocity() / -260)) });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + dist() * 1.1, onUpdate: s => skew(clamp(-14, 14, s.getVelocity() / -260)) });
+      ScrollTrigger.addEventListener('scrollEnd', () => skew(0)); // a jump can stop on its fastest frame
+    }
     folders.forEach((f, k) => f.addEventListener('click', () => {
       const st = tw.scrollTrigger, y = st.start + (st.end - st.start) * (k / (nF - 1)) + 2;
       if (window.lenis) window.lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

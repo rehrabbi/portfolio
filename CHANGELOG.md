@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.20.0] - 2027-01-02
+
+### Added
+
+- Every section is now a place. He, the cat and the sparrow are toy sized and live on a giant desk by a window, with a wooden toy town standing on it. The day starts at the desk at dawn, goes over the keyboard, through the town street, the busy side of the desk, the workshop, the market square, the books and the rooftops, and ends at the same desk at night with the windows lit
+- The places hold still while the words scroll, fade into each other, and move a little with the pointer. Phones get their own tall pictures
+
+### Changed
+
+- Words that lie on the desk, the keys or the town are written on paper, so they stay easy to read
+- He has a shadow on the ground in the experience section
+- The picture that other sites show for the link is the new desk
+
+### Fixed
+
+- The headings in the experience section straighten again when the scroll stops. After a jump from the menu they stayed slanted
+- The sparrow made of words shows up on slow connections too. Its small picture had to wait for three big ones, and the last scene could stay empty
+
 ## [0.19.0] - 2027-01-02
 
 ### Changed
